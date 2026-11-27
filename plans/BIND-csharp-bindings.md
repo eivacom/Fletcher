@@ -3625,6 +3625,10 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   D-BIND-205: the deny rule is back, and the case is skipped, visibly, in an elevated Windows
   process. Whether `IsPresent` should count an unresolvable path as present on Windows stays open
   for the loader's owner.
+  **At `2a43e55`** (`ci.pr` 45971692492): both test legs green, the case reported `[SKIP]` on
+  Windows; `dotnet / pack`, which runs only after both legs pass, ran for the first time since the
+  D10C merge and failed: D-BIND-200 packs `LICENSE-EXCEPTION` into the server package, but
+  `ci.dotnet` did not stage it into `dotnet/native/licences-server/`. It now does.
 
 ---
 
