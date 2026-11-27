@@ -3619,6 +3619,12 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   accepted; the last red job, `dotnet / windows`, was D10C's unreadable-folder case, whose deny
   rule does not stop the runner's administrator. It now uses a symbolic link to itself on Windows
   too, with the deny rule as the fallback where a link is refused (D-BIND-204).
+  **At `2990952`** (`ci.pr` 44310252382) the link made the premise hold, but the Windows loader
+  counted the unresolvable path as absent and loaded the edge shim, so the job stayed red. Handed
+  to the case's author on 2026-11-18; on 2026-11-27, with no change from him, the maintainer ruled
+  D-BIND-205: the deny rule is back, and the case is skipped, visibly, in an elevated Windows
+  process. Whether `IsPresent` should count an unresolvable path as present on Windows stays open
+  for the loader's owner.
 
 ---
 

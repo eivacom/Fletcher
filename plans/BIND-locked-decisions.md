@@ -4528,3 +4528,17 @@ glibc 2.38 comes from five `__isoc23_*` functions (the build image's headers) an
   `IOException`), it uses the deny rule, which holds for a non-administrator. The Linux leg is
   unchanged. **Declined:** reporting the case as not applicable where its premise fails (the case
   would check nothing on CI Windows); leaving it to the D10C author with PR #129 red.
+- **D-BIND-205 - the unreadable-folder case is skipped, visibly, in an elevated Windows process;
+  supersedes D-BIND-204.** *LOCKED BY THE MAINTAINER 2026-11-27.* D-BIND-204's link (`2990952`,
+  `ci.pr` 44310252382) made the case's premise hold on the Windows runner, `File.Exists` answering
+  false, but `NativeLoader.IsPresent` on Windows treated the unresolvable path as not found and the
+  host loaded the edge shim, where Linux counts the same loop as present. The case was handed to its
+  author on 2026-11-18 and no change has come; the maintainer ruled that CI must not wait for one.
+  **How:** `LoaderLayoutTests.cs` is back to the deny rule on Windows (D-BIND-204's link undone),
+  and the case carries `[FactNotElevatedOnWindows]`, a `FactAttribute` that sets `Skip`, with its
+  reason, when the process is an elevated Windows administrator (GitHub's runner); it runs on Linux
+  and on a Windows machine that is not elevated, where the deny rule holds. The finding stays open
+  for the loader's owner: whether `IsPresent` should count an unresolvable path as present on
+  Windows, as it does on Linux. **Declined:** changing `IsPresent` on Windows (a product change to
+  D10C's rule, where Windows reports the loop with the same error as a missing folder); skipping the
+  case on all of Windows (it holds on a machine that is not elevated).

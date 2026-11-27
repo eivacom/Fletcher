@@ -88,16 +88,17 @@ public sealed class LoaderLayoutTests
     /// <remarks>
     /// <c>File.Exists</c> answers <c>false</c>, with no error, for a path it cannot examine, so a
     /// loader that asks it walks on to the edge file: a present server file the app cannot load
-    /// would end in the edge build. The unreadable folder is a symbolic link to itself, which cannot
-    /// be resolved (ELOOP; on Windows, ERROR_CANT_RESOLVE_FILENAME): a permission would not do,
-    /// because the Linux CI container runs as root and the Windows runner as an administrator, and
-    /// neither is stopped by one (D-BIND-204). Where Windows will not let this user create a link
-    /// (no Developer Mode, no create-symbolic-link right), the folder instead denies this user the
-    /// right to list it and to read its files' attributes, which holds for a non-administrator. The
+    /// would end in the edge build. The unreadable folder is made per platform. On Windows, the
+    /// folder denies this user the right to list it and to read its files' attributes. Elsewhere,
+    /// the folder is a symbolic link to itself, which cannot be resolved (ELOOP); a permission bit
+    /// would not do, because the CI container runs as root, which ignores permission bits. The
     /// first assertion checks the premise: from this process, <c>File.Exists</c> on the server path
-    /// really answers <c>false</c>.
+    /// really answers <c>false</c>. An elevated Windows process is not stopped by the deny rule
+    /// (GitHub's Windows runner runs as one), and a folder linked to itself does not do there
+    /// either, because Windows reports it as not found; so the case is skipped there, visibly
+    /// (D-BIND-205), and runs on Linux and on a Windows machine that is not elevated.
     /// </remarks>
-    [Fact]
+    [FactNotElevatedOnWindows]
     public void AServerFileWhosePresenceCannotBeCheckedIsChosenNotSkipped()
     {
         using var app = new StagedApp();
@@ -290,8 +291,7 @@ public sealed class LoaderLayoutTests
         {
             string folder = Path.Combine(_root, LoadedShim.PackageNativeFolder);
             string target = Path.Combine(folder, Path.GetFileName(server));
-            Directory.CreateDirectory(Path.GetDirectoryName(folder)!);
-            if (OperatingSystem.IsWindows() && !TryLinkToItself(folder))
+            if (OperatingSystem.IsWindows())
             {
                 Directory.CreateDirectory(folder);
                 File.Copy(server, target);
@@ -299,31 +299,15 @@ public sealed class LoaderLayoutTests
                 System.Security.AccessControl.DirectorySecurity acl = info.GetAccessControl();
                 acl.AddAccessRule(DenyRule());
                 info.SetAccessControl(acl);
-                _unreadable = folder;
             }
-            else if (!OperatingSystem.IsWindows())
+            else
             {
+                Directory.CreateDirectory(Path.GetDirectoryName(folder)!);
                 Directory.CreateSymbolicLink(folder, Path.GetFileName(folder));
             }
 
+            _unreadable = folder;
             return target;
-        }
-
-        /// <summary>
-        /// Make <paramref name="folder"/> a symbolic link to itself. False where Windows refuses this
-        /// user a link (no Developer Mode, no create-symbolic-link right).
-        /// </summary>
-        private static bool TryLinkToItself(string folder)
-        {
-            try
-            {
-                Directory.CreateSymbolicLink(folder, Path.GetFileName(folder));
-                return true;
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-            {
-                return false;
-            }
         }
 
         /// <summary>Make the folder <see cref="StageUnreadableServer"/> made unreadable removable again.</summary>
@@ -438,5 +422,30 @@ public sealed class LoaderLayoutTests
 
         public override string ToString() =>
             $"host run in {Folder}: exit {ExitCode}\n--- stdout ---\n{Stdout}--- stderr ---\n{Stderr}";
+    }
+}
+
+/// <summary>
+/// A <see cref="FactAttribute"/> reported Skipped, with its reason, where the process runs as an
+/// elevated Windows administrator (D-BIND-205): there a rule denying this user a folder does not
+/// hide the folder's files, so a case that needs an unreadable folder cannot set itself up. It is
+/// never passed in its place.
+/// </summary>
+public sealed class FactNotElevatedOnWindowsAttribute : FactAttribute
+{
+    public FactNotElevatedOnWindowsAttribute()
+    {
+        if (OperatingSystem.IsWindows() && IsElevated())
+        {
+            Skip = "an elevated Windows process is not stopped by a deny rule, so no folder can be made unreadable to it (D-BIND-205)";
+        }
+    }
+
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static bool IsElevated()
+    {
+        using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
+        return new System.Security.Principal.WindowsPrincipal(identity)
+            .IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
     }
 }
