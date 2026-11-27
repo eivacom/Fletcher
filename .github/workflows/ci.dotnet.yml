@@ -609,18 +609,20 @@ jobs:
       # Fletcher.Tests is restored and built here, in this step's own container (the Pack step's
       # package cache went with its container), for that one test; the sparse checkout above carries
       # what its build reads (the header and the goldens). A filter that matches nothing fails.
+      # The assemblies are unzipped under RUNNER_TEMP and mounted read-only: dotnet/artifacts was
+      # made by the Pack step's container, as root, so the runner's user cannot write in it.
       - name: Check the managed batcher is gone from the packed assemblies
         shell: bash
         run: |
           set -e
-          PACKED=dotnet/artifacts/packed-assemblies
+          PACKED="$RUNNER_TEMP/packed-assemblies"
           rm -rf "$PACKED" && mkdir -p "$PACKED"
           for NUPKG in dotnet/artifacts/Eiva.Fletcher.[0-9]*.nupkg dotnet/artifacts/Eiva.Fletcher.Interop.[0-9]*.nupkg; do
             test -f "$NUPKG" || { echo "::error::no package matched $NUPKG"; exit 1; }
             unzip -q "$NUPKG" -d "$PACKED/$(basename "$NUPKG" .nupkg)"
           done
-          docker run --rm -v "${GITHUB_WORKSPACE}:/workspace" -w /workspace/dotnet -e CI=true \
-            -e FLETCHER_PACKED_ASSEMBLIES=/workspace/$PACKED fletcher-build bash -c "
+          docker run --rm -v "${GITHUB_WORKSPACE}:/workspace" -v "$PACKED:/packed:ro" -w /workspace/dotnet \
+            -e CI=true -e FLETCHER_PACKED_ASSEMBLIES=/packed fletcher-build bash -c "
               set -e
               dotnet restore tests/Fletcher.Tests --locked-mode
               dotnet test tests/Fletcher.Tests -c Release --no-restore \

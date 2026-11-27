@@ -3629,6 +3629,10 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   Windows; `dotnet / pack`, which runs only after both legs pass, ran for the first time since the
   D10C merge and failed: D-BIND-200 packs `LICENSE-EXCEPTION` into the server package, but
   `ci.dotnet` did not stage it into `dotnet/native/licences-server/`. It now does.
+  **At `00569dd`** (`ci.pr` 45976566414): the packages packed and all 16 package-check controls
+  passed, D-BIND-200's C16 among them; then D10C's "managed batcher is gone" step, reached for the
+  first time, could not create its folder under `dotnet/artifacts` (made as root by the Pack
+  step's container). It now unzips under `RUNNER_TEMP` and mounts that read-only.
 
 ---
 
