@@ -22,7 +22,7 @@ class FletcherCopyProbeConan(ConanFile):
     """
 
     name = "fletcher-copy-probe"
-    version = "0.5.0-alpha"
+    version = "0.6.0-alpha"
     description = "Test-only copy-accounting instrument shared by Fletcher's test harnesses"
     license = "LGPL-3.0-or-later"
     package_type = "static-library"
@@ -44,7 +44,7 @@ class FletcherCopyProbeConan(ConanFile):
     def requirements(self):
         # transitive_headers: the public headers name PubSubProvider and
         # WriteBuffer, so a consumer compiles against pubsub's headers too.
-        self.requires("fletcher-pubsub/0.5.1-alpha", transitive_headers=True)
+        self.requires("fletcher-pubsub/0.6.0-alpha", transitive_headers=True)
         if self.options.run_tests:
             self.requires("gtest/1.17.0")
 

@@ -22,7 +22,7 @@ class FletcherCAbiConan(ConanFile):
     """
 
     name = "fletcher-c-abi"
-    version = "0.5.0-alpha"
+    version = "0.6.0-alpha"
     description = "Pure C binding ABI over Fletcher, shipped as the bindings' native shim"
     license = "LGPL-3.0-or-later"
     package_type = "shared-library"
@@ -88,20 +88,20 @@ class FletcherCAbiConan(ConanFile):
         # package needs exactly one header and no include path but its own.
         # test_package compiles a C program against the package to keep that
         # claim a test rather than a comment.
-        self.requires("fletcher-pubsub/0.5.1-alpha")
-        self.requires("fletcher-fastdds-pubsub-provider/0.5.1-alpha")
-        self.requires("fletcher-xrcedds-pubsub-provider/0.5.1-alpha")
+        self.requires("fletcher-pubsub/0.6.0-alpha")
+        self.requires("fletcher-fastdds-pubsub-provider/0.6.0-alpha")
+        self.requires("fletcher-xrcedds-pubsub-provider/0.6.0-alpha")
         if self.options.with_probe_shim:
             # TEST-ONLY and never released: the copy oracle's instrument, which
             # the probe shim registers and scores with (D-BIND-62).
-            self.requires("fletcher-copy-probe/0.5.0-alpha")
+            self.requires("fletcher-copy-probe/0.6.0-alpha")
         if self.options.variant == "server":
             # The SERVER build's batcher (d9 L8, L12, BC-11): domain 7's batched
             # subscribe, linked into the shim and reached only through the one
             # `fl_subscriber_subscribe_batches` door. `variant` is in the package ID, so
             # the edge package's graph, and its binary, never name Arrow (the edge
             # graph is unchanged; `check_edge_arrow_free.sh` proves it).
-            self.requires("fletcher-pubsub-arrow/0.5.1-alpha")
+            self.requires("fletcher-pubsub-arrow/0.6.0-alpha")
         if self.options.run_tests:
             self.requires("gtest/1.17.0")
             # The byte-identity oracle, and TEST-ONLY. The EDGE shim must not
@@ -110,7 +110,7 @@ class FletcherCAbiConan(ConanFile):
             # encoder rather than a transcription of it, so the test binary links
             # both. `run_tests` is deleted from package_id, so the shipped
             # package is unaffected by their presence here.
-            self.requires("fletcher-arrow-bridge/0.5.1-alpha")
+            self.requires("fletcher-arrow-bridge/0.6.0-alpha")
             self.requires("arrow/23.0.1")
         if self.options.run_tests or self.options.variant == "server":
             # The same zlib conflict arrow-bridge and pubsub-arrow resolve:

@@ -380,7 +380,7 @@ conan cache restore fletcher-core-linux-conan-package.tgz
 
 ```python
 # In your conanfile.py:
-self.requires("fletcher-core/0.5.0-alpha")
+self.requires("fletcher-core/0.6.0-alpha")
 ```
 
 `conan cache restore` registers the package under the exact profile it was built with. To target a different profile, build from source with `conan create <component>` against a Fletcher checkout.
@@ -401,7 +401,7 @@ dotnet add package Eiva.Fletcher.Protoc --prerelease
 
 ## Roadmap
 
-Fletcher is at an early (`0.5.x-alpha`) stage. Planned work, roughly in priority order:
+Fletcher is at an early (`0.6.x-alpha`) stage. Planned work, roughly in priority order:
 
 - **Dynamically loadable transport plugins.** Make transport providers (Fast DDS, XRCE-DDS, …) **loadable** at runtime as plugins, so an application can pick a transport without compile-time coupling to its library. Runtime *selection* among the providers a build links in already ships — by name, through `ProviderRegistry`, with the provider configured by an opaque per-protocol document. What is still ahead is the loading itself, and with it the freedom from linking the transport's library at all.
 - **Native pub/sub for Node.js.** A Node-API add-on over the C ABI (`c-abi/`, the surface the .NET binding uses), so Node services publish and subscribe over Fast DDS, Micro XRCE-DDS or in-process without a gateway, with the same generated TypeScript. Browsers cannot speak DDS (no raw UDP), so they keep reaching pub/sub through the gateway.
@@ -429,7 +429,7 @@ For the Conan, gateway and dotnet components the tag version **must match** the 
 
 ### Version scheme — `MAJOR.MINOR` signals compatibility
 
-Every Fletcher component follows `MAJOR.MINOR.PATCH`, and **`MAJOR.MINOR` is a cross-component compatibility marker**: all components that share the same `MAJOR.MINOR` are designed, built, and tested to interoperate as one coherent set. Components carrying the same `MAJOR.MINOR` — regardless of their individual `PATCH` levels — are guaranteed compatible across the build graph (Conan dependencies), the wire format, and the generated-code / gateway-client contracts. The current line is **`0.5.x-alpha`**.
+Every Fletcher component follows `MAJOR.MINOR.PATCH`, and **`MAJOR.MINOR` is a cross-component compatibility marker**: all components that share the same `MAJOR.MINOR` are designed, built, and tested to interoperate as one coherent set. Components carrying the same `MAJOR.MINOR` — regardless of their individual `PATCH` levels — are guaranteed compatible across the build graph (Conan dependencies), the wire format, and the generated-code / gateway-client contracts. The current line is **`0.6.x-alpha`**.
 
 - **`MAJOR` / `MINOR` — moves in lockstep.** A new compatibility series is cut by bumping every component to the same new `MAJOR.MINOR` (e.g. `0.3.x` → `0.4.x`), even components with no source change, so the shared line stays unambiguous. A `MAJOR` bump signals a breaking change to a public API, the wire format, or the gateway protocol; a `MINOR` bump signals backward-compatible additions within the series. Mixing components from different `MAJOR.MINOR` lines is unsupported.
 - **`PATCH` — moves independently per component.** Bug fixes and other changes that preserve compatibility within the current series advance only the affected component's `PATCH`. So `fletcher-core/0.3.2-alpha` and `fletcher-pubsub/0.3.5-alpha` are an expected, supported combination; their matching `0.3` says they belong together.

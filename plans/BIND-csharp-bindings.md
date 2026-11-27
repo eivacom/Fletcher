@@ -3633,6 +3633,20 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   passed, D-BIND-200's C16 among them; then D10C's "managed batcher is gone" step, reached for the
   first time, could not create its folder under `dotnet/artifacts` (made as root by the Pack
   step's container). It now unzips under `RUNNER_TEMP` and mounts that read-only.
+  **Done on CI** at `c8476bb` (`ci.pr` 45980674171, 61/61 on the first attempt; `dotnet / pack`,
+  `package-consumer` on both platforms and every side workflow green).
+- **2026-11-27: runbook step 1, the bump to `0.6.0-alpha`.** Checked against `main` first: every
+  shared component had the same version on both (0.5.0 to 0.5.2-alpha), no `0.6` tag exists, and
+  no `Eiva.Fletcher*` package is on nuget.org; PR #131 (the pubsub seam) is a MINOR-sized change
+  too, so whichever merges first takes 0.6.0. Bumped as the step lists, and beyond it: the lock
+  files of `Handover.Tests` and `TestHost` (added by D10C) were re-written with the others;
+  `gateway-client-ts/package-lock.json`'s root said `0.3.0-alpha`, stale since before this round,
+  and now says `0.6.0-alpha`; the version in `test_check_dotnet_packages.py`'s C12 fixture follows.
+  net8.0 stays for 0.6 (D-BIND-206). Verified in the devcontainer: the lock files re-written by
+  `dotnet restore --force-evaluate` (SDK 10.0.403) and `npm install --package-lock-only` change
+  only those versions; every recipe exports at `0.6.0-alpha`, and the edge shim, server shim and
+  gateway graphs resolve to `0.6.0-alpha` Fletcher packages only. Left at `0.5.x` on purpose: the
+  benchmark READMEs' recorded runs and `scripts/preview/README-preview.md` (step 2 deletes it).
 
 ---
 

@@ -4542,3 +4542,10 @@ glibc 2.38 comes from five `__isoc23_*` functions (the build image's headers) an
   Windows, as it does on Linux. **Declined:** changing `IsPresent` on Windows (a product change to
   D10C's rule, where Windows reports the loop with the same error as a missing folder); skipping the
   case on all of Windows (it holds on a machine that is not elevated).
+- **D-BIND-206 - 0.6.0-alpha keeps net8.0; the next MINOR bump drops it.** *LOCKED BY THE
+  MAINTAINER 2026-11-27.* D-BIND-21 keeps net8.0 "until a MINOR bump drops it", and 0.6.0-alpha
+  is the first MINOR bump since .NET 8 left support on 10 November 2026. Dropping it is a change
+  of its own (the target frameworks, the tests on both, the pinned AOT packs, the lock files, CI
+  and the READMEs) with its own CI run, while every run so far has tested both frameworks; so 0.6
+  ships for net8.0 and net10.0, and the next MINOR bump drops net8.0. `Directory.Build.props`
+  says so. **Declined:** dropping net8.0 in the bump commit.

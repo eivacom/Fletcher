@@ -10,14 +10,14 @@
        file, so it must stay parseable by a plain sed/xmllint extract with no SDK
        on the runner. -->
   <PropertyGroup>
-    <VersionPrefix>0.5.0</VersionPrefix>
+    <VersionPrefix>0.6.0</VersionPrefix>
     <VersionSuffix>alpha</VersionSuffix>
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- net8.0 stays until a MINOR bump drops it: .NET 8 leaves support in
-         November 2026 and a consumer still on it must be able to reference these
-         packages until it moves (D-BIND-21). -->
+    <!-- net8.0 stays until a MINOR bump drops it, so a consumer still on it can
+         reference these packages until it moves (D-BIND-21). .NET 8 left support on
+         10 November 2026; 0.6 keeps it, and the next MINOR bump drops it (D-BIND-206). -->
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>

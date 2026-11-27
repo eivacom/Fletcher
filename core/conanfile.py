@@ -10,7 +10,7 @@ import os
 
 class FletcherCoreConan(ConanFile):
     name = "fletcher-core"
-    version = "0.5.0-alpha"
+    version = "0.6.0-alpha"
     description = "Fletcher Core library"
     license = "LGPL-3.0-or-later"
     package_type = "header-library"

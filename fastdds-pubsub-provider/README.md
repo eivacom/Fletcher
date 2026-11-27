@@ -1082,7 +1082,7 @@ ctest --test-dir build/Debug --output-on-failure -V
 
 ```python
 def requirements(self):
-    self.requires("fletcher-fastdds-pubsub-provider/0.5.1-alpha")
+    self.requires("fletcher-fastdds-pubsub-provider/0.6.0-alpha")
 ```
 
 Install dependencies:
