@@ -8,10 +8,13 @@
        compatibility promise shared with the Conan components; PATCH floats per
        component. `cd.dotnet.yml`'s tag check reads these two elements out of this
        file, so it must stay parseable by a plain sed/xmllint extract with no SDK
-       on the runner. -->
+       on the runner.
+       D-BIND-207: 0.preview.1 is the nuget.org preview tagged on the branch before the merge;
+       a suffix that starts with a number sorts below 0.6.0-alpha, and runbook step 2 sets the
+       suffix back to alpha. -->
   <PropertyGroup>
     <VersionPrefix>0.6.0</VersionPrefix>
-    <VersionSuffix>alpha</VersionSuffix>
+    <VersionSuffix>0.preview.1</VersionSuffix>
   </PropertyGroup>
 
   <PropertyGroup>

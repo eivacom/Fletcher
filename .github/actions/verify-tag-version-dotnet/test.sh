@@ -32,6 +32,9 @@ expect fail refs/tags/dotnet-v0.6.0
 expect fail refs/tags/dotnet-v0.6.1-alpha
 expect fail refs/tags/protoc-v0.6.0-alpha
 expect fail refs/heads/main
+props 0.6.0 0.preview.1
+expect pass refs/tags/dotnet-v0.6.0-0.preview.1
+expect fail refs/tags/dotnet-v0.6.0-alpha
 props 0.6.0 ''
 expect pass refs/tags/dotnet-v0.6.0
 expect fail refs/tags/dotnet-v0.6.0-alpha

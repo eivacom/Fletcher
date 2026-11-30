@@ -3162,7 +3162,13 @@ runs, since BIND-T and BIND-10 land in between.
      the vendored code, and the third-party `0.5.x` in the two `Cargo.lock` files;
    - check: `git grep -nE "0\.5\.[0-9]+-alpha"` outside `plans/` finds only what is left on
      purpose.
+   - **then the nuget.org preview** (D-BIND-207): `VersionSuffix` `0.preview.1` and its lock
+     files, green on CI; then, on the maintainer's word, the tag `dotnet-v0.6.0-0.preview.1` on
+     the branch, its `cd.dotnet` run read job by job and the five packages checked on nuget.org
+     (owner, README, symbols). It needs step 6's nuget.org and `nuget-org` part first.
 2. **The retirement commit** (D-BIND-139, D-BIND-159):
+   - `dotnet/Directory.Build.props`: `VersionSuffix` back to `alpha` and the lock files re-written
+     (D-BIND-207);
    - `ci.pr`: the `bundle` step, its `bundle` and `bundle-version` outputs, the
      `bundle == 'true'` term in `consumer`, the `package-version` and `ref` inputs they feed to
      the `dotnet`, `protoc` and `gateway` calls, the `preview` and `version` inputs to
@@ -3197,11 +3203,16 @@ runs, since BIND-T and BIND-10 land in between.
    `ci.package-consumer.yml` path the tags take, on the commit they will take it on.
 5. **Clear the previews** (D-BIND-138): delete the remaining `fletcher-preview-*` artifacts and tell
    the testers to clear their NuGet caches, because `0.6.0-pr.129.N` sorts above `0.6.0-alpha`.
+   The nuget.org preview `0.6.0-0.preview.1` sorts below it and may be unlisted after the release
+   (D-BIND-207).
 6. **nuget.org and GitHub set up for the push** (D-BIND-176), before any tag, because the first
    push of a version is final: on nuget.org, EIVA's organization has the `Eiva.` ID prefix
    reserved and two Trusted Publishing policies, owned by the organization and created by a
    maintainer who stays a member (owner `eivacom`, repository `Fletcher`, workflow files
-   `cd.dotnet.yml` and `cd.protoc.yml`, environment `nuget-org`, packages `Eiva.Fletcher*`); on
+   `cd.dotnet.yml` and `cd.protoc.yml`, environment `nuget-org`; packages by exact ID, one per
+   line: the five of `cd.dotnet` in the first, `Eiva.Fletcher.Protoc` in the second, so neither
+   workflow can push the other's, and a new package is added to its policy before its first
+   release); on
    GitHub, the environment `nuget-org` deployable from the `dotnet-v*` and `protoc-v*` tags only,
    with the variable `NUGET_USER` (that member's nuget.org profile name), the environment `npm`
    deployable from the `protoc-v*` and `gateway-client-v*` tags only, and a tag ruleset that
@@ -3216,7 +3227,7 @@ runs, since BIND-T and BIND-10 land in between.
    `Eiva.Fletcher.Protoc`, to nuget.org), and `dotnet` last (the five packages to nuget.org: the
    four managed packages and `Eiva.Fletcher.Server`, which has no `.snupkg`; D10C-5).
    Every CD builds from its own tree, so the order is for reading the results, not a build
-   dependency. The nuget.org login and push run for the first time here; a failed `nuget-org`
+   dependency. The nuget.org login and push have run once, at the preview (D-BIND-207); a failed `nuget-org`
    job is re-run after the cause is fixed (`--skip-duplicate`). The `protoc` and `dotnet`
    Release notes say that a generated topic is now one segment per package part (D-BIND-180):
    C++ applications generated from a dotted package with 0.5.x must be rebuilt with 0.6.0-alpha
@@ -3647,6 +3658,17 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   only those versions; every recipe exports at `0.6.0-alpha`, and the edge shim, server shim and
   gateway graphs resolve to `0.6.0-alpha` Fletcher packages only. Left at `0.5.x` on purpose: the
   benchmark READMEs' recorded runs and `scripts/preview/README-preview.md` (step 2 deletes it).
+  **Done on CI** at `05b2bf7` (`ci.pr` 45988618456, 61/61 on the first attempt, every side
+  workflow green; bundle `fletcher-preview-0.6.0-pr.129.386`).
+- **2026-11-30: the nuget.org preview (D-BIND-207).** The maintainer set up nuget.org and the
+  GitHub environment `nuget-org` (runbook step 6's nuget.org part). The two policies list their
+  packages by exact ID. The environment admits the `dotnet-v*` and `protoc-v*` tags only, holds
+  `NUGET_USER` and requires a reviewer; read back through the GitHub API. The `npm` environment
+  is still to be made. `VersionSuffix` is `0.preview.1`. The six lock files that record the
+  `Interop` range were re-written by `dotnet restore --force-evaluate` (SDK 10.0.404) and a
+  locked-mode restore passes. `cd.dotnet` marks a Release whose suffix starts with a number as a
+  pre-release, and `verify-tag-version-dotnet`'s test has a case for the preview tag. The tag
+  `dotnet-v0.6.0-0.preview.1` waits for this commit's CI and the maintainer's word.
 
 ---
 

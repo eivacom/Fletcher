@@ -129,14 +129,21 @@ jobs:
 
       # The Release carries the packages and the lockfiles before nuget.org gets them (D-BIND-176),
       # so a failed push leaves a complete Release and only the nuget-org job to re-run.
+      # D-BIND-207: a preview (a suffix starting with a number, as 0.preview.1) is marked as a
+      # pre-release, so it never shows as the repository's latest release.
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          PRERELEASE=()
+          case "${GITHUB_REF_NAME#dotnet-v}" in
+            *.*.*-[0-9]*) PRERELEASE=(--prerelease) ;;
+          esac
           gh release create "${{ github.ref_name }}" \
             --repo "${{ github.repository }}" \
             --title "${{ github.ref_name }}" \
             --generate-notes \
+            "${PRERELEASE[@]}" \
             packages/*.nupkg packages/*.snupkg packages/*.conan.lock LICENSE-EXCEPTION
 
   # D-BIND-176: the packages the gate tested, to nuget.org, by Trusted Publishing. The job asks

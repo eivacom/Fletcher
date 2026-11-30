@@ -4549,3 +4549,23 @@ glibc 2.38 comes from five `__isoc23_*` functions (the build image's headers) an
   and the READMEs) with its own CI run, while every run so far has tested both frameworks; so 0.6
   ships for net8.0 and net10.0, and the next MINOR bump drops net8.0. `Directory.Build.props`
   says so. **Declined:** dropping net8.0 in the bump commit.
+- **D-BIND-207 - a nuget.org preview, `0.6.0-0.preview.1`, from a `dotnet` tag on the branch
+  before the merge.** *LOCKED BY THE MAINTAINER 2026-11-30.* nuget.org is the one target whose
+  publish has never run: Conan Releases, the gateway archives and npm have all released before,
+  and the dry runs on `main` stop before the login and the push. So the Trusted Publishing
+  unknowns (`NUGET_USER` for a policy the organization owns, a first push of a new ID, the
+  `.snupkg` files, the README as nuget.org renders it) would first show at the release. A tag
+  pushed on the branch runs `cd.dotnet` as it is at that commit: the gate, the Release and
+  nuget.org. **How:** `VersionSuffix` `0.preview.1` (the lock files re-written by `dotnet restore
+  --force-evaluate`). A suffix that starts with a number sorts below `0.6.0-alpha`, so the release
+  keeps its version everywhere and a floating reference prefers it. `cd.dotnet` marks a Release
+  whose suffix starts with a number as a pre-release. Only the `dotnet` tag: a `protoc` tag would
+  also publish to npm and a Conan Release. The maintainer set up nuget.org and GitHub on
+  2026-11-30: the two policies, each listing its packages by exact ID; the environment `nuget-org`
+  with tag rules `dotnet-v*` and `protoc-v*`, `NUGET_USER` and required reviewers. The preview
+  packages stay on nuget.org (they can be unlisted after the release, never deleted). Runbook step 2
+  sets the suffix back to `alpha`, and the check that a release tag is on `main` comes after the
+  preview. **Declined:** numbered alphas (`0.6.0-alpha.1`, then `.2` for the release: the .NET
+  suffix would differ from Conan's and npm's, and the release's version would change); publishing
+  `0.6.0-alpha` itself from the branch (the release comes from `main`, and a version is final);
+  waiting for the first release from `main`.
