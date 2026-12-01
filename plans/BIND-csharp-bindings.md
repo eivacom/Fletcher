@@ -3195,7 +3195,8 @@ runs, since BIND-T and BIND-10 land in between.
      touches `dotnet/` and `ci.package-consumer.yml`, so the `dotnet` filter runs
      `package-consumer`; it must be green, and its job list read to confirm it ran, before the
      merge.
-3. **Merge** PR #129 (out of draft, its body refreshed, the watch list read).
+3. **Merge** PR #129 (out of draft, its body refreshed, the watch list read and given the
+   gateway client's `AWindowOfOnlyDroppedRowsStillDeliversAZeroRowBatch`, D-BIND-207).
 4. **Dry runs on `main`** (D-BIND-164): dispatch `cd.dotnet` and `cd.protoc`, one after the other
    (both call `ci.protoc`, `ci.dotnet` and `ci.gateway`, whose concurrency groups cancel a second
    run on the same ref, and both run the gate, D-BIND-177; review M3), both green and recorded
@@ -3214,13 +3215,17 @@ runs, since BIND-T and BIND-10 land in between.
    workflow can push the other's, and a new package is added to its policy before its first
    release); on
    GitHub, the environment `nuget-org` deployable from the `dotnet-v*` and `protoc-v*` tags only,
-   with the variable `NUGET_USER` (that member's nuget.org profile name), the environment `npm`
+   with the variable `NUGET_USER` (that member's own nuget.org profile name, never the
+   organization's: with `EIVA` the login is refused, HTTP 401, D-BIND-207), the environment `npm`
    deployable from the `protoc-v*` and `gateway-client-v*` tags only, and a tag ruleset that
    lets only the maintainers create, move or delete release tags (`dotnet-v*`, `protoc-v*` and
    `gateway-client-v*` at least); on npmjs.com, the Trusted Publisher of
    `@eiva/protoc-gen-fletcher` and of `@eiva/fletcher-gateway-client` names the environment `npm`.
    GitHub creates a missing environment, unprotected, the first time a job names it, so the
    `npm` environment's tag rule is set before the next `protoc` or `gateway-client` tag.
+   **Done 2026-11-30 (D-BIND-207):** the two policies (owned by `EIVA`), the environment
+   `nuget-org` (with a required reviewer) and `NUGET_USER`. **Still open:** the `Eiva.` prefix,
+   the `npm` environment, the npm Trusted Publishers' environment and the tag ruleset.
 7. **Tag `0.6.0-alpha`**, each tag on the merge commit and its workflow green before the next:
    `core`, `pubsub`, `arrow-bridge`, `pubsub-arrow`, `fastdds-pubsub-provider`,
    `xrcedds-pubsub-provider`, then `gateway`, `gateway-client`, `protoc` (also
@@ -3228,7 +3233,10 @@ runs, since BIND-T and BIND-10 land in between.
    four managed packages and `Eiva.Fletcher.Server`, which has no `.snupkg`; D10C-5).
    Every CD builds from its own tree, so the order is for reading the results, not a build
    dependency. The nuget.org login and push have run once, at the preview (D-BIND-207); a failed `nuget-org`
-   job is re-run after the cause is fixed (`--skip-duplicate`). The `protoc` and `dotnet`
+   job is re-run after the cause is fixed (`--skip-duplicate`). A new package ID is owned by the
+   policy creator's account after its first push, not by `EIVA` (D-BIND-207): right after the
+   `protoc` tag, `Eiva.Fletcher.Protoc` is moved to `EIVA` (add the organization as owner, accept,
+   remove the personal account) and its page checked. The `protoc` and `dotnet`
    Release notes say that a generated topic is now one segment per package part (D-BIND-180):
    C++ applications generated from a dotted package with 0.5.x must be rebuilt with 0.6.0-alpha
    together, or they do not see each other. The `protoc` notes also say that TypeScript no longer
@@ -3669,6 +3677,28 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   locked-mode restore passes. `cd.dotnet` marks a Release whose suffix starts with a number as a
   pre-release, and `verify-tag-version-dotnet`'s test has a case for the preview tag. The tag
   `dotnet-v0.6.0-0.preview.1` waits for this commit's CI and the maintainer's word.
+  **Done on CI** at `70d296d` (`ci.pr` 46432428814, 61/61 on the first attempt, every side
+  workflow green; bundle `fletcher-preview-0.6.0-pr.129.387`).
+- **2026-11-30 and 2026-12-01: the preview published on nuget.org.** The tag
+  `dotnet-v0.6.0-0.preview.1` on `70d296d` ran `cd.dotnet` (run 46436956439):
+  - attempt 1 failed `dotnet / windows` on net8.0 only, in the gateway client's
+    `BatchedSubscriptionTests.AWindowOfOnlyDroppedRowsStillDeliversAZeroRowBatch` (`(Timeout, 0, 1)`
+    for `(Timeout, 0, 2)`: the second dropped message came after the 100 ms window had flushed).
+    It has passed on every `ci.pr` since 8f; the maintainer ruled a re-run, and it passed. It joins
+    the watch list (runbook step 3);
+  - attempt 2: the build, the pack, the gate on both platforms and the pre-release GitHub Release
+    with its 14 assets; `nuget-org` then waited for its reviewer;
+  - attempts 3 to 5: the login refused (HTTP 401), `NUGET_USER` being the organization's name;
+    attempt 5 still sent `EIVA`, the change not having been saved;
+  - attempt 6, with `NUGET_USER` the policy creator's profile name: the five `.nupkg` and four
+    `.snupkg` pushed.
+  Checked on nuget.org: all five listed and marked as pre-release, the README rendered with no
+  relative links, the licence and the project URL right, and symbols for the four that have them. The
+  five were owned by the creator's account. The maintainer moved them to `EIVA`, and their pages show
+  `EIVA` only (one search region still showed the old owner a day later). Both policies show `EIVA`
+  as their owner, so a new ID lands with its creator: runbook step 7 now moves `Eiva.Fletcher.Protoc`
+  after its first push. The `Eiva.` prefix is not reserved yet. Recorded in D-BIND-207 and runbook
+  steps 3, 6 and 7.
 
 ---
 

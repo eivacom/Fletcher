@@ -4569,3 +4569,14 @@ glibc 2.38 comes from five `__isoc23_*` functions (the build image's headers) an
   suffix would differ from Conan's and npm's, and the release's version would change); publishing
   `0.6.0-alpha` itself from the branch (the release comes from `main`, and a version is final);
   waiting for the first release from `main`.
+  **Learned at the preview (2026-11-30 and 2026-12-01):** published on the sixth attempt of
+  `cd.dotnet` run 46436956439. Attempt 1 failed a Windows net8.0 timing test, which passed on the
+  re-run. Attempts 3 to 5 were refused at the login (HTTP 401, "use the username of the policy
+  creator, not the policy owner"), because `NUGET_USER` held the organization's name, `EIVA`. It
+  must be the nuget.org profile name of the member who created the policies, and that
+  member stays an admin member of the organization. Trusted Publishing created the five new IDs and
+  took the symbol packages. The new IDs were owned by the creator's account, not by the policies'
+  owner (`EIVA`, as both policies show); the maintainer moved all five to `EIVA` (add the
+  organization, accept, then remove the personal account). So every new package ID is moved to
+  `EIVA` right after its first push, `Eiva.Fletcher.Protoc` at runbook step 7 among them. The
+  `Eiva.` prefix is not reserved yet, so the packages show as not verified.
