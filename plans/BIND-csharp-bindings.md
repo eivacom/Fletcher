@@ -3181,22 +3181,33 @@ runs, since BIND-T and BIND-10 land in between.
      loses `README-preview.md` and its placeholder check, the loose `options.proto` (its copy and
      its `need` line; D-BIND-171; `run.sh` and `minimal.sh` never read it, and
      `ci.package-consumer.yml`'s `protoc/include/fletcher` sparse-checkout entry goes with it) and
-     the `feature/csharp-bindings` default in `VERSION`, and is renamed with its callers if the
-     word "preview" is to go; `scripts/preview/` and `dotnet/PREVIEW-TESTERS.md` are deleted;
-     whether the `ref` and `package-version` inputs of `ci.dotnet`, `ci.protoc` and `ci.gateway`
-     go with their callers is decided in the commit (review M9);
+     the `feature/csharp-bindings` default in `VERSION`; `scripts/preview/` and
+     `dotnet/PREVIEW-TESTERS.md` are deleted. **Ruled 2026-12-01:** the `ref` and
+     `package-version` inputs of `ci.dotnet`, `ci.protoc` and `ci.gateway` go with their callers
+     (review M9); the script and the consumer test keep their names (a rename is cosmetic, left
+     for later);
    - `integration-tests/preview-bundle-consumer/` STAYS (it is the consumer test, `minimal.sh`
-     included); a rename is cosmetic and goes with the script's or not at all;
+     included);
    - every document that points at the preview, the package README, `dotnet/README.md` and the
      workflow comments among them (`git grep -niE "preview bundle|PREVIEW-TESTERS|README-preview"`);
-   - **the gate's first non-preview run** (review Q5, T10; D-BIND-179): this commit's own `ci.pr`
-     run is the first to take `ci.package-consumer.yml`'s non-preview path (the version read off
-     the packed `Interop`, `BUNDLE_PROTOC_VERSION_MUST_MATCH=0`, the 1-day artifact). The commit
+   - **added with D-BIND-207:** both release workflows refuse a tag that is not on `main` (a
+     `verify-tag-on-main` action, in `cd.dotnet`'s `release` job, which lets a preview version
+     through, and in `cd.protoc`'s `npm-publish` job, its first that publishes; review M12);
+     `NuGet/login` is pinned to a commit (`v1.2.0`); and the gateway client's
+     `AWindowOfOnlyDroppedRowsStillDeliversAZeroRowBatch` counts drops across windows, so a
+     window that flushes between its two messages no longer fails it;
+   - **the gate's non-preview path on a pull request** (review Q5, T10; D-BIND-179): this
+     commit's own `ci.pr` run is the first pull request to take `ci.package-consumer.yml`'s
+     non-preview path (the version read off the packed `Interop`, the 1-day artifact); the
+     preview tag's `cd.dotnet` run took it first (D-BIND-207, attempt 2 green). The commit
      touches `dotnet/` and `ci.package-consumer.yml`, so the `dotnet` filter runs
      `package-consumer`; it must be green, and its job list read to confirm it ran, before the
      merge.
+   - **before the merge:** settle 0.6.0 with PR #131 (the pubsub seam), which is MINOR-sized too:
+     whichever merges first takes 0.6.0, and the other moves to 0.7.0.
 3. **Merge** PR #129 (out of draft, its body refreshed, the watch list read and given the
-   gateway client's `AWindowOfOnlyDroppedRowsStillDeliversAZeroRowBatch`, D-BIND-207).
+   gateway client's `AWindowOfOnlyDroppedRowsStillDeliversAZeroRowBatch`, made robust in step 2,
+   D-BIND-207).
 4. **Dry runs on `main`** (D-BIND-164): dispatch `cd.dotnet` and `cd.protoc`, one after the other
    (both call `ci.protoc`, `ci.dotnet` and `ci.gateway`, whose concurrency groups cancel a second
    run on the same ref, and both run the gate, D-BIND-177; review M3), both green and recorded
@@ -3236,7 +3247,10 @@ runs, since BIND-T and BIND-10 land in between.
    job is re-run after the cause is fixed (`--skip-duplicate`). A new package ID is owned by the
    policy creator's account after its first push, not by `EIVA` (D-BIND-207): right after the
    `protoc` tag, `Eiva.Fletcher.Protoc` is moved to `EIVA` (add the organization as owner, accept,
-   remove the personal account) and its page checked. The `protoc` and `dotnet`
+   remove the personal account) and its page checked. npm's `latest` dist-tag of both packages
+   still points at 0.1.x: after the `gateway-client` and `protoc` tags it is moved to
+   `0.6.0-alpha` (`npm dist-tag add <package>@0.6.0-alpha latest`, by a maintainer), or an install
+   without a version keeps getting 0.1.x. The `protoc` and `dotnet`
    Release notes say that a generated topic is now one segment per package part (D-BIND-180):
    C++ applications generated from a dotted package with 0.5.x must be rebuilt with 0.6.0-alpha
    together, or they do not see each other. The `protoc` notes also say that TypeScript no longer
@@ -3270,6 +3284,10 @@ runs, since BIND-T and BIND-10 land in between.
    In the same commit the test-matrix check retires: `scripts/check_test_matrix.py`,
    `scripts/test_check_test_matrix.py` and `ci.check-test-matrix.yml` go, and the check comes off
    the branch protection rule if it was made required.
+
+**Known and left for after the round** (listed 2026-12-01): `cd.gateway-client` has no dry run (its
+first run is the tag); the NuGet packages carry no icon; the bundle script and the consumer test
+keep "preview" in their names.
 
 **Acceptance**
 
@@ -3698,7 +3716,16 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   `EIVA` only (one search region still showed the old owner a day later). Both policies show `EIVA`
   as their owner, so a new ID lands with its creator: runbook step 7 now moves `Eiva.Fletcher.Protoc`
   after its first push. The `Eiva.` prefix is not reserved yet. Recorded in D-BIND-207 and runbook
-  steps 3, 6 and 7.
+  steps 3, 6 and 7. **Done on CI** at `0ca9e38` (`ci.pr` 46611956458, 61/61 on the first attempt,
+  every side workflow green; the last bundle, `fletcher-preview-0.6.0-pr.129.388`).
+- **2026-12-01: runbook step 2, the retirement.** As the step lists, with the maintainer's rulings
+  of the day: the `ref` and `package-version` inputs removed (M9), the names kept. The suffix is
+  back to `alpha`; the lock files, re-written by `dotnet restore --force-evaluate`, are byte for
+  byte those of the bump (`05b2bf7`). With it, the items parked since the preview: the
+  `verify-tag-on-main` action in both release workflows, `NuGet/login` pinned to `v1.2.0`'s
+  commit, the robust `AWindowOfOnlyDroppedRowsStillDeliversAZeroRowBatch` (its 18 batched cases
+  pass locally on both frameworks), npm's stale `latest` (0.1.3-alpha and 0.1.1-alpha) in step 7,
+  PR #131 before the merge, and the known items after step 8.
 
 ---
 

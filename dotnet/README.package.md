@@ -277,9 +277,9 @@ done
 conan install --requires="fletcher-c-abi/[*, include_prerelease]" --deployer=direct_deploy --deployer-folder=shim -pr:a=.conan-profiles/<profile> --lockfile=fletcher-shim-<rid>.conan.lock --lockfile-partial
 ```
 
-The lockfile, attached to the GitHub Release `dotnet-v@VERSION@` (in a preview bundle, in its
-`nuget/` folder), pins the third-party packages the shim was built from, Fast DDS and what it
-brings, to the exact versions and Conan recipe revisions of this release. Without it, Conan takes
+The lockfile, attached to the GitHub Release `dotnet-v@VERSION@`, pins the third-party packages
+the shim was built from, Fast DDS and what it brings, to the exact versions and Conan recipe
+revisions of this release. Without it, Conan takes
 ConanCenter's newest recipe revision of each, which may build them differently.
 
 The shim is then `shim/direct_deploy/fletcher-c-abi/lib/libfletcher-c-abi.so` (Linux) or
@@ -288,8 +288,8 @@ of the same name under `runtimes/<rid>/native/` in this package, or of the copy 
 published application.
 
 **The server shim** (`Eiva.Fletcher.Server`) is rebuilt the same way, from its own lockfile,
-`fletcher-shim-server-<rid>.conan.lock`, attached to the same release (in a preview bundle, in its
-`nuget/` folder), and with the two more recipes it links and the server variant:
+`fletcher-shim-server-<rid>.conan.lock`, attached to the same release, and with the two more
+recipes it links and the server variant:
 
 <!-- snippet: none -->
 ```bash

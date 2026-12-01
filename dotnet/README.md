@@ -1,7 +1,5 @@
 # Fletcher for .NET
 
-**Trying the bindings before they are released:** see [PREVIEW-TESTERS.md](PREVIEW-TESTERS.md).
-
 Fletcher's C# binding: five NuGet packages, built from one solution at one version. The native
 half is [`c-abi/`](../c-abi/README.md), the shim these packages call; the C# for a user's own
 messages comes from the code generator, `protoc-gen-fletcher`, which the `Eiva.Fletcher.Protoc`

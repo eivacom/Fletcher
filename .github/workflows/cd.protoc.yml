@@ -129,6 +129,13 @@ jobs:
           package-json: protoc/npm/package.json
           tag-prefix: protoc-v
 
+      # D-BIND-207: the first job here that publishes, so npm, the Release and nuget.org all
+      # wait on it; the code generator has no preview route.
+      - name: Verify the tag is on main
+        uses: ./.github/actions/verify-tag-on-main
+        with:
+          tag-prefix: protoc-v
+
       # BIND-9b-7 (review T13, M6): the package ships LICENSE, COPYING and the plugin's
       # THIRD-PARTY-LICENSES.txt, the files ci.protoc's Linux leg wrote and checked, so a
       # consumer who never opens the Release still receives the notices of what the native
@@ -289,7 +296,7 @@ jobs:
 
       - name: NuGet login (OIDC token for a one-hour API key)
         id: login
-        uses: NuGet/login@v1
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
           user: ${{ vars.NUGET_USER }}
 

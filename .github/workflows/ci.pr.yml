@@ -57,44 +57,14 @@ jobs:
       integration-protoc-gen-fletcher-rust: ${{ steps.filter.outputs.integration-protoc-gen-fletcher-rust }}
       integration-protoc-dotnet: ${{ steps.filter.outputs.integration-protoc-dotnet }}
       integration-protoc-plugin-cli: ${{ steps.filter.outputs.integration-protoc-plugin-cli }}
-      # BIND-9a (D-BIND-139): on the round's own branch every push builds the preview
-      # bundle, so dotnet, gateway and protoc run whatever the push touched. Removed
-      # with the bundle job when PR #129 merges (BIND-9b).
-      bundle: ${{ steps.bundle.outputs.bundle }}
-      # The preview's one version, computed here once so every job of the run uses the
-      # same (D-BIND-138, D-BIND-150): 0.6.0-pr.<PR>.<run>, and .<attempt> after it when a
-      # re-run rebuilt the run. A "re-run failed jobs" keeps the jobs that passed, and with
-      # them this output from the attempt that built them.
-      bundle-version: ${{ steps.bundle.outputs.version }}
       # BIND-9b-1 (D-BIND-159): the packages are tested as a consumer gets them, from the
-      # PACKED files, on every pull request that can change them, not only on the round's
-      # branch: then dotnet, gateway and protoc run with their release artifacts, the
-      # package-consumer job (ci.package-consumer.yml) assembles them and runs the routes.
-      consumer: ${{ steps.bundle.outputs.bundle == 'true' || steps.filter.outputs.dotnet == 'true' || steps.filter.outputs.gateway == 'true' || steps.filter.outputs.protoc == 'true' }}
+      # PACKED files, on every pull request that can change them: then dotnet, gateway and
+      # protoc run with their release artifacts, and the package-consumer job
+      # (ci.package-consumer.yml) assembles them and runs the routes. The round's per-push
+      # preview bundle (BIND-9a, D-BIND-139) was retired before PR #129 merged (D-BIND-174).
+      consumer: ${{ steps.filter.outputs.dotnet == 'true' || steps.filter.outputs.gateway == 'true' || steps.filter.outputs.protoc == 'true' }}
     steps:
       - uses: actions/checkout@v6
-      # The branch name is untrusted input: compared in the shell through an
-      # environment variable, never expanded into the script (actionlint). A head ref
-      # carries no repository, so a fork's PR from a branch of the same name must not
-      # pass for this one: the head must be this repository and the PR #129 (BIND-9a
-      # review B2).
-      - id: bundle
-        env:
-          HEAD_REF: ${{ github.head_ref }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          THIS_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          RUN_NUMBER: ${{ github.run_number }}
-          RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: |
-          if [ "$HEAD_REF" = "feature/csharp-bindings" ] && [ "$HEAD_REPO" = "$THIS_REPO" ] && [ "$PR_NUMBER" = "129" ]; then
-            echo "bundle=true" >> "$GITHUB_OUTPUT"
-            version="0.6.0-pr.$PR_NUMBER.$RUN_NUMBER"
-            if [ "$RUN_ATTEMPT" -gt 1 ]; then version="$version.$RUN_ATTEMPT"; fi
-            echo "version=$version" >> "$GITHUB_OUTPUT"
-          else
-            echo "bundle=false" >> "$GITHUB_OUTPUT"
-          fi
       # Filters list only positive patterns; we deliberately avoid '!'
       # negations. Reason: dorny/paths-filter v4 (with the default
       # predicate-quantifier: 'some') evaluates every pattern — including
@@ -188,7 +158,6 @@ jobs:
               - 'integration-tests/preview-bundle-consumer/**'
               # BIND-9b-5, 9b-6: what assembles and tests the packed folder.
               - 'scripts/assemble_preview_bundle.sh'
-              - 'scripts/preview/**'
               - 'scripts/check_protoc_package.sh'
               - '.github/workflows/ci.package-consumer.yml'
               # BIND-9b-7 (M7): what the shim links, whose vendored licence texts its notice
@@ -566,17 +535,12 @@ jobs:
       devcontainer-image: ${{ needs.setup-devcontainer.outputs.image }}
     secrets: inherit
 
-  # On the round's own branch the packages get a version of their own per run,
-  # 0.6.0-pr.<PR>.<run>[.<attempt>] (D-BIND-138, D-BIND-150), from detect-changes: NuGet
-  # caches by version.
   dotnet:
     needs: [detect-changes, setup-devcontainer]
     if: ${{ needs.detect-changes.outputs.dotnet == 'true' || needs.detect-changes.outputs.consumer == 'true' }}
     uses: ./.github/workflows/ci.dotnet.yml
     with:
       devcontainer-image: ${{ needs.setup-devcontainer.outputs.image }}
-      package-version: ${{ needs.detect-changes.outputs.bundle-version }}
-      ref: ${{ needs.detect-changes.outputs.bundle == 'true' && github.event.pull_request.head.sha || '' }}
     secrets: inherit
 
   pubsub:
@@ -602,8 +566,6 @@ jobs:
     with:
       devcontainer-image: ${{ needs.setup-devcontainer.outputs.image }}
       release-artifacts: ${{ needs.detect-changes.outputs.consumer == 'true' }}
-      package-version: ${{ needs.detect-changes.outputs.bundle-version }}
-      ref: ${{ needs.detect-changes.outputs.bundle == 'true' && github.event.pull_request.head.sha || '' }}
     secrets: inherit
 
   gateway:
@@ -613,7 +575,6 @@ jobs:
     with:
       devcontainer-image: ${{ needs.setup-devcontainer.outputs.image }}
       release-artifacts: ${{ needs.detect-changes.outputs.consumer == 'true' }}
-      ref: ${{ needs.detect-changes.outputs.bundle == 'true' && github.event.pull_request.head.sha || '' }}
     secrets: inherit
 
   fastdds-pubsub-provider:
@@ -792,19 +753,14 @@ jobs:
     secrets: inherit
 
   # The packed packages, gateway and code generator as one folder, tested as a consumer gets
-  # them (BIND-9a, D-BIND-139; BIND-9b-1, D-BIND-159): on the round's branch the folder is the
-  # 30-day preview bundle testers download; on every other pull request that can change the
-  # packages it is kept for a day, only for the test. BIND-9b-6 (D-BIND-162): the two jobs live
-  # in ci.package-consumer.yml, which cd.dotnet.yml and cd.protoc.yml (D-BIND-177) call as their
+  # them (BIND-9b-1, D-BIND-159) on every pull request that can change the packages; the folder
+  # is kept for a day, only for the test. BIND-9b-6 (D-BIND-162): the two jobs live in
+  # ci.package-consumer.yml, which cd.dotnet.yml and cd.protoc.yml (D-BIND-177) call as their
   # gate too.
   package-consumer:
     needs: [detect-changes, dotnet, gateway, protoc]
     if: ${{ needs.detect-changes.outputs.consumer == 'true' }}
     uses: ./.github/workflows/ci.package-consumer.yml
-    with:
-      preview: ${{ needs.detect-changes.outputs.bundle == 'true' }}
-      version: ${{ needs.detect-changes.outputs.bundle-version }}
-      head-sha: ${{ github.event.pull_request.head.sha }}
 
   # ── Stage 3: PR gate ────────────────────────────────────────────────────────
   pr_gate:

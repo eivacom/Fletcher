@@ -9,12 +9,11 @@
        component. `cd.dotnet.yml`'s tag check reads these two elements out of this
        file, so it must stay parseable by a plain sed/xmllint extract with no SDK
        on the runner.
-       D-BIND-207: 0.preview.1 is the nuget.org preview tagged on the branch before the merge;
-       a suffix that starts with a number sorts below 0.6.0-alpha, and runbook step 2 sets the
-       suffix back to alpha. -->
+       D-BIND-207: a preview published from a branch takes a suffix that starts with a number
+       (0.6.0-0.preview.1 was the first), so it sorts below the release's alpha. -->
   <PropertyGroup>
     <VersionPrefix>0.6.0</VersionPrefix>
-    <VersionSuffix>0.preview.1</VersionSuffix>
+    <VersionSuffix>alpha</VersionSuffix>
   </PropertyGroup>
 
   <PropertyGroup>

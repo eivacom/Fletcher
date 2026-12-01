@@ -1,8 +1,10 @@
-# Integration test: a consumer of the preview bundle
+# Integration test: a consumer of the packed packages
 
-What a tester does with `fletcher-preview-0.6.0-pr.129.<run>` (BIND-9a-2, D-BIND-139), using the
-bundle and nothing else built from this repository. It is the forcing test for BIND-9a's packages,
-gateway and plugin working together as shipped, on Linux and Windows.
+What a user does with the packed NuGet packages, the gateway and the code generator, using that
+folder (the "bundle") and nothing else built from this repository (BIND-9a-2, BIND-9b-1). It is
+the forcing test for the packages, gateway and plugin working together as shipped, on Linux and
+Windows. It began as the consumer of the round's per-push preview bundle, retired before PR #129
+merged (D-BIND-174); the folder kept its name.
 
 ## What it covers
 
@@ -15,9 +17,8 @@ gateway and plugin working together as shipped, on Linux and Windows.
   references the bundle's `Eiva.Fletcher.Protoc` (BIND-9b-5, D-BIND-71) and runs `protoc` with the
   plugin it locates, `$(FletcherProtocPlugin)`, over [`fix.proto`](dotnet/PreviewConsumer/fix.proto)
   (`csharp,csharp_gateway,csharp_accessor`: the model, the native pair, the gateway pair and the
-  Arrow accessor), with the package's `$(FletcherProtoInclude)` on the include path. Its version is
-  read off the package in `nuget/`: the bundle's in a preview bundle, the protoc component's
-  elsewhere.
+  Arrow accessor), with the package's `$(FletcherProtoInclude)` on the include path. Its version,
+  the protoc component's, is read off the package in `nuget/`.
 - **A standard gRPC project** (D-BIND-158). [`GrpcConsumer.csproj`](dotnet/GrpcConsumer/GrpcConsumer.csproj)
   references `Eiva.Fletcher.Protoc` and `Grpc.Tools`, whose own protoc compiles
   [`reading.proto`](dotnet/GrpcConsumer/reading.proto), a file that imports
@@ -106,8 +107,7 @@ which [`ci.pr.yml`](../../.github/workflows/ci.pr.yml) calls and, as the gate be
 [`cd.protoc.yml`](../../.github/workflows/cd.protoc.yml) (D-BIND-177), after `package-bundle`, on
 plain `ubuntu-24.04` and `windows-2022` runners (not the devcontainer), with only this folder
 checked out. It runs on every pull request that can change what a consumer gets (the `dotnet`,
-`gateway` or `protoc` filter, or the round's own branch; D-BIND-159), against the packages just
-packed: on `feature/csharp-bindings` the 30-day preview bundle, elsewhere the same folder
-assembled for the run and kept for a day. It stays after the round merges, and BIND-9b also makes
-it the gate `cd.dotnet` and `cd.protoc` pass before a release is published. On the Linux runner
+`gateway` or `protoc` filter; D-BIND-159), against the packages just packed, assembled for the run
+and kept for a day, and it is the gate `cd.dotnet` and `cd.protoc` pass before a release is
+published. On the Linux runner
 the job then runs `minimal.sh` over the same work folder (D-BIND-172).

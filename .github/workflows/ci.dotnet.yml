@@ -10,15 +10,6 @@ concurrency:
 on:
   workflow_call:
     inputs:
-      ref:
-        description: >-
-          The commit to check out, or empty for the default (the merge ref on a pull
-          request). ci.pr.yml passes the PR head when it builds the BIND-9a preview
-          bundle, so every artifact names one commit, the one the bundle names
-          (D-BIND-145; the package-bundle job checks the two are one tree).
-        required: false
-        type: string
-        default: ''
       devcontainer-image:
         description: >-
           Pre-built devcontainer image reference (e.g.
@@ -31,15 +22,6 @@ on:
           windows-2022 runner.
         required: true
         type: string
-      package-version:
-        description: >-
-          The packages' full version, replacing Directory.Build.props'
-          VersionPrefix and VersionSuffix (BIND-9a: the per-push preview bundle
-          passes 0.6.0-pr.129.<run>, so every build has a version of its own,
-          D-BIND-138). Empty keeps the props' version.
-        required: false
-        type: string
-        default: ''
 
 # The two-job split is the one ci.integration-test.protoc-gen-fletcher-rust.yml
 # uses: Linux inside the devcontainer image (the same environment every other
@@ -79,7 +61,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             dotnet
             .github
@@ -270,7 +251,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             dotnet
             .github
@@ -470,7 +450,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             dotnet
             .github
@@ -547,35 +526,31 @@ jobs:
           # The server notice: the same, plus Arrow C++ and its NOTICE (D10C-5, d9 L8).
           bash scripts/check_third_party_notice.sh dotnet/native/licences-server/THIRD-PARTY-LICENSES.txt "${EDGE[@]}" arrow
 
-      # The commit the packages name in their README and nuspec (BIND-9a-2, D-BIND-145): the one
-      # checked out, `ref` when ci.pr passes the PR head for the preview bundle (whose
-      # package-bundle job checks it is the tree that was built), else the event's commit.
+      # The commit the packages name in their README and nuspec (BIND-9a-2, D-BIND-145): the
+      # event's commit, the one checked out. The version is Directory.Build.props'.
       - name: Pack
         shell: bash
         env:
-          SOURCE_COMMIT: ${{ inputs.ref || github.sha }}
+          SOURCE_COMMIT: ${{ github.sha }}
         run: |
-          VERSION_ARG=""
-          if [ -n "${{ inputs.package-version }}" ]; then VERSION_ARG="-p:Version=${{ inputs.package-version }}"; fi
           docker run --rm -v "${GITHUB_WORKSPACE}:/workspace" -w /workspace/dotnet -e CI=true fletcher-build bash -c "
               set -e
               dotnet restore Fletcher.slnx --locked-mode
               for P in Fletcher Fletcher.Interop Fletcher.Model Fletcher.GatewayClient; do
-                dotnet pack src/\$P/\$P.csproj -c Release --no-restore -o /workspace/dotnet/artifacts $VERSION_ARG \
+                dotnet pack src/\$P/\$P.csproj -c Release --no-restore -o /workspace/dotnet/artifacts \
                   -p:FletcherShimLinuxX64=/workspace/dotnet/native/linux-x64/libfletcher-c-abi.so \
                   -p:FletcherShimWinX64=/workspace/dotnet/native/win-x64/fletcher-c-abi.dll \
                   -p:FletcherLicenceDir=/workspace/dotnet/native/licences \
                   -p:FletcherSourceCommit=$SOURCE_COMMIT
               done
               # D10C-5: the server package, with the server shims and its own notice.
-              dotnet pack src/Fletcher.Server/Fletcher.Server.csproj -c Release --no-restore -o /workspace/dotnet/artifacts $VERSION_ARG \
+              dotnet pack src/Fletcher.Server/Fletcher.Server.csproj -c Release --no-restore -o /workspace/dotnet/artifacts \
                 -p:FletcherServerShimLinuxX64=/workspace/dotnet/native/linux-x64/server/libfletcher-c-abi-server.so \
                 -p:FletcherServerShimWinX64=/workspace/dotnet/native/win-x64/server/fletcher-c-abi-server.dll \
                 -p:FletcherLicenceDir=/workspace/dotnet/native/licences-server \
                 -p:FletcherSourceCommit=$SOURCE_COMMIT
               # BIND-9b-7 (review L14, D-BIND-173): the lockfiles, the edge and the server
-              # one per platform, travel with the packages, so a release attaches them and a
-              # preview bundle carries them in nuget/.
+              # one per platform, travel with the packages, so a release attaches them.
               for RID in linux-x64 win-x64; do
                 cp /workspace/dotnet/native/\$RID/fletcher-shim-\$RID.conan.lock /workspace/dotnet/native/\$RID/server/fletcher-shim-server-\$RID.conan.lock /workspace/dotnet/artifacts/
               done
@@ -591,7 +566,7 @@ jobs:
       - name: Check the packages
         shell: bash
         env:
-          SOURCE_COMMIT: ${{ inputs.ref || github.sha }}
+          SOURCE_COMMIT: ${{ github.sha }}
         run: bash scripts/check_dotnet_packages.sh dotnet/artifacts "$SOURCE_COMMIT"
 
       # D10C-5 (BC-17): the check must also REFUSE what it is there for. The fourteen breakages,
@@ -599,7 +574,7 @@ jobs:
       - name: Check that the package check refuses what it should
         shell: bash
         env:
-          SOURCE_COMMIT: ${{ inputs.ref || github.sha }}
+          SOURCE_COMMIT: ${{ github.sha }}
         run: python3 scripts/test_check_dotnet_packages.py dotnet/artifacts "$SOURCE_COMMIT"
 
       # D10C-7, rung 8 (d10 L4; BC-9): C#'s own batcher is gone from what SHIPS. The packed

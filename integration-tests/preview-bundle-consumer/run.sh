@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 The Fletcher Authors
 #
-# BIND-9a-2 (D-BIND-139): consumes an UNPACKED preview bundle as a tester would, using only
-# what is in it plus public tools (the .NET SDK, nuget.org for Apache.Arrow and protoc).
+# BIND-9a-2, BIND-9b-1 (D-BIND-159): consumes an UNPACKED package folder (the "bundle") as a
+# user would, using only what is in it plus public tools (the .NET SDK, nuget.org for
+# Apache.Arrow and protoc).
 #
 #   run.sh <unpacked bundle folder> [<work folder>]
 #
@@ -37,13 +38,13 @@ native() { if [ "$WINDOWS" = 1 ]; then cygpath -m "$1"; else echo "$1"; fi; }
 
 VERSION=$(sed -n 's/^version: //p' "$BUNDLE/VERSION")
 [ -n "$VERSION" ] || { echo "::error::$BUNDLE/VERSION names no version"; exit 1; }
-# The protoc component's own version (its MAJOR.MINOR is the runtime's; in a preview bundle it
-# is the bundle's version), read off the one Eiva.Fletcher.Protoc package in nuget/.
+# The protoc component's own version (its MAJOR.MINOR is the runtime's), read off the one
+# Eiva.Fletcher.Protoc package in nuget/.
 PROTOC_PACKAGES=("$BUNDLE"/nuget/Eiva.Fletcher.Protoc.[0-9]*.nupkg)
 [ "${#PROTOC_PACKAGES[@]}" -eq 1 ] && [ -f "${PROTOC_PACKAGES[0]}" ] \
   || { echo "::error::$BUNDLE/nuget must hold exactly one Eiva.Fletcher.Protoc package"; exit 1; }
 PROTOC_VERSION=$(basename "${PROTOC_PACKAGES[0]}" .nupkg); PROTOC_VERSION=${PROTOC_VERSION#Eiva.Fletcher.Protoc.}
-echo "preview bundle $VERSION, Eiva.Fletcher.Protoc $PROTOC_VERSION"
+echo "packages $VERSION, Eiva.Fletcher.Protoc $PROTOC_VERSION"
 
 rm -rf "$WORK/dotnet" "$WORK/gateway" "$WORK/plugin" "$WORK/packages"
 cp -r "$HERE/dotnet" "$WORK/"
@@ -52,7 +53,7 @@ cp -r "$WORK/dotnet/PreviewConsumer" "$WORK/dotnet/PreviewConsumerServer"
 mkdir -p "$WORK/gateway"
 
 # A downloaded zip keeps no executable bit, so the gateway is unpacked and made executable,
-# as README-preview.md tells a tester to. The plugin comes from Eiva.Fletcher.Protoc, which
+# as a user does. The plugin comes from Eiva.Fletcher.Protoc, which
 # makes itself executable.
 if [ "$WINDOWS" = 1 ]; then
   unzip -q "$BUNDLE/gateway/gateway-windows.zip" -d "$WORK/gateway"
@@ -110,4 +111,4 @@ for tfm in net8.0 net10.0; do
   echo "── $tfm, the gRPC consumer"
   dotnet run --project "$GRPC_PROJECT" -c Release -f "$tfm" --no-restore "${VERSIONS[@]}"
 done
-echo "preview bundle $VERSION: both configurations and the gRPC consumer passed on every target framework"
+echo "packages $VERSION: both configurations and the gRPC consumer passed on every target framework"

@@ -165,13 +165,22 @@ public sealed class BatchedSubscriptionTests
         gateway.Transport.ToClient(WebSocketMessageType.Binary, frame);
         gateway.Transport.ToClient(WebSocketMessageType.Binary, frame);
 
-        Received window = Take(windows);
-        Assert.Equal((GatewayBatchReason.Timeout, 0, 2L), (window.Reason, window.Ids.Length, window.Dropped));
+        // Both usually land in one window; on a loaded machine the 100 ms window can flush between
+        // them (once, in a release run on Windows under .NET 8, D-BIND-207). Either way every
+        // window is a zero-row Timeout window, and the drops add up to two.
+        long dropped = 0;
+        while (dropped < 2)
+        {
+            Received empty = Take(windows);
+            Assert.Equal((GatewayBatchReason.Timeout, 0), (empty.Reason, empty.Ids.Length));
+            dropped += empty.Dropped;
+        }
+        Assert.Equal(2L, dropped);
 
         // One row whose bytes do not decode: kept until the flush, then dropped there.
         gateway.Deliver(id, new Envelope(new byte[] { 0x00, 0x01 }));
 
-        window = Take(windows);
+        Received window = Take(windows);
         Assert.Equal((GatewayBatchReason.Timeout, 0, 1L), (window.Reason, window.Ids.Length, window.Dropped));
         Assert.Empty(window.Notes);
         Assert.Equal(3ul, client.UndecodableRows);

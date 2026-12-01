@@ -10,15 +10,6 @@ concurrency:
 on:
   workflow_call:
     inputs:
-      ref:
-        description: >-
-          The commit to check out, or empty for the default (the merge ref on a pull
-          request). ci.pr.yml passes the PR head when it builds the BIND-9a preview
-          bundle, so every artifact names one commit, the one the bundle names
-          (D-BIND-145; the package-bundle job checks the two are one tree).
-        required: false
-        type: string
-        default: ''
       devcontainer-image:
         description: >-
           Pre-built devcontainer image reference (e.g.
@@ -33,19 +24,10 @@ on:
         description: >-
           Build and upload the release artifacts (the Conan packages and the
           static plugin binaries) as a tag push does, without a tag: ci.pr.yml
-          sets it for the BIND-9a per-push preview bundle (D-BIND-136, 139) and, since
-          BIND-9b-1, whenever the package consumer test runs (D-BIND-159).
+          sets it whenever the package consumer test runs (BIND-9b-1, D-BIND-159).
         required: false
         type: boolean
         default: false
-      package-version:
-        description: >-
-          The version of the Eiva.Fletcher.Protoc NuGet package (BIND-9b-5), replacing
-          conanfile.py's: ci.pr.yml passes the preview bundle's 0.6.0-pr.129.<run>, so the
-          bundle's five packages share one version (D-BIND-138). Empty keeps conanfile.py's.
-        required: false
-        type: string
-        default: ''
     outputs:
       conan-ref:
         description: >-
@@ -75,7 +57,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             protoc/conanfile.py
             protoc/npm/package.json
@@ -108,7 +89,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             protoc
             gateway/deployers
@@ -199,7 +179,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             protoc
             gateway/deployers
@@ -306,7 +285,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             protoc/nuget
             protoc/include/fletcher
@@ -353,14 +331,10 @@ jobs:
       - name: Pack and check
         shell: bash
         env:
-          PACKAGE_VERSION: ${{ inputs.package-version }}
-          SOURCE_COMMIT: ${{ inputs.ref || github.sha }}
+          SOURCE_COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
-          VERSION=$PACKAGE_VERSION
-          if [ -z "$VERSION" ]; then
-            VERSION=$(sed -n 's/^ *version *= *"\([^"]*\)".*/\1/p' protoc/conanfile.py | head -1)
-          fi
+          VERSION=$(sed -n 's/^ *version *= *"\([^"]*\)".*/\1/p' protoc/conanfile.py | head -1)
           [ -n "$VERSION" ] || { echo "::error::no version for Eiva.Fletcher.Protoc"; exit 1; }
           D="$PWD/protoc-dist"
           dotnet pack protoc/nuget/Eiva.Fletcher.Protoc.csproj -c Release -o "$PWD/protoc-nuget" \

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Copyright (C) 2026 The Fletcher Authors
 //
-// BIND-9a-2: what a tester does with the preview bundle, end to end, with nothing else.
+// BIND-9a-2: what a user does with the packed packages and gateway, end to end, with nothing else.
 //
 //   PreviewConsumer <the bundle's gateway executable> <base|server>
 //

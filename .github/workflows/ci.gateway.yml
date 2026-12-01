@@ -10,15 +10,6 @@ concurrency:
 on:
   workflow_call:
     inputs:
-      ref:
-        description: >-
-          The commit to check out, or empty for the default (the merge ref on a pull
-          request). ci.pr.yml passes the PR head when it builds the BIND-9a preview
-          bundle, so every artifact names one commit, the one the bundle names
-          (D-BIND-145; the package-bundle job checks the two are one tree).
-        required: false
-        type: string
-        default: ''
       devcontainer-image:
         description: >-
           Pre-built devcontainer image reference (e.g.
@@ -33,8 +24,7 @@ on:
         description: >-
           Build and upload the release archives (gateway-linux.tar.gz,
           gateway-windows.zip) as a tag push does, without a tag: ci.pr.yml sets
-          it for the BIND-9a per-push preview bundle (D-BIND-135, 139) and, since
-          BIND-9b-1, whenever the package consumer test runs (D-BIND-159).
+          it whenever the package consumer test runs (BIND-9b-1, D-BIND-159).
         required: false
         type: boolean
         default: false
@@ -64,7 +54,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             gateway
             core
@@ -187,7 +176,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.ref }}
           sparse-checkout: |
             gateway
             core
