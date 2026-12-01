@@ -3203,11 +3203,12 @@ runs, since BIND-T and BIND-10 land in between.
      touches `dotnet/` and `ci.package-consumer.yml`, so the `dotnet` filter runs
      `package-consumer`; it must be green, and its job list read to confirm it ran, before the
      merge.
-   - **before the merge:** settle 0.6.0 with PR #131 (the pubsub seam), which is MINOR-sized too:
-     whichever merges first takes 0.6.0, and the other moves to 0.7.0.
+   - **before the merge:** settle 0.6.0 with PR #131 (the pubsub seam), which is MINOR-sized too.
+     **Ruled 2026-12-01 (D-BIND-208):** PR #129 takes 0.6.0, and PR #131 moves to 0.7.0.
 3. **Merge** PR #129 (out of draft, its body refreshed, the watch list read and given the
    gateway client's `AWindowOfOnlyDroppedRowsStillDeliversAZeroRowBatch`, made robust in step 2,
-   D-BIND-207).
+   D-BIND-207, and the NativeAOT smoke test's Fast DDS subscriber crash on Windows, step 2's
+   first run).
 4. **Dry runs on `main`** (D-BIND-164): dispatch `cd.dotnet` and `cd.protoc`, one after the other
    (both call `ci.protoc`, `ci.dotnet` and `ci.gateway`, whose concurrency groups cancel a second
    run on the same ref, and both run the gate, D-BIND-177; review M3), both green and recorded
@@ -3726,6 +3727,16 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   commit, the robust `AWindowOfOnlyDroppedRowsStillDeliversAZeroRowBatch` (its 18 batched cases
   pass locally on both frameworks), npm's stale `latest` (0.1.3-alpha and 0.1.1-alpha) in step 7,
   PR #131 before the merge, and the known items after step 8.
+  **Done on CI** at `f2fa83d` (`ci.pr` 46624319975, 61/61 on attempt 2, every side workflow
+  green). Attempt 1 failed only `dotnet / windows`, in the NativeAOT step's Fast DDS leg on
+  net8.0: the subscriber process exited with 0xC0000005 before receiving ("0 published"), after
+  the in-process, gateway, batched and schema checks had passed. A Fast DDS crash in a test the
+  commit did not touch; the maintainer ruled a re-run (the Fast DDS rule), and on attempt 2 both
+  frameworks published 3 and the subscriber exited 0. It joins the watch list (step 3).
+  **`package-consumer` on its non-preview path, on a pull request:** `package-bundle` read
+  `0.6.0-alpha` off the packed `Interop` and uploaded the 1-day `ci-package-bundle-46624319975-2`
+  (no `fletcher-preview-*`), and the consumer test passed on Ubuntu and Windows; the folder names
+  the pull request's merge commit, the run's own. PR #131 settled the same day (D-BIND-208).
 
 ---
 

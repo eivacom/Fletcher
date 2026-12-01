@@ -4580,3 +4580,10 @@ glibc 2.38 comes from five `__isoc23_*` functions (the build image's headers) an
   organization, accept, then remove the personal account). So every new package ID is moved to
   `EIVA` right after its first push, `Eiva.Fletcher.Protoc` at runbook step 7 among them. The
   `Eiva.` prefix is not reserved yet, so the packages show as not verified.
+- **D-BIND-208 - PR #129 takes 0.6.0; PR #131 moves to 0.7.0.** *LOCKED BY THE MAINTAINER
+  2026-12-01.* Both are MINOR-sized changes on `main` (the shared MAJOR.MINOR rule): this round
+  (the C# binding, topics one segment per package part, the gateway client's behaviour changes) and
+  PR #131 (the pubsub seam's six methods and schema-checked subscriptions, a draft since
+  2026-09-29). PR #129 is ready, carries `0.6.0-alpha` in every package since the bump (`05b2bf7`)
+  and has published `0.6.0-0.preview.1` on nuget.org, so it keeps 0.6.0, and PR #131 bumps to
+  0.7.0 when it lands. The maintainer tells #131's author. **Declined:** holding PR #129 for #131.
