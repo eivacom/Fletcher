@@ -4580,6 +4580,12 @@ glibc 2.38 comes from five `__isoc23_*` functions (the build image's headers) an
   organization, accept, then remove the personal account). So every new package ID is moved to
   `EIVA` right after its first push, `Eiva.Fletcher.Protoc` at runbook step 7 among them. The
   `Eiva.` prefix is not reserved yet, so the packages show as not verified.
+  **The licence (ruled 2026-12-01):** the preview is not a Release (`LICENSE-EXCEPTION` section 0:
+  "a preview or test build … is not a Release unless the Licensor says it is"), and EIVA does not
+  say so. It is under the LGPL-3.0 alone, though its packages carry the exception's file;
+  `0.6.0-alpha` is the first Release the exception covers. It is unlisted on nuget.org once
+  `0.6.0-alpha` is out (runbook step 5). **Declined:** declaring the preview a Release (a written
+  statement for a pipeline test, and a branch commit as the source of a Release).
 - **D-BIND-208 - PR #129 takes 0.6.0; PR #131 moves to 0.7.0.** *LOCKED BY THE MAINTAINER
   2026-12-01.* Both are MINOR-sized changes on `main` (the shared MAJOR.MINOR rule): this round
   (the C# binding, topics one segment per package part, the gateway client's behaviour changes) and

@@ -3216,8 +3216,8 @@ runs, since BIND-T and BIND-10 land in between.
    `ci.package-consumer.yml` path the tags take, on the commit they will take it on.
 5. **Clear the previews** (D-BIND-138): delete the remaining `fletcher-preview-*` artifacts and tell
    the testers to clear their NuGet caches, because `0.6.0-pr.129.N` sorts above `0.6.0-alpha`.
-   The nuget.org preview `0.6.0-0.preview.1` sorts below it and may be unlisted after the release
-   (D-BIND-207).
+   The nuget.org preview `0.6.0-0.preview.1` sorts below it; unlist it once `0.6.0-alpha` is out,
+   because it carries the exception's file but is not a Release (D-BIND-207).
 6. **nuget.org and GitHub set up for the push** (D-BIND-176), before any tag, because the first
    push of a version is final: on nuget.org, EIVA's organization has the `Eiva.` ID prefix
    reserved and two Trusted Publishing policies, owned by the organization and created by a
