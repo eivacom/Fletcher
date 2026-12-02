@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 The Fletcher Authors
+#
+name: "Verify that the release tag is on main"
+description: >-
+  Fails unless the tagged commit is on main (D-BIND-207, review M12), so a tag pushed on another
+  branch cannot publish. A preview, whose version suffix starts with a number (as
+  0.6.0-0.preview.1), may come from another branch, as D-BIND-207's first nuget.org preview did.
+
+inputs:
+  tag-prefix:
+    description: "Tag prefix including the trailing v, e.g. dotnet-v"
+    required: true
+  allow-preview:
+    description: "Let a preview version (suffix starting with a number) come from any branch"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG_PREFIX: ${{ inputs.tag-prefix }}
+        ALLOW_PREVIEW: ${{ inputs.allow-preview }}
+      run: |
+        set -euo pipefail
+        version=${GITHUB_REF_NAME#"$TAG_PREFIX"}
+        # base...head: "behind" or "identical" means the tagged commit is main's or an ancestor of it.
+        status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq .status)
+        case "$status" in
+          identical|behind)
+            echo "$GITHUB_REF_NAME ($GITHUB_SHA) is on main" ;;
+          *)
+            case "$version" in
+              *.*.*-[0-9]*)
+                if [ "$ALLOW_PREVIEW" = true ]; then
+                  echo "::notice::$GITHUB_REF_NAME is a preview from outside main ($status); allowed (D-BIND-207)"
+                  exit 0
+                fi ;;
+            esac
+            echo "::error::$GITHUB_REF_NAME ($GITHUB_SHA) is not on main (compare: $status); release tags are pushed on main"
+            exit 1 ;;
+        esac

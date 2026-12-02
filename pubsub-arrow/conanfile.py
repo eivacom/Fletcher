@@ -2,6 +2,7 @@
 # Copyright (C) 2026 The Fletcher Authors
 #
 from conan import ConanFile
+from conan.errors import ConanException
 from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps, cmake_layout
 from conan.tools.files import copy
 import os
@@ -9,14 +10,20 @@ import os
 
 class FletcherPubsubArrowConan(ConanFile):
     name = "fletcher-pubsub-arrow"
-    version = "0.5.1-alpha"
+    version = "0.6.0-alpha"
     description = "Arrow C++ wrappers around the fletcher-pubsub Publisher/Subscriber"
     license = "LGPL-3.0-or-later"
     package_type = "static-library"
     settings = "os", "compiler", "build_type", "arch"
 
-    options = {"run_tests": [True, False]}
-    default_options = {"run_tests": False}
+    # fPIC (owner ruling 2026-11-13, D9S-4): the server build of `c-abi/` links this archive
+    # into `libfletcher-c-abi-server.so`, the same case `pubsub/conanfile.py` states in full -
+    # without the option Conan never sets CMAKE_POSITION_INDEPENDENT_CODE and a Linux shared
+    # object fails to link ("relocation R_X86_64_TPOFF32 ... can not be used when making a
+    # shared object"). Deleted on Windows in config_options(), as in `pubsub`, so Windows
+    # package IDs do not change.
+    options = {"run_tests": [True, False], "fPIC": [True, False]}
+    default_options = {"run_tests": False, "fPIC": True}
 
     exports_sources = (
         "CMakeLists.txt",
@@ -31,8 +38,8 @@ class FletcherPubsubArrowConan(ConanFile):
         # Subscriber, PubSubProvider, Attachments) and arrow-bridge types
         # (Codec, ArrowRow) appear in encode/decode paths, so headers must be
         # transitively visible.
-        self.requires("fletcher-pubsub/0.5.1-alpha", transitive_headers=True)
-        self.requires("fletcher-arrow-bridge/0.5.1-alpha", transitive_headers=True, transitive_libs=True)
+        self.requires("fletcher-pubsub/0.6.0-alpha", transitive_headers=True)
+        self.requires("fletcher-arrow-bridge/0.6.0-alpha", transitive_headers=True, transitive_libs=True)
         self.requires("arrow/23.0.1", transitive_headers=True, transitive_libs=True)
         # Resolve the same zlib conflict that arrow-bridge handles: arrow pins
         # 1.2.13, openssl pulls 1.3.1.
@@ -42,6 +49,19 @@ class FletcherPubsubArrowConan(ConanFile):
 
     def package_id(self):
         del self.info.options.run_tests
+
+    def config_options(self):
+        if self.settings.os == "Windows":
+            del self.options.fPIC
+
+    def export_sources(self):
+        # D-BIND-201: Fletcher's LICENSE, COPYING (the LGPL-3.0 and the GPL-3.0 text it
+        # incorporates) and LICENSE-EXCEPTION are at the repository root, above this recipe;
+        # package() ships all three.
+        for name in ("LICENSE", "COPYING", "LICENSE-EXCEPTION"):
+            if not copy(self, name, src=os.path.join(self.recipe_folder, ".."),
+                        dst=self.export_sources_folder):
+                raise ConanException(f"{name} is not at the repository root above {self.recipe_folder}")
 
     def layout(self):
         cmake_layout(self)
@@ -59,9 +79,14 @@ class FletcherPubsubArrowConan(ConanFile):
         cmake.configure()
         cmake.build()
         if self.options.run_tests:
-            cmake.test()
+            # Everything but the `heavy` label (domain 7 D11): those tests run on request with
+            # `ctest -L heavy`. CMake.ctest runs under the run environment, like cmake.test().
+            cmake.ctest(cli_args=["-LE", "heavy", "--output-on-failure"])
 
     def package(self):
+        # D-BIND-201: Fletcher's own licence texts, under licenses/ as Conan packages carry them.
+        for name in ("LICENSE", "COPYING", "LICENSE-EXCEPTION"):
+            copy(self, name, src=self.source_folder, dst=os.path.join(self.package_folder, "licenses"))
         copy(self, "*.hpp",
              src=os.path.join(self.source_folder, "include"),
              dst=os.path.join(self.package_folder, "include"),

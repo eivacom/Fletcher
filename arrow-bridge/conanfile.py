@@ -2,6 +2,7 @@
 # Copyright (C) 2026 The Fletcher Authors
 #
 from conan import ConanFile
+from conan.errors import ConanException
 from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps, cmake_layout
 from conan.tools.files import copy
 import os
@@ -9,14 +10,20 @@ import os
 
 class FletcherArrowBridgeConan(ConanFile):
     name = "fletcher-arrow-bridge"
-    version = "0.5.1-alpha"
+    version = "0.6.0-alpha"
     description = "Fletcher Arrow C++ bridge — Codec, ArrowRowView, CRS utilities"
     license = "LGPL-3.0-or-later"
     package_type = "static-library"
     settings = "os", "compiler", "build_type", "arch"
 
-    options = {"run_tests": [True, False]}
-    default_options = {"run_tests": False}
+    # fPIC (owner ruling 2026-11-13, D9S-4): the server build of `c-abi/` links this archive
+    # into `libfletcher-c-abi-server.so`, the same case `pubsub/conanfile.py` states in full -
+    # without the option Conan never sets CMAKE_POSITION_INDEPENDENT_CODE and a Linux shared
+    # object fails to link ("relocation R_X86_64_TPOFF32 ... can not be used when making a
+    # shared object"). Deleted on Windows in config_options(), as in `pubsub`, so Windows
+    # package IDs do not change.
+    options = {"run_tests": [True, False], "fPIC": [True, False]}
+    default_options = {"run_tests": False, "fPIC": True}
 
     exports_sources = (
         "CMakeLists.txt",
@@ -29,7 +36,7 @@ class FletcherArrowBridgeConan(ConanFile):
     def requirements(self):
         # core types appear in arrow-bridge's public interface (codec.hpp →
         # core/types.hpp), so headers must be transitively visible.
-        self.requires("fletcher-core/0.5.0-alpha", transitive_headers=True)
+        self.requires("fletcher-core/0.6.0-alpha", transitive_headers=True)
         self.requires("arrow/23.0.1", transitive_headers=True, transitive_libs=True)
         # Resolve a transitive zlib conflict between arrow (pins 1.2.13) and
         # openssl (range >=1.2.11 <2, resolves to 1.3.1). Pin to 1.3.1.
@@ -39,6 +46,19 @@ class FletcherArrowBridgeConan(ConanFile):
 
     def package_id(self):
         del self.info.options.run_tests
+
+    def config_options(self):
+        if self.settings.os == "Windows":
+            del self.options.fPIC
+
+    def export_sources(self):
+        # D-BIND-201: Fletcher's LICENSE, COPYING (the LGPL-3.0 and the GPL-3.0 text it
+        # incorporates) and LICENSE-EXCEPTION are at the repository root, above this recipe;
+        # package() ships all three.
+        for name in ("LICENSE", "COPYING", "LICENSE-EXCEPTION"):
+            if not copy(self, name, src=os.path.join(self.recipe_folder, ".."),
+                        dst=self.export_sources_folder):
+                raise ConanException(f"{name} is not at the repository root above {self.recipe_folder}")
 
     def layout(self):
         cmake_layout(self)
@@ -59,6 +79,9 @@ class FletcherArrowBridgeConan(ConanFile):
             cmake.test()
 
     def package(self):
+        # D-BIND-201: Fletcher's own licence texts, under licenses/ as Conan packages carry them.
+        for name in ("LICENSE", "COPYING", "LICENSE-EXCEPTION"):
+            copy(self, name, src=self.source_folder, dst=os.path.join(self.package_folder, "licenses"))
         copy(self, "*.hpp",
              src=os.path.join(self.source_folder, "include"),
              dst=os.path.join(self.package_folder, "include"),
