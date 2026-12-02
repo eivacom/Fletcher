@@ -31,7 +31,8 @@ would be defined once per assembly and collide in an application that references
 takes `Apache.Arrow` only, so a gateway or WASM application can use the generated model without
 native assets (D-BIND-72). User-defined messages are not in it.
 
-All five target **`net8.0;net10.0`**. The three that use Arrow pin `Apache.Arrow` **exactly** (`[23.0.0]`; `Interop` and `Server` take no Arrow package): that is
+All five target **`net8.0;net10.0`**. .NET 8 left support on 10 November 2026, so 0.6 is the
+last MINOR version to target it and the next drops `net8.0` (D-BIND-206). The three that use Arrow pin `Apache.Arrow` **exactly** (`[23.0.0]`; `Interop` and `Server` take no Arrow package): that is
 the version `tests/Fletcher.Tests/ArrowCDataInterfaceTests.cs` proved carries every Arrow type the
 wire-format mapping produces across the Arrow C Data Interface (16 types, `struct`,
 `list<struct>`, `map<utf8,int32>`, a timezone-carrying timestamp and a duration among them, and

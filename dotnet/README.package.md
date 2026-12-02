@@ -34,7 +34,8 @@ their generated code. The C# for your messages comes from Fletcher's `protoc` pl
 subscriber, `csharp_gateway` for the gateway pair, `csharp_accessor` for the Arrow view, and
 `csharp_model_only` to leave the native pair out).
 
-Every package targets .NET 8 and .NET 10.
+Every package targets .NET 8 and .NET 10. .NET 8 left Microsoft's support on 10 November 2026,
+so 0.6 is the last MINOR version to target it; the next one targets .NET 10 only.
 
 ## From a `.proto` to publish and subscribe
 
