@@ -3219,8 +3219,8 @@ runs, since BIND-T and BIND-10 land in between.
    The nuget.org preview `0.6.0-0.preview.1` sorts below it; unlist it once `0.6.0-alpha` is out,
    because it carries the exception's file but is not a Release (D-BIND-207).
 6. **nuget.org and GitHub set up for the push** (D-BIND-176), before any tag, because the first
-   push of a version is final: on nuget.org, EIVA's organization has the `Eiva.` ID prefix
-   reserved and two Trusted Publishing policies, owned by the organization and created by a
+   push of a version is final: on nuget.org, EIVA's organization has two Trusted Publishing
+   policies, owned by the organization and created by a
    maintainer who stays a member (owner `eivacom`, repository `Fletcher`, workflow files
    `cd.dotnet.yml` and `cd.protoc.yml`, environment `nuget-org`; packages by exact ID, one per
    line: the five of `cd.dotnet` in the first, `Eiva.Fletcher.Protoc` in the second, so neither
@@ -3236,8 +3236,19 @@ runs, since BIND-T and BIND-10 land in between.
    GitHub creates a missing environment, unprotected, the first time a job names it, so the
    `npm` environment's tag rule is set before the next `protoc` or `gateway-client` tag.
    **Done 2026-11-30 (D-BIND-207):** the two policies (owned by `EIVA`), the environment
-   `nuget-org` (with a required reviewer) and `NUGET_USER`. **Still open:** the `Eiva.` prefix,
-   the `npm` environment, the npm Trusted Publishers' environment and the tag ruleset.
+   `nuget-org` (with a required reviewer) and `NUGET_USER`. **Done 2026-12-02:** the environment
+   `npm` (the tags `protoc-v*` and `gateway-client-v*`, the same required reviewer, no secrets),
+   checked; the npm Trusted Publishers of both packages name the environment `npm`, set by a
+   maintainer but not readable from outside the packages' settings, so the first `protoc` and
+   `gateway-client` publishes confirm it (a wrong environment is refused before the upload: fix
+   it and re-run the job); and the tag ruleset `Release tags` (active; creating, moving and
+   deleting a tag restricted, the maintainers' team the only bypass) over all ten release
+   patterns, `core-v*`, `pubsub-v*`, `arrow-bridge-v*`, `pubsub-arrow-v*`,
+   `fastdds-pubsub-provider-v*`, `xrcedds-pubsub-provider-v*`, `gateway-v*`, `gateway-client-v*`,
+   `protoc-v*` and `dotnet-v*`, checked. **Moved after step 7 (ruled 2026-12-02):** the `Eiva.`
+   prefix. A reserved prefix that is not public refuses a new ID from anyone but its owner, and
+   a first push by Trusted Publishing lands with the policy creator's account, so it could refuse
+   `Eiva.Fletcher.Protoc`'s first push.
 7. **Tag `0.6.0-alpha`**, each tag on the merge commit and its workflow green before the next:
    `core`, `pubsub`, `arrow-bridge`, `pubsub-arrow`, `fastdds-pubsub-provider`,
    `xrcedds-pubsub-provider`, then `gateway`, `gateway-client`, `protoc` (also
@@ -3248,7 +3259,9 @@ runs, since BIND-T and BIND-10 land in between.
    job is re-run after the cause is fixed (`--skip-duplicate`). A new package ID is owned by the
    policy creator's account after its first push, not by `EIVA` (D-BIND-207): right after the
    `protoc` tag, `Eiva.Fletcher.Protoc` is moved to `EIVA` (add the organization as owner, accept,
-   remove the personal account) and its page checked. npm's `latest` dist-tag of both packages
+   remove the personal account) and its page checked. Then the `Eiva.` prefix is requested from
+   nuget.org (an email to account@nuget.org: the organization `EIVA`, the prefix `Eiva.*`, not
+   public), every `Eiva.*` ID being owned by `EIVA` by then (step 6). npm's `latest` dist-tag of both packages
    still points at 0.1.x: after the `gateway-client` and `protoc` tags it is moved to
    `0.6.0-alpha` (`npm dist-tag add <package>@0.6.0-alpha latest`, by a maintainer), or an install
    without a version keeps getting 0.1.x. The `protoc` and `dotnet`
@@ -3737,6 +3750,22 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
   `0.6.0-alpha` off the packed `Interop` and uploaded the 1-day `ci-package-bundle-46624319975-2`
   (no `fletcher-preview-*`), and the consumer test passed on Ubuntu and Windows; the folder names
   the pull request's merge commit, the run's own. PR #131 settled the same day (D-BIND-208).
+- **2026-12-01 and 2026-12-02: the last records, the merge and the dry runs.**
+  - **Done on CI:** `0e78caa`, D-BIND-208 and the step 2 record (`ci.pr` 46641275685, 61/61 on
+    the first attempt); `966f050`, the preview outside the licence exception (D-BIND-207;
+    `ci.pr` 46709227482, 61/61 on attempt 2, after attempt 1's npm code generator test could not
+    download `protoc` from GitHub); `0b71791`, the READMEs saying that .NET 8 left support on
+    10 November 2026 and that 0.6 is the last MINOR to target it (D-BIND-206; `ci.pr`
+    46910933513, 61/61 on the first attempt). Every side workflow green each time.
+  - **Step 3, the merge:** PR #129's description refreshed and the pull request marked ready on
+    2026-12-02; approved on `0b71791`, every check green and the nine review threads resolved;
+    squash-merged as `73f6a09`, whose tree is `0b71791`'s.
+  - **Step 4, the dry runs on `main` at `73f6a09`:** `cd.dotnet` (run 46923106849) and then
+    `cd.protoc` (run 46927868230), both green on the first attempt, 13 jobs each, with their
+    publishing jobs skipped (`release` and `nuget-org`; `npm-publish`, `create-release` and
+    `nuget-org`). Each gate's bundle held the six packages as `0.6.0-alpha` under `73f6a09`, and
+    the consumer test passed on Ubuntu 24.04 and Windows 2022.
+  - **Step 6:** done on 2026-12-02 but for the `Eiva.` prefix, which moved after step 7.
 
 ---
 
@@ -3773,7 +3802,8 @@ so there is no ELF-style interposition, and P/Invoke finds `fl_binding_abi_versi
 name — but the export table is bloat the packed-size budget pays for, and the "exports
 only what the header declares" property is currently Linux-only. Fixing it means
 changing how the dependency is built, which is a BIND-9 question with the size budget
-in hand, not a BIND-0 one.
+in hand, not a BIND-0 one. **Closed 2026-10-22 (D-BIND-157):** the Windows exports are
+accepted (risk N-10) and revisited only if `Interop`'s 12 MB packed ceiling is hit.
 
 **All three of BIND-2's decisions are now closed.** Two were raised by BIND-2b and
 ruled at BIND-2's conformance review on 2026-09-18 (detail in BIND-2's state
@@ -3791,7 +3821,9 @@ D-BIND-32, where it is recorded in full.
 the containment site (`new[]` in the test binary) and releases it with the shim's
 exported `fl_error_dispose` (`delete[]` in the shim). One heap today, two the
 moment the shim stops sharing a runtime with the test binary — which is D-BIND-32's own argument,
-mirrored. Two lines to fix, and it belongs to BIND-2 rather than to BIND-3.
+mirrored. Two lines to fix, and it belongs to BIND-2 rather than to BIND-3. **Fixed at
+BIND-2:** the test releases its own message through a file-local `DisposeLocal`
+(`c-abi/tests/test_containment.cpp`; progress log, BIND-2).
 
 Three actions remain besides, none an engineering one:
 
@@ -3803,6 +3835,7 @@ Three actions remain besides, none an engineering one:
    Publishing and the `Eiva.Fletcher.*` prefix are deferred until the packages go external.~~
    **Replaced 2026-10-28 by D-BIND-176:** nuget.org by Trusted Publishing; the prefix
    reservation, the two policies, the environment and the tag ruleset are runbook step 6.
+   **Done 2026-12-02** but for the prefix, which moved after runbook step 7.
 3. **ADO**: 18689 pointed at the committed plan; 16353's accessor wording corrected.
 
 ---
