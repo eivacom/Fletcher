@@ -3,10 +3,10 @@
 Round **BIND** (C# bindings + generated TypeScript pub/sub). The small digest the
 architect / architect-reviewer / compliance steps must honour. Full rationale:
 [BIND-csharp-bindings.md](BIND-csharp-bindings.md); native transport:
-[BIND-native-transport.md](../docs/archive/BIND/BIND-native-transport.md).
+[BIND-native-transport.md](BIND-native-transport.md).
 
 **Upstream oracles that win on any conflict:**
-[../docs/archive/GIR/GIR-locked-decisions.md](../docs/archive/GIR/GIR-locked-decisions.md) (the generator IR — merged) and
+[docs/archive/GIR/GIR-locked-decisions.md](../GIR/GIR-locked-decisions.md) (the generator IR — merged) and
 `docs/protocol-driver-abi-spec.md` + `plans/PDA-locked-decisions.md`
 (the driver ABI — **in flight on `feature/protocol-driver-abi`**; both paths
 resolve once PDA merges, so they are deliberately not links yet). A proposed deviation from anything here is
@@ -20,8 +20,8 @@ weeks. A ruling is recorded the same turn it is made in:
 1. **this digest** — the entry itself;
 2. **[BIND-csharp-bindings.md](BIND-csharp-bindings.md)** — the decision table and
    the affected item's rows;
-3. **[BIND-csharp-development-plan.md](../docs/archive/BIND/BIND-csharp-development-plan.md)** — §2 and §7;
-4. **[BIND-architecture-diagrams.md](../docs/archive/BIND/BIND-architecture-diagrams.md)** — **if the
+3. **[BIND-csharp-development-plan.md](BIND-csharp-development-plan.md)** — §2 and §7;
+4. **[BIND-architecture-diagrams.md](BIND-architecture-diagrams.md)** — **if the
    ruling changes a shape, a name, a count or a direction.**
 
 The fourth is the one that rots, and it rots invisibly: prose contradicts itself in
@@ -389,7 +389,7 @@ commit.
 
 ---
 
-## Rulings of 2026-09-11 (folded from [BIND-csharp-development-plan.md](../docs/archive/BIND/BIND-csharp-development-plan.md) §2 and §7)
+## Rulings of 2026-09-11 (folded from [BIND-csharp-development-plan.md](BIND-csharp-development-plan.md) §2 and §7)
 
 D-BIND-17 to D-BIND-22 are proposals in the development plan and are inserted here,
 in order, as their questions are ruled. D-BIND-23 was ruled with Q1 and lands first.
@@ -429,7 +429,7 @@ is a copy-paste from the RBA feature; the ADO text is corrected to say what is m
 - **D-BIND-18 — The delivery thunk owns the lifetime bookkeeping; re-entrant `Subscribe` is
   refused in managed code and the sanctioned route is an explicit async helper.** *LOCKED BY
   THE MAINTAINER 2026-09-11 (Q4).* From constraints 2, 3, 4, 5 and 8 of
-  [BIND-csharp-inherited-constraints.md](../docs/archive/BIND/BIND-csharp-inherited-constraints.md). Each managed
+  [BIND-csharp-inherited-constraints.md](BIND-csharp-inherited-constraints.md). Each managed
   subscription carries an atomic in-flight counter the thunk maintains (increment on entry,
   decrement on exit) and a `retired` flag set by `Unsubscribe`; because the seam guarantees no
   invocation *begins* after `Unsubscribe` returns, **whoever brings the counter to zero after
@@ -577,7 +577,7 @@ is a copy-paste from the RBA feature; the ADO text is corrected to say what is m
   and needs no ruling; shipping a RID the CI does not run is a STOP-AND-ASK.
 
 **Interface rulings (Q15–Q18, 2026-09-11), recorded in
-[BIND-csharp-public-surface.md](../docs/archive/BIND/BIND-csharp-public-surface.md) §2 and binding on BIND-4/6/7/8:**
+[BIND-csharp-public-surface.md](BIND-csharp-public-surface.md) §2 and binding on BIND-4/6/7/8:**
 `Envelope` and its (de)serialisation live in `Eiva.Fletcher.GatewayClient` only; nothing on
 the native path exposes them (Q15). The generated C# subscriber has **no** `SubscribeInPlace`;
 its purpose in C++ is avoiding a per-sample allocation and the C# answer is batch delivery
@@ -4577,9 +4577,12 @@ glibc 2.38 comes from five `__isoc23_*` functions (the build image's headers) an
   member stays an admin member of the organization. Trusted Publishing created the five new IDs and
   took the symbol packages. The new IDs were owned by the creator's account, not by the policies'
   owner (`EIVA`, as both policies show); the maintainer moved all five to `EIVA` (add the
-  organization, accept, then remove the personal account). So every new package ID is moved to
-  `EIVA` right after its first push, `Eiva.Fletcher.Protoc` at runbook step 7 among them. The
-  `Eiva.` prefix is not reserved yet, so the packages show as not verified.
+  organization, accept, then remove the personal account). So every new package ID's owners are
+  checked right after its first push, and it is moved to `EIVA` if `EIVA` is not its only owner.
+  **Corrected 2026-12-03:** `Eiva.Fletcher.Protoc`'s first push (runbook step 7) landed owned by
+  `EIVA` alone, with no move, so a new ID does not always land with the creator's account; why the
+  preview's five did is not known. The `Eiva.` prefix is not reserved yet, so the packages show as
+  not verified.
   **The licence (ruled 2026-12-01):** the preview is not a Release (`LICENSE-EXCEPTION` section 0:
   "a preview or test build … is not a Release unless the Licensor says it is"), and EIVA does not
   say so. It is under the LGPL-3.0 alone, though its packages carry the exception's file;

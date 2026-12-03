@@ -271,7 +271,7 @@ removed it is maintained minimally but kept compliant. **Revised 2026-11-12** (e
 fixes; C# does not ship to `main` before the switch. (3) **A C# subscription whose first row
 arrives before its schema follows domain 7** (L8, L13): losses reported, assembly once the schema
 arrives; not undecodable for life.
-**Applies to:** D-BIND-64 and D-BIND-25 in `plans/BIND-csharp-bindings.md` (to be amended by the C#
+**Applies to:** D-BIND-64 and D-BIND-25 in `docs/archive/BIND/BIND-csharp-bindings.md` (to be amended by the C#
 switch round); ⚠ see the collision recorded next.
 *Ingested (D7O close, 2026-11-12): (1) domain-map row 10 (verified); (2) as revised by the entry below, register BC-9 status (D-BIND-64 to be annotated by the C# switch round). Not ingested: (3) a C# late schema follows domain 7 — domain 10 is only `anticipated`; named in domain-map "Where this map is incomplete".*
 
@@ -358,7 +358,7 @@ those refusals). (3) **The shim's row codec is domain 2's**; domain 9 hosts it (
 domain 2). (4) **Domain 9's laws L1–L17 are confirmed** as amended by (1)–(3); domain 9 is `specified`.
 **Applies to:** `docs/domains/d9-c-abi-shim.md`, `docs/domains/d2-row-encoding.md`,
 `docs/domain-map.md` rows 2 and 9; BIND D-BIND-13, -17, -157, Decision 6 (annotations owed).
-*Ingested (D9S pre-round, 2026-11-13): (1) d9 D22, L5, L17, §5 D8/D9/D18; (2) d9 D23, L12, L16, §4; (3) d9 D24, L10 (moved), and `docs/domains/d2-row-encoding.md` (former d9 L10); (4) d9 D25 and status `specified`; `docs/domain-map.md` rows 2 and 9 (all verified, written when domain 9 was specified). The owed annotations are now written: `plans/BIND-locked-decisions.md` D-BIND-1a rider ii, D-BIND-13, D-BIND-17, D-BIND-157 (kept for the base package); `plans/BIND-csharp-bindings.md` Decision 6 row and the Part 2 packaging prose.*
+*Ingested (D9S pre-round, 2026-11-13): (1) d9 D22, L5, L17, §5 D8/D9/D18; (2) d9 D23, L12, L16, §4; (3) d9 D24, L10 (moved), and `docs/domains/d2-row-encoding.md` (former d9 L10); (4) d9 D25 and status `specified`; `docs/domain-map.md` rows 2 and 9 (all verified, written when domain 9 was specified). The owed annotations are now written: `docs/archive/BIND/BIND-locked-decisions.md` D-BIND-1a rider ii, D-BIND-13, D-BIND-17, D-BIND-157 (kept for the base package); `docs/archive/BIND/BIND-csharp-bindings.md` Decision 6 row and the Part 2 packaging prose.*
 
 ## 2026-11-13 — D9S pre-round: batch ownership, version, error code, what C# loads
 > Batch owner: "Borrowed; keep by moving (Recommended)"
@@ -563,7 +563,7 @@ status, origin `Handover` (4) and message**; C#'s origin enum gains code 4. (4) 
 D-BIND-59 (3) (null batch = schema not opened only) and C#'s schema-less first-row latch are revised by 2026-11-12 (:203)**; C#
 follows domain 7 (d7 L7, L9, L12).
 **Applies to:** d10 L2, L6, L9, L13, L14, Q3, Q5, Q6; BIND-locked-decisions annotations.
-*Ingested (D10C close, 2026-11-17): (1) d10 D25 and L6; (2) d10 D24 and L14 V12; d9 Q11 marked answered; (3) d10 D26, L2 and L9; (4) d10 D27, L13 and L14 (V1, V2, V4, V11); the BIND annotations (D-BIND-8, -59, -64) in `plans/BIND-locked-decisions.md`. Each cited :551.*
+*Ingested (D10C close, 2026-11-17): (1) d10 D25 and L6; (2) d10 D24 and L14 V12; d9 Q11 marked answered; (3) d10 D26, L2 and L9; (4) d10 D27, L13 and L14 (V1, V2, V4, V11); the BIND annotations (D-BIND-8, -59, -64) in `docs/archive/BIND/BIND-locked-decisions.md`. Each cited :551.*
 
 ## 2026-11-15 — D10C: domain 10 confirmed; the round's purpose
 > Confirm d10: "Confirm (Rec.)"
@@ -615,7 +615,7 @@ no domain-7 code or law changes, and d7's document picks up the test names at it
 **Rulings:** (1) **The server package's NuGet id is `Eiva.Fletcher.Server`**: it carries only the server shim and depends on
 `Eiva.Fletcher.Interop` (d10 L15). (2) **D-BIND-134, -139, -140, -142 and -173 are annotated "extended to five packages / two
 shims (:337 (1))", text kept.**
-**Applies to:** d10 L15, §2; register BC-17; plans/BIND-locked-decisions.md.
+**Applies to:** d10 L15, §2; register BC-17; docs/archive/BIND/BIND-locked-decisions.md.
 *Ingested (D10C close, 2026-11-17): (1) d10 §1 and §2 "Server package" and L15 (already cited); register BC-17; d9 §1 supersession note; (2) BIND annotations on D-BIND-134, -139, -140, -142 and -173 (already present). Cited :605.*
 
 ## 2026-11-16 — D10C-5: one licence notice for the server package across platforms
@@ -715,5 +715,5 @@ Release that carries it. `PackageLicenseExpression` stays `LGPL-3.0-or-later` (D
 int.MaxValue) arrives as a counted null batch without status**; no code change. (2) **The close commit may correct stale facts in d9
 (§1, D29, L13's body, Findings) and d7 (L15's mark), citing D10C rulings; no law's meaning changes.** (3) **D-BIND-175 is annotated
 "approved by EIVA legal 2026-11-17; wired", text kept.**
-**Applies to:** d10 L9; d9; d7 L15; plans/BIND-locked-decisions.md D-BIND-175.
+**Applies to:** d10 L9; d9; d7 L15; docs/archive/BIND/BIND-locked-decisions.md D-BIND-175.
 *Ingested (D10C close, 2026-11-17): (1) d10 L9's statement (the second named residue) and body, and D26, cited :694 (1); (2) applied: d9 §1, L13 Tests, D29, §6 domain-10 list, Q5a, Q9, Q11 and Findings (d)5-6; d7 L15's mark; each note cites the D10C ruling and :694 (2); no law's meaning changed; (3) BIND D-BIND-175 annotated, text kept.*

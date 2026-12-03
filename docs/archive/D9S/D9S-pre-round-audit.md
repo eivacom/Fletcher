@@ -18,8 +18,8 @@ Domain 9 (C ABI shim): packaging, wrong build, codec owner, laws confirmed"**. T
 **Corpus audited:** `docs/domains/d9-c-abi-shim.md` (§1, §2, §3 L1–L17, §4–§8); domain 7's obligations
 on the shim (`docs/domains/d7-batch-assembly.md` §4, §6, L9, L10, L12, L15; register BC-8, BC-9);
 domain 2's L2, L8 as they cover the hosted codec; the shim-governing parts of
-`plans/BIND-csharp-bindings.md` (Decision table rows 4 and 6, Part 2 packages, value transfer) and
-`plans/BIND-locked-decisions.md` (D-BIND-1a and riders, -2a, -3, -13, -17, -19, -20, -31, -59, -68,
+`docs/archive/BIND/BIND-csharp-bindings.md` (Decision table rows 4 and 6, Part 2 packages, value transfer) and
+`docs/archive/BIND/BIND-locked-decisions.md` (D-BIND-1a and riders, -2a, -3, -13, -17, -19, -20, -31, -59, -68,
 -148, -149, -157); `c-abi/include/fletcher/abi/binding.h` doc comments and `c-abi/README.md` (tier 2,
 survey); the test corpus and CI checks that pin shim behaviour (part C).
 

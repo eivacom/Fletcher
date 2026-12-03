@@ -1,7 +1,7 @@
 # BIND-7 — conformance to its acceptance
 
 Graded at `8e97ebb` by the tests-and-acceptance reviewer of `BIND-7-codereview.md`, read-only, against
-the acceptance in `plans/BIND-csharp-bindings.md` (### BIND-7) and the tracker row's forcing tests.
+the acceptance in `docs/archive/BIND/BIND-csharp-bindings.md` (### BIND-7) and the tracker row's forcing tests.
 **Five of six criteria MET, one PARTLY; both forcing tests MET.**
 
 | # | Criterion | Grade | Evidence |

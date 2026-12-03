@@ -1,6 +1,6 @@
 # Fletcher — Architecture & Data-Flow Diagrams (BIND round input)
 
-Companion to [BIND-csharp-bindings.md](../../../plans/BIND-csharp-bindings.md). Diagrams are
+Companion to [BIND-csharp-bindings.md](BIND-csharp-bindings.md). Diagrams are
 Mermaid, so this file renders directly on GitHub, in VS Code, and in any Mermaid-
 aware Markdown viewer.
 
@@ -12,7 +12,7 @@ aware Markdown viewer.
 > that rots.** It says in pictures what the decisions digest, the tracker and the
 > development plan say in prose — so a ruling that changes a shape, a name, a count
 > or a direction has to sweep this file too. That is now written down as the fourth
-> place in [BIND-locked-decisions.md](../../../plans/BIND-locked-decisions.md#where-a-ruling-has-to-land--four-places-not-three).
+> place in [BIND-locked-decisions.md](BIND-locked-decisions.md#where-a-ruling-has-to-land--four-places-not-three).
 > On 2026-09-18 a sweep found **eight** claims here that a later ruling had
 > invalidated, including a sequence drawing a design D-BIND-1 had explicitly
 > refused. Prose that contradicts itself gets noticed; a diagram just draws the old

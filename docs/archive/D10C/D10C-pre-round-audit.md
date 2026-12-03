@@ -16,9 +16,9 @@ from the confirmed `74bf308` only in its status header (`git diff 74bf308 HEAD`)
 
 **Corpus audited:** `docs/domains/d10-csharp-binding.md` (§1–§8, Findings; L1–L15, D1–D27); the
 ledger; d9 and d7 where d10 cites them (d9 §4, §6, §7 Q5a/Q9/Q11, L2, L14, L18; d7 L5, L7–L9, L12,
-L15, §6); `docs/domains/bounded-context-register.md` (BC-1 to BC-15); `plans/BIND-locked-decisions.md`
+L15, §6); `docs/domains/bounded-context-register.md` (BC-1 to BC-15); `docs/archive/BIND/BIND-locked-decisions.md`
 (D-BIND-1, -1a, -2a, -8, -13, -17 to -20, -24, -25, -27, -57 to -59, -63 to -68, -74, -79, -81, -120,
--133, -134, -141, -142, -144, -146 to -149, -155, -157, -172) and `plans/BIND-csharp-bindings.md`
+-133, -134, -141, -142, -144, -146 to -149, -155, -157, -172) and `docs/archive/BIND/BIND-csharp-bindings.md`
 (Decision table, Part 2, BIND-5), searched not read whole; `dotnet/README.md`,
 `dotnet/README.package.md`, `dotnet/PREVIEW-TESTERS.md`; doc comments of `SubscriberArrow.cs`,
 `FletcherException.cs`, `NativeLoader.cs`, `Fletcher.Interop.csproj`; the shim's edge refusal
@@ -114,7 +114,7 @@ enforces "only Interop" at `:113` and lists four packages at `:74`.
 | A47 | §8 rule 6, the managed-batcher test sort | L13, L14, D24, :484 | **FINDING F8**: (a) `AFixedSizeListArrivesNonNull` is listed as a case d7 may lack; d7 has `FixedSizeListWithNamedItemArrivesNonNull`. (b) `ADictionaryColumnKeepsItsNulls` and `BatchesAreWellFormed` are listed "kept" but each asserts the dictionary column as `StringArray` (forbidden by D24). (c) `OnTheDefaultInProcessLoopback…DropsAndCountsEveryRow` is listed "retire"; its assertions are exactly d7's `SchemaDeclaredAfterSubscribeDropsReportedAtUnsubscribe` outcome (null `Closing`, all rows dropped). (d) `ATimerHandlerThatCancelsDuringADeliveryDoesNotDeadlock` is listed "retire"; its assertions hold under d7. (e) `TopicOptionsReachTheProviderThroughBothForms` is missing: its batched half passes on the edge build's NotSupported, whatever happens to the options (tolerance). Part C has the corrected sort. |
 | A48 | §8 "A case domain 7 lacks is ported to domain 7 by a domain-7 round, or the owner rules it dropped; it is never kept alive in C#" | :203 | OK |
 
-### `plans/BIND-locked-decisions.md` (tier 2)
+### `docs/archive/BIND/BIND-locked-decisions.md` (tier 2)
 
 | # | Clause (source) | Governing law / ruling | Verdict |
 |---|---|---|---|
@@ -153,7 +153,7 @@ enforces "only Interop" at `:113` and lists four packages at `:74`.
 | A81 | D-BIND-155 dynamic CRT | D18 | OK |
 | A82 | D-BIND-157 (annotated: kept for the base package) | L15 | OK |
 
-### `plans/BIND-csharp-bindings.md` (tier 2)
+### `docs/archive/BIND/BIND-csharp-bindings.md` (tier 2)
 
 | # | Clause (source) | Governing law / ruling | Verdict |
 |---|---|---|---|
@@ -426,8 +426,8 @@ Not ports (d7 has the case): `AFixedSizeListArrivesNonNull` (`FixedSizeListWithN
 | `docs/domains/d9-c-abi-shim.md` | **survey** (read-only; a domain-9 change needs a named exception) | the C surface, L2, L14, L18, §6, Q9 |
 | `docs/domains/d7-batch-assembly.md` and `pubsub-arrow/tests` | **survey** (read-only) | batching semantics (L14), the Q9 target |
 | `docs/domains/d2-row-encoding.md` | **survey** | dictionary answers of the two codecs (D24, R-5) |
-| `plans/BIND-locked-decisions.md` | **survey** (tier 2); **round** only for the owed annotations (B1, F11) | inherited decisions D18 |
-| `plans/BIND-csharp-bindings.md` | **survey** (tier 2); **round** for the BIND-5 annotation (B1) | |
+| `docs/archive/BIND/BIND-locked-decisions.md` | **survey** (tier 2); **round** only for the owed annotations (B1, F11) | inherited decisions D18 |
+| `docs/archive/BIND/BIND-csharp-bindings.md` | **survey** (tier 2); **round** for the BIND-5 annotation (B1) | |
 | `c-abi/include/fletcher/abi/binding.h` | **survey** | what C# mirrors (L2) |
 | `dotnet/README.md`, `README.package.md`, `PREVIEW-TESTERS.md`, SA/FE/NL doc comments, `Fletcher.Interop.csproj` | **round** (tier 3, owed) | F15–F17, F27 |
 | `docs/domain-map.md` | **survey** | row 10, planned order 6 |
