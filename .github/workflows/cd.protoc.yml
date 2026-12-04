@@ -103,6 +103,13 @@ jobs:
     runs-on: ubuntu-latest
     # D-BIND-176: deployable from the release tags only, as the nuget-org environment is.
     environment: npm
+    # One publish of this package at a time, across release tags, queued in order and never
+    # cancelled: the dist-tag step reads npm's `latest`, and a second publish running beside it
+    # could otherwise put an older version on `latest` (resolve-npm-dist-tag). `queue: max` as in
+    # ci.setup-devcontainer-image.yml.
+    concurrency:
+      group: npm-publish-protoc-gen-fletcher
+      queue: max
     # id-token: write is required for `npm publish --provenance` to mint
     # an OIDC token that npm exchanges for a signed Sigstore attestation
     # linking the package back to this exact workflow run. Matches the

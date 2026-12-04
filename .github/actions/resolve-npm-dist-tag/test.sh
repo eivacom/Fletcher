@@ -29,6 +29,16 @@ expect 0.10.0-alpha  0.9.0-alpha   latest
 expect 0.6.0-alpha.1 0.5.2-alpha   latest
 expect 0.5.3-alpha   0.6.0-alpha   alpha
 expect 0.6.0-alpha   0.6.0-alpha   alpha
+expect 0.6.0-alpha.1 0.6.0-alpha   latest
+expect 0.6.0-alpha.10 0.6.0-alpha.2 latest
+expect 0.6.0-alpha.2 0.6.0-alpha.10 alpha
+expect 0.6.0-alpha   0.6.0-alpha.1 alpha
+expect 0.6.0-alpha.1 0.6.0-alpha.1 alpha
+expect 0.6.0-alpha.1 0.6.0-alpha.beta alpha
+expect 0.6.0-alpha.beta 0.6.0-alpha.1 latest
+expect 0.6.0-alpha   0.6.0-0.preview.1 latest
+expect 0.6.0-alpha   0.6.0-beta    alpha
+expect 0.6.0-alpha   0.6.0-rc.1    alpha
 expect 0.7.0-alpha   0.6.0         alpha
 expect 0.7.0-alpha   ''            alpha
 expect 0.7.0-beta    0.6.0-alpha   beta
