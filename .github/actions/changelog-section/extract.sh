@@ -34,9 +34,11 @@ section=$(awk -v want="$version" '
   exit 1
 }
 
-# Trim the blank lines around the section; refuse one with no text.
-section=$(printf '%s\n' "$section" | sed -e '/./,$!d' | tac | sed -e '/./,$!d' | tac)
-if [ -z "$section" ]; then
+# Trim the blank lines around the section (a line of only spaces or tabs is blank); refuse one
+# with no text, by the same test release-notes applies, so nothing it would refuse after the
+# build gets past this check before it.
+section=$(printf '%s\n' "$section" | sed -e '/[^[:space:]]/,$!d' | tac | sed -e '/[^[:space:]]/,$!d' | tac)
+if [ -z "${section//[[:space:]]/}" ]; then
   echo "extract.sh: $changelog's section for $version is empty" >&2
   exit 1
 fi

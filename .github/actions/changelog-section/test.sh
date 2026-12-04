@@ -34,6 +34,8 @@ cat > "$WORK/CHANGELOG.md" <<'MD'
 
 - Old.
 MD
+# Sections whose blank lines hold spaces or tabs: one with no text at all, one with text.
+printf '## 0.4.0-alpha\n   \n\t\n\n## 0.3.0-alpha\n \t\n  - Indented.\n   \n' >> "$WORK/CHANGELOG.md"
 
 expect() {
   local version=$1 want=$2 got
@@ -54,6 +56,8 @@ expect 0.6.0-alpha fail
 expect 0.8.0-alpha fail
 expect 0.7.0       fail
 expect 0.7.0-alph  fail
+expect 0.4.0-alpha fail
+expect 0.3.0-alpha '  - Indented.'
 
 if bash "$HERE/extract.sh" "$WORK/missing.md" 0.7.0-alpha > /dev/null 2>&1; then
   echo "::error::extract.sh: a missing CHANGELOG.md must fail"; failed=1

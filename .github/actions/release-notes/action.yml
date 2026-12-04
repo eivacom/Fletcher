@@ -6,8 +6,9 @@ description: >-
   Writes the notes of the release tag's GitHub Release to a file: the optional header (package
   links), the component's CHANGELOG.md section for the version (from changelog-section), then
   GitHub's generated list of merged pull requests, compared with the component's own previous
-  release tag (previous.sh) rather than with the newest Release of any component. Needs a token
-  that may write contents, as creating the Release does.
+  release tag (previous.sh) rather than with the newest Release of any component; a component's
+  first release has no such tag, so it says so instead of listing. Needs a token that may write
+  contents, as creating the Release does.
 
 inputs:
   tag-prefix:
@@ -47,14 +48,16 @@ runs:
         previous=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG_PREFIX" --paginate --jq '.[].ref' \
           | sed "s#^refs/tags/$TAG_PREFIX##" \
           | bash "$GITHUB_ACTION_PATH/previous.sh" "$version")
-        args=(-f tag_name="$tag")
         if [ -n "$previous" ]; then
-          args+=(-f previous_tag_name="$TAG_PREFIX$previous")
-          echo "Changes listed since $TAG_PREFIX$previous"
+          echo "Pull requests listed since $TAG_PREFIX$previous"
+          generated=$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f tag_name="$tag" -f previous_tag_name="$TAG_PREFIX$previous" -q '.body')
         else
-          echo "No earlier $TAG_PREFIX tag: changes listed from the start"
+          # Without previous_tag_name GitHub compares with its own choice of earlier Release, which
+          # may be another component's, so a first release lists no pull requests.
+          echo "No earlier $TAG_PREFIX tag: the first release of this component, no pull request list"
+          generated="First release of this component."
         fi
-        generated=$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" "${args[@]}" -q '.body')
         # A version's own headings are level 3 in CHANGELOG.md, under its `## <version>`; in the
         # Release they stand beside the header's and the generated list's, so one level up.
         section=$(printf '%s\n' "$SECTION" | sed -E 's/^#(#+ )/\1/')
