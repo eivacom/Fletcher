@@ -85,7 +85,8 @@ Use a `.slnx` solution, not a `.sln`: the old format cannot hold a comment. The 
 2. Make your changes. Keep each PR focused on a single component.
 3. Ensure all new source files carry the license header (the CI check will catch missing ones).
 4. Update the relevant component `README.md` if you are changing the public API or build instructions.
-5. Open a PR against `main`. Fill in the PR template checklist.
+5. If the change is one the component's users will notice, add a line under `## Unreleased` in its `CHANGELOG.md`, saying what to check before upgrading.
+6. Open a PR against `main`. Fill in the PR template checklist.
 
 CI runs automatically on every PR. All checks must pass before a maintainer will review.
 
@@ -95,7 +96,7 @@ Use a short imperative subject line (≤ 72 characters). Reference an issue numb
 
 ## Releases
 
-Releases are cut by maintainers by pushing a component-prefixed git tag (`<component>-v<version>`). Contributors do not need to tag — bump the version in `conanfile.py` (`package.json` for `gateway-client-ts`, `Directory.Build.props` for `dotnet/`) in your PR and a maintainer will tag after merge.
+Releases are cut by maintainers by pushing a component-prefixed git tag (`<component>-v<version>`). Contributors do not need to tag — bump the version in `conanfile.py` (`package.json` for `gateway-client-ts`, `Directory.Build.props` for `dotnet/`) in your PR, rename `## Unreleased` in the component's `CHANGELOG.md` to the new version, and a maintainer will tag after merge. The release fails before building if the tag's version has no section there.
 
 ## License
 

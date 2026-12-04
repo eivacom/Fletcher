@@ -427,6 +427,10 @@ Releases are cut by maintainers by pushing a **component-prefixed git tag** (`<c
 
 For the Conan, gateway and dotnet components the tag version **must match** the version source (CI verifies and fails fast otherwise). Pre-release suffixes (`-alpha`, `-beta`, `-rc1`, …) are part of the version and, for the two npm packages, select the dist-tag. While a package has no stable version, an `-alpha` goes to `latest` instead of `alpha`, so a plain `npm install` gets the newest release; other suffixes stay on their own dist-tag.
 
+### Release notes — each component's `CHANGELOG.md`
+
+Every component keeps a `CHANGELOG.md` in its folder, beside its version source, with one section per released version (`## 0.7.0-alpha`), newest first. A pull request that changes what a component's users see adds a line under that file's `## Unreleased`, saying what to check before upgrading; the pull request that bumps the version renames `## Unreleased` to the new version. The release workflow reads the tag's section first and **fails before building anything if the section is missing or empty**. A fix release with nothing else to say still gets its one-line section. The GitHub Release then shows the package links, that section, and GitHub's list of the pull requests merged since the component's previous tag.
+
 ### Version scheme — `MAJOR.MINOR` signals compatibility
 
 Every Fletcher component follows `MAJOR.MINOR.PATCH`, and **`MAJOR.MINOR` is a cross-component compatibility marker**: all components that share the same `MAJOR.MINOR` are designed, built, and tested to interoperate as one coherent set. Components carrying the same `MAJOR.MINOR` — regardless of their individual `PATCH` levels — are guaranteed compatible across the build graph (Conan dependencies), the wire format, and the generated-code / gateway-client contracts. The current line is **`0.6.x-alpha`**.
@@ -442,7 +446,7 @@ A bug fix stays *within* the current compatibility series, so it touches only th
 
 1. **Branch off the release tag** for the version you are patching — e.g. `git switch -c hotfix/pubsub-0.3.1 pubsub-v0.3.0-alpha`. This gives you the released tree and nothing newer.
 2. **Fix and test** the change on that branch. Do not touch the `MAJOR.MINOR` of the component or anything else in the tree.
-3. **Bump the `PATCH`** in that component's version source (`conanfile.py`, `gateway/VERSION`, or `package.json`) — e.g. `fletcher-pubsub/0.3.0-alpha` → `0.3.1-alpha`. Leave the other components alone.
+3. **Bump the `PATCH`** in that component's version source (`conanfile.py`, `gateway/VERSION`, or `package.json`) — e.g. `fletcher-pubsub/0.3.0-alpha` → `0.3.1-alpha`, and give the fix a section in that component's `CHANGELOG.md` (`## 0.3.1-alpha`). Leave the other components alone.
 4. **Tag the new patch and release.** Push the tag (`pubsub-v0.3.1-alpha`); CI verifies the tag matches the version source, builds on Windows + Linux, and publishes the artifact. The release ships straight from the hotfix branch.
 5. **Cherry-pick the fix back into `main`** (`git cherry-pick <fix-commit>`) so the fix is not lost in the next series. If `main` is already on a newer version, carry over only the code fix — resolve the version-source bump to whatever `main`'s component version should be (don't blindly overwrite it with `0.3.1-alpha`).
 

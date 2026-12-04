@@ -35,3 +35,10 @@ jobs:
       # cd.gateway-client's and cd.protoc's npm dist-tag choice runs only on a tag, so it is tested here.
       - name: Test resolve-npm-dist-tag
         run: bash .github/actions/resolve-npm-dist-tag/test.sh
+
+      # Every CD's release notes are read and composed only on a tag, so the logic is tested here.
+      - name: Test changelog-section
+        run: bash .github/actions/changelog-section/test.sh
+
+      - name: Test release-notes
+        run: bash .github/actions/release-notes/test.sh
