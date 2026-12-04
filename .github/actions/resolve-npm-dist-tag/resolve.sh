@@ -30,32 +30,10 @@ if ! [[ "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)-([0-9A-Za-z-]+)(\..*)?$ ]]; 
 fi
 pre=${BASH_REMATCH[4]}
 
-# Succeeds when pre-release version $1 has higher SemVer precedence than pre-release version $2
-# (semver.org, item 11): MAJOR.MINOR.PATCH numerically, then the pre-release identifiers left
-# to right, numbers numerically and below text, text in ASCII order, and a shorter run of equal
-# identifiers lower.
-newer() {
-  local a=${1%%+*} b=${2%%+*} i p q
-  local -a x y
-  IFS=. read -r -a x <<< "${a%%-*}"
-  IFS=. read -r -a y <<< "${b%%-*}"
-  for i in 0 1 2; do
-    if (( 10#${x[i]} != 10#${y[i]} )); then (( 10#${x[i]} > 10#${y[i]} )); return; fi
-  done
-  IFS=. read -r -a x <<< "${a#*-}"
-  IFS=. read -r -a y <<< "${b#*-}"
-  for (( i = 0; i < ${#x[@]} && i < ${#y[@]}; i++ )); do
-    p=${x[i]} q=${y[i]}
-    [ "$p" = "$q" ] && continue
-    if [[ $p =~ ^[0-9]+$ && $q =~ ^[0-9]+$ ]]; then (( 10#$p > 10#$q )); return; fi
-    if [[ $p =~ ^[0-9]+$ ]]; then return 1; fi
-    if [[ $q =~ ^[0-9]+$ ]]; then return 0; fi
-    [[ $p > $q ]]; return
-  done
-  (( ${#x[@]} > ${#y[@]} ))
-}
+# shellcheck source=../lib/semver.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/semver.sh"
 
-if [ "$pre" = alpha ] && [[ "$current" =~ ^[0-9]+\.[0-9]+\.[0-9]+-.+$ ]] && newer "$version" "$current"; then
+if [ "$pre" = alpha ] && [[ "$current" =~ ^[0-9]+\.[0-9]+\.[0-9]+-.+$ ]] && semver_newer "$version" "$current"; then
   echo latest
 else
   echo "$pre"

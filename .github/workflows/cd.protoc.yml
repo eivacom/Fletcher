@@ -62,7 +62,29 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The tag's CHANGELOG.md section, read first: a release whose version has no written notes
+  # stops here, before anything is built or published (changelog-section).
+  notes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      section: ${{ steps.changelog.outputs.section }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            .github
+            protoc/CHANGELOG.md
+
+      - id: changelog
+        uses: ./.github/actions/changelog-section
+        with:
+          changelog: protoc/CHANGELOG.md
+          tag-prefix: protoc-v
+
   setup-devcontainer:
+    needs: notes
     uses: ./.github/workflows/ci.setup-devcontainer-image.yml
     secrets: inherit
 
@@ -186,7 +208,7 @@ jobs:
     # `release` is also a transitive dep (via gate and npm-publish), but it's
     # named explicitly here so the verify-tag-version-conan step below
     # can reference ${{ needs.release.outputs.conan-ref }}.
-    needs: [release, npm-publish]
+    needs: [release, npm-publish, notes]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
@@ -244,23 +266,32 @@ jobs:
           chmod +x protoc-gen-fletcher-linux-x64
           ls -lah fletcher-protoc-*-conan-package.tgz protoc-gen-fletcher-*
 
-      # Compose release notes: prepend a link to the just-published npm
-      # version, then append GitHub's auto-generated PR/commit list.
-      # Matches cd.gateway-client.yml's create-release pattern.
+      # The CHANGELOG.md section, then the pull requests merged since this component's previous tag.
+      - name: Compose the release notes
+        id: compose
+        uses: ./.github/actions/release-notes
+        with:
+          tag-prefix: protoc-v
+          section: ${{ needs.notes.outputs.section }}
+          header: |
+            ## npm
+
+            https://www.npmjs.com/package/@eiva/protoc-gen-fletcher/v/{version}
+
+            ## NuGet
+
+            https://www.nuget.org/packages/Eiva.Fletcher.Protoc/{version}
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTES_FILE: ${{ steps.compose.outputs.file }}
         run: |
-          VERSION="${{ github.ref_name }}"
-          VERSION="${VERSION#protoc-v}"
-          GENERATED=$(gh api "repos/${{ github.repository }}/releases/generate-notes" \
-            -f tag_name="${{ github.ref_name }}" \
-            -q '.body')
-          NOTES=$(printf "## npm\n\nhttps://www.npmjs.com/package/@eiva/protoc-gen-fletcher/v/%s\n\n%s" "${VERSION}" "${GENERATED}")
+          VERSION="${GITHUB_REF_NAME#protoc-v}"
           gh release create "${{ github.ref_name }}" \
             --repo "${{ github.repository }}" \
             --title "${{ github.ref_name }}" \
-            --notes "${NOTES}" \
+            --notes-file "$NOTES_FILE" \
             "fletcher-protoc-windows-conan-package.tgz" \
             "fletcher-protoc-linux-conan-package.tgz" \
             "protoc-gen-fletcher-linux-x64" \

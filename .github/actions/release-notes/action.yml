@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 The Fletcher Authors
+#
+name: "Compose a Release's notes"
+description: >-
+  Writes the notes of the release tag's GitHub Release to a file: the optional header (package
+  links), the component's CHANGELOG.md section for the version (from changelog-section), then
+  GitHub's generated list of merged pull requests, compared with the component's own previous
+  release tag (previous.sh) rather than with the newest Release of any component. Needs a token
+  that may write contents, as creating the Release does.
+
+inputs:
+  tag-prefix:
+    description: "Tag prefix including the trailing v, e.g. core-v"
+    required: true
+  section:
+    description: "The CHANGELOG.md section, as changelog-section outputs it"
+    required: true
+  header:
+    description: "Markdown put first, e.g. the package links; {version} is replaced by the version"
+    required: false
+    default: ""
+
+outputs:
+  file:
+    description: "Path of the composed notes, for gh release create --notes-file"
+    value: ${{ steps.compose.outputs.file }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: compose
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG_PREFIX: ${{ inputs.tag-prefix }}
+        SECTION: ${{ inputs.section }}
+        HEADER: ${{ inputs.header }}
+      run: |
+        set -euo pipefail
+        tag=$GITHUB_REF_NAME
+        version=${tag#"$TAG_PREFIX"}
+        if [ -z "${SECTION//[[:space:]]/}" ]; then
+          echo "::error::no CHANGELOG.md section for $tag reached the Release; changelog-section must run on the tag"
+          exit 1
+        fi
+        previous=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG_PREFIX" --paginate --jq '.[].ref' \
+          | sed "s#^refs/tags/$TAG_PREFIX##" \
+          | bash "$GITHUB_ACTION_PATH/previous.sh" "$version")
+        args=(-f tag_name="$tag")
+        if [ -n "$previous" ]; then
+          args+=(-f previous_tag_name="$TAG_PREFIX$previous")
+          echo "Changes listed since $TAG_PREFIX$previous"
+        else
+          echo "No earlier $TAG_PREFIX tag: changes listed from the start"
+        fi
+        generated=$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" "${args[@]}" -q '.body')
+        # A version's own headings are level 3 in CHANGELOG.md, under its `## <version>`; in the
+        # Release they stand beside the header's and the generated list's, so one level up.
+        section=$(printf '%s\n' "$SECTION" | sed -E 's/^#(#+ )/\1/')
+        header=$(printf '%s' "${HEADER//\{version\}/$version}")
+        file="$RUNNER_TEMP/release-notes.md"
+        {
+          if [ -n "$header" ]; then printf '%s\n\n' "$header"; fi
+          printf '%s\n\n' "$section"
+          printf '%s\n' "$generated"
+        } > "$file"
+        cat "$file"
+        echo "file=$file" >> "$GITHUB_OUTPUT"
