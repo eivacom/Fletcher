@@ -425,7 +425,7 @@ Releases are cut by maintainers by pushing a **component-prefixed git tag** (`<c
 | `gateway-client-ts/` | `gateway-client-v` | `gateway-client-ts/package.json` |
 | `dotnet/` (the five NuGet packages, with the C ABI shims) | `dotnet-v` | `dotnet/Directory.Build.props` |
 
-For the Conan, gateway and dotnet components the tag version **must match** the version source (CI verifies and fails fast otherwise). Pre-release suffixes (`-alpha`, `-beta`, `-rc1`, …) are part of the version and, for the npm client, select the dist-tag.
+For the Conan, gateway and dotnet components the tag version **must match** the version source (CI verifies and fails fast otherwise). Pre-release suffixes (`-alpha`, `-beta`, `-rc1`, …) are part of the version and, for the two npm packages, select the dist-tag. While a package has no stable version, an `-alpha` goes to `latest` instead of `alpha`, so a plain `npm install` gets the newest release; other suffixes stay on their own dist-tag.
 
 ### Version scheme — `MAJOR.MINOR` signals compatibility
 
@@ -454,7 +454,7 @@ A breaking change — to a public API, the wire format, or the gateway protocol 
 
 1. **Branch** off `main` for the breaking work — e.g. `feature/0.4-typed-envelope`.
 2. **Bump the leading components** to the new series as **pre-releases** as they change — e.g. `fletcher-core/0.4.0-alpha`, then `fletcher-pubsub/0.4.0-alpha` once it adopts the new core. Components that have not yet been migrated may remain on the previous series (`0.3.x`). **During development the `MAJOR.MINOR` numbers are allowed to diverge** across the tree — this is expected while the new series is being built out.
-3. **Iterate** through `-alpha` → `-beta` → `-rc` pre-releases as the change stabilizes. Pre-release packages are explicitly opt-in for consumers (Conan requires `include_prerelease`; npm uses the matching dist-tag), so divergence here never reaches anyone consuming official releases.
+3. **Iterate** through `-alpha` → `-beta` → `-rc` pre-releases as the change stabilizes. Pre-release packages are explicitly opt-in for consumers (Conan requires `include_prerelease`; npm uses the matching dist-tag, except that `-alpha` goes to `latest` until there is a stable version), so divergence here never reaches anyone consuming official releases.
 4. **Promote to an official release** only once **every** component has been migrated onto the new line and the whole set is green. At promotion the divergence must be resolved: **all components are aligned to the same `MAJOR.MINOR`** (e.g. the entire tree is on `0.4.x`), the pinned `self.requires(...)` lines are re-pinned to the new series, and the pre-release suffix is dropped (or advanced to the agreed release suffix). The lockstep-`MAJOR.MINOR` invariant is therefore enforced for **official releases only** — pre-releases are the staging ground where the new series is assembled.
 
 The guiding rule: **official releases always have matching `MAJOR.MINOR` across the packages; pre-release (`-alpha`/`-beta`) series may diverge while a breaking change is under construction, and the divergence is closed at promotion.**

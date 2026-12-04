@@ -103,6 +103,13 @@ jobs:
     runs-on: ubuntu-latest
     # D-BIND-176: deployable from the release tags only, as the nuget-org environment is.
     environment: npm
+    # One publish of this package at a time, across release tags, queued in order and never
+    # cancelled: the dist-tag step reads npm's `latest`, and a second publish running beside it
+    # could otherwise put an older version on `latest` (resolve-npm-dist-tag). `queue: max` as in
+    # ci.setup-devcontainer-image.yml.
+    concurrency:
+      group: npm-publish-protoc-gen-fletcher
+      queue: max
     # id-token: write is required for `npm publish --provenance` to mint
     # an OIDC token that npm exchanges for a signed Sigstore attestation
     # linking the package back to this exact workflow run. Matches the
@@ -157,17 +164,14 @@ jobs:
             npm pack --dry-run --json | grep -q "\"path\": *\"$f\"" || { echo "::error::npm pack would not carry $f"; exit 1; }
           done
 
+      # An -alpha goes to latest instead of alpha while the package has no stable version, so a
+      # plain `npm install` gets the newest release (ruled 2026-12-04; resolve.sh, tested by
+      # ci.action-lint).
       - name: Resolve dist-tag
         id: dist-tag
-        working-directory: protoc/npm
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "tag=latest" >> "$GITHUB_OUTPUT"
-          else
-            PRE=$(echo "$VERSION" | sed 's/^[0-9]*\.[0-9]*\.[0-9]*-//' | cut -d. -f1)
-            echo "tag=$PRE" >> "$GITHUB_OUTPUT"
-          fi
+        uses: ./.github/actions/resolve-npm-dist-tag
+        with:
+          package-json: protoc/npm/package.json
 
       # Trusted Publishing: npm exchanges the id-token (OIDC) minted by
       # GitHub Actions for a short-lived publish credential, gated on the

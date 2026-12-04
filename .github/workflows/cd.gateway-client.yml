@@ -32,6 +32,13 @@ jobs:
     runs-on: ubuntu-latest
     # D-BIND-176: deployable from the release tags only, as cd.protoc's npm-publish is.
     environment: npm
+    # One publish of this package at a time, across release tags, queued in order and never
+    # cancelled: the dist-tag step reads npm's `latest`, and a second publish running beside it
+    # could otherwise put an older version on `latest` (resolve-npm-dist-tag). `queue: max` as in
+    # ci.setup-devcontainer-image.yml.
+    concurrency:
+      group: npm-publish-fletcher-gateway-client
+      queue: max
     permissions:
       id-token: write
       contents: read
@@ -59,17 +66,14 @@ jobs:
           name: gateway-client-ts
           path: gateway-client-ts/dist
 
+      # An -alpha goes to latest instead of alpha while the package has no stable version, so a
+      # plain `npm install` gets the newest release (ruled 2026-12-04; resolve.sh, tested by
+      # ci.action-lint).
       - name: Resolve dist-tag
         id: dist-tag
-        working-directory: gateway-client-ts
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "tag=latest" >> "$GITHUB_OUTPUT"
-          else
-            PRE=$(echo "$VERSION" | sed 's/^[0-9]*\.[0-9]*\.[0-9]*-//' | cut -d. -f1)
-            echo "tag=$PRE" >> "$GITHUB_OUTPUT"
-          fi
+        uses: ./.github/actions/resolve-npm-dist-tag
+        with:
+          package-json: gateway-client-ts/package.json
 
       # D-BIND-201: the tarball carries Fletcher's LICENSE, COPYING (the LGPL-3.0 and the GPL-3.0
       # text it incorporates) and LICENSE-EXCEPTION, staged from the repository root;
