@@ -1,7 +1,7 @@
 # BIND-0 — conformance review
 
 **Subject:** BIND-0's acceptance, ten bullets, as written in
-`plans/BIND-csharp-bindings.md` Part 7 and tracked in its "State — 2026-09-14" table.
+`docs/archive/BIND/BIND-csharp-bindings.md` Part 7 and tracked in its "State — 2026-09-14" table.
 **Reviewed at:** `f03feb0`.
 **Why a conformance review and not a design one:** BIND-0's deliverables are *facts*,
 not a document — does the lane exist, was the matrix derived, is Arrow pinned, was the

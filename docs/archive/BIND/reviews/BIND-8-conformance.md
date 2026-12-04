@@ -1,7 +1,7 @@
 # BIND-8 — conformance to its acceptance
 
 Graded at `89f9a34` by the tests-and-acceptance reviewer of `BIND-8-codereview.md`, read-only, against
-the acceptance in `plans/BIND-csharp-bindings.md` (### BIND-8) and the tracker row's forcing tests.
+the acceptance in `docs/archive/BIND/BIND-csharp-bindings.md` (### BIND-8) and the tracker row's forcing tests.
 CI at `89f9a34`: `ci.pr` run 39248253992, 56/56, and every side workflow green.
 **Five of eight criteria MET, one MET by a later ruling, two PARTIAL; forcing tests PARTIAL (Bucket 2)
 and MET (no `runtimes/`).**

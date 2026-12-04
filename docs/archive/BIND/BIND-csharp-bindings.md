@@ -7,28 +7,28 @@ existing test suites, and the CI/CD pipelines to build, test and publish it all.
 
 **Revision 2026-09-11.** First written 2026-08-31 against the unmerged
 `feature/protocol-driver-abi` branch; re-planned 2026-09-08 in
-[BIND-csharp-development-plan.md](../docs/archive/BIND/BIND-csharp-development-plan.md) after PDA-DEC
+[BIND-csharp-development-plan.md](BIND-csharp-development-plan.md) after PDA-DEC
 merged as #126; **nineteen questions ruled by the maintainer on 2026-09-11** and
 folded into this file and into
 [BIND-locked-decisions.md](BIND-locked-decisions.md) (D-BIND-1 … D-BIND-27). This
 file is again the single source. The development plan stays as the record of the
 re-plan (its §1 re-verification, §3.2 codec design, §3.5 error handling, §6 risk
-register), and [BIND-csharp-public-surface.md](../docs/archive/BIND/BIND-csharp-public-surface.md) is the
+register), and [BIND-csharp-public-surface.md](BIND-csharp-public-surface.md) is the
 C++ → C# interface reference with the class diagrams.
 
 **Oracles** (they win on any contradiction):
-[docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) (**the seam —
+[docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) (**the seam —
 frozen**; a shape that cannot be mirrored is a stop-and-ask against it) ·
-[docs/wire-format-specification.md](../docs/wire-format-specification.md) (wire
-behaviour) · [docs/recordbatch-accessor-spec.md](../docs/recordbatch-accessor-spec.md)
-(accessor tier) · [../docs/archive/GIR/GIR-locked-decisions.md](../docs/archive/GIR/GIR-locked-decisions.md) (the generator
-IR — merged). PDA-ABI ([PDA-ABI-protocol-driver-abi.md](PDA-ABI-protocol-driver-abi.md))
+[docs/wire-format-specification.md](../../wire-format-specification.md) (wire
+behaviour) · [docs/recordbatch-accessor-spec.md](../../recordbatch-accessor-spec.md)
+(accessor tier) · [docs/archive/GIR/GIR-locked-decisions.md](../GIR/GIR-locked-decisions.md) (the generator
+IR — merged). PDA-ABI ([PDA-ABI-protocol-driver-abi.md](../../../plans/PDA-ABI-protocol-driver-abi.md))
 is a **sibling** round below the seam, not an oracle: neither round depends on the
 other (seam §1).
 Locked decisions for this round: [BIND-locked-decisions.md](BIND-locked-decisions.md).
 What the seam obliges a binding to do:
-[BIND-csharp-inherited-constraints.md](../docs/archive/BIND/BIND-csharp-inherited-constraints.md).
-[BIND-native-transport.md](../docs/archive/BIND/BIND-native-transport.md) is superseded and kept as history.
+[BIND-csharp-inherited-constraints.md](BIND-csharp-inherited-constraints.md).
+[BIND-native-transport.md](BIND-native-transport.md) is superseded and kept as history.
 This file is both the `plan_path` (the tracker) and the `user_stories_path`.
 
 ## Goal
@@ -200,7 +200,7 @@ BIND, by section:
   `Publisher`/`Subscriber` plus §4 selection; inherit the four oracle suites plus
   `CallerTier`; add cases; change nothing.
 - The eight obligations the seam leaves specifically to a binding are listed in
-  [BIND-csharp-inherited-constraints.md](../docs/archive/BIND/BIND-csharp-inherited-constraints.md) and
+  [BIND-csharp-inherited-constraints.md](BIND-csharp-inherited-constraints.md) and
   each has a mechanism in D-BIND-17 … D-BIND-20.
 
 ---
@@ -3247,8 +3247,8 @@ runs, since BIND-T and BIND-10 land in between.
    `fastdds-pubsub-provider-v*`, `xrcedds-pubsub-provider-v*`, `gateway-v*`, `gateway-client-v*`,
    `protoc-v*` and `dotnet-v*`, checked. **Moved after step 7 (ruled 2026-12-02):** the `Eiva.`
    prefix. A reserved prefix that is not public refuses a new ID from anyone but its owner, and
-   a first push by Trusted Publishing lands with the policy creator's account, so it could refuse
-   `Eiva.Fletcher.Protoc`'s first push.
+   a first push by Trusted Publishing may land with the policy creator's account (the preview's
+   five did, D-BIND-207), so it could refuse `Eiva.Fletcher.Protoc`'s first push.
 7. **Tag `0.6.0-alpha`**, each tag on the merge commit and its workflow green before the next:
    `core`, `pubsub`, `arrow-bridge`, `pubsub-arrow`, `fastdds-pubsub-provider`,
    `xrcedds-pubsub-provider`, then `gateway`, `gateway-client`, `protoc` (also
@@ -3256,10 +3256,11 @@ runs, since BIND-T and BIND-10 land in between.
    four managed packages and `Eiva.Fletcher.Server`, which has no `.snupkg`; D10C-5).
    Every CD builds from its own tree, so the order is for reading the results, not a build
    dependency. The nuget.org login and push have run once, at the preview (D-BIND-207); a failed `nuget-org`
-   job is re-run after the cause is fixed (`--skip-duplicate`). A new package ID is owned by the
-   policy creator's account after its first push, not by `EIVA` (D-BIND-207): right after the
-   `protoc` tag, `Eiva.Fletcher.Protoc` is moved to `EIVA` (add the organization as owner, accept,
-   remove the personal account) and its page checked. Then the `Eiva.` prefix is requested from
+   job is re-run after the cause is fixed (`--skip-duplicate`). A first push may leave a new
+   package ID owned by the policy creator's account, not by `EIVA`: the preview's five IDs were,
+   `Eiva.Fletcher.Protoc` was not (D-BIND-207). So right after the `protoc` tag,
+   `Eiva.Fletcher.Protoc`'s page is checked and, if `EIVA` is not its only owner, it is moved to
+   `EIVA` (add the organization as owner, accept, remove the personal account). Then the `Eiva.` prefix is requested from
    nuget.org (an email to account@nuget.org: the organization `EIVA`, the prefix `Eiva.*`, not
    public), every `Eiva.*` ID being owned by `EIVA` by then (step 6). npm's `latest` dist-tag of both packages
    still points at 0.1.x: after the `gateway-client` and `protoc` tags it is moved to
@@ -3290,6 +3291,23 @@ runs, since BIND-T and BIND-10 land in between.
    refuses a per-row and a batched subscription to the same topic (D10C-6). The `dotnet` and
    `protoc` Releases carry `LICENSE-EXCEPTION`, which takes effect with them (D-BIND-175), and so
    does every NuGet package, `Eiva.Fletcher.Server` included (D-BIND-200).
+   **Done 2026-12-03:** the ten tags, annotated (`Release <tag>`), on `73f6a09` in this order,
+   each workflow green on the first attempt before the next tag: `cd.core` 47085743688,
+   `cd.pubsub` 47087147140, `cd.arrow-bridge` 47087886022, `cd.pubsub-arrow` 47090479623,
+   `cd.fastdds-pubsub-provider` 47122593847, `cd.xrcedds-pubsub-provider` 47124043532,
+   `cd.gateway` 47125246532, `cd.gateway-client` 47129516086 (its first run), `cd.protoc`
+   47131302520 and `cd.dotnet` 47144009706. Ten Releases, none a pre-release. npm took both
+   packages under the dist-tag `alpha` with provenance, so the `npm` environment of the Trusted
+   Publishers is confirmed. nuget.org took `Eiva.Fletcher.Protoc` and then the five `dotnet`
+   packages with four `.snupkg`; each version showed about 10 to 16 minutes after the push
+   (validation). `Eiva.Fletcher.Protoc` landed owned by `EIVA` alone, with no move, and the five
+   are owned by `EIVA`. A new project restored all six from nuget.org, each with `LICENSE`,
+   `LICENSE-EXCEPTION` and `THIRD-PARTY-LICENSES.txt`. The workflows write generated notes only,
+   so the notes above were added by editing five Releases (`gateway`, `pubsub-arrow`,
+   `gateway-client`, `protoc`, `dotnet`), with each one's compare link set to its own 0.5.x tag
+   (none for `dotnet`, new in #129). The other five keep the generated link, which starts at
+   `protoc-v0.5.2-alpha`. **Left after step 7:** npm's `latest` (a maintainer) and the `Eiva.`
+   prefix request (the maintainer); the preview's unlisting is step 5's.
 8. **Archive the rest of the round** (D-BIND-194's second step, D-BIND-198), once every tag is
    green and its record is written here: this tracker, `BIND-locked-decisions.md` and
    `BIND-progress-log.md` move to `docs/archive/BIND/`, and the links into them are updated
@@ -3298,6 +3316,12 @@ runs, since BIND-T and BIND-10 land in between.
    In the same commit the test-matrix check retires: `scripts/check_test_matrix.py`,
    `scripts/test_check_test_matrix.py` and `ci.check-test-matrix.yml` go, and the check comes off
    the branch protection rule if it was made required.
+   **Done 2026-12-03:** this tracker and `BIND-locked-decisions.md` moved by `git mv`; the progress
+   log had moved at BIND-10. Every markdown link into or out of a moved file was recomputed, and
+   every repo-relative mention of their old paths names the new ones, except one quotation of an
+   old header comment (`docs/archive/D9S/D9S-pre-round-audit.md`, A75). The test-matrix check,
+   its fixture test and its workflow are deleted; it was never a required check (the rulesets
+   require `pr_gate` only).
 
 **Known and left for after the round** (listed 2026-12-01): `cd.gateway-client` has no dry run (its
 first run is the tag); the NuGet packages carry no icon; the bundle script and the consumer test
@@ -3766,6 +3790,12 @@ bindings should not follow C++, every codec takes C++'s spelling (`readings[].x`
     `nuget-org`). Each gate's bundle held the six packages as `0.6.0-alpha` under `73f6a09`, and
     the consumer test passed on Ubuntu 24.04 and Windows 2022.
   - **Step 6:** done on 2026-12-02 but for the `Eiva.` prefix, which moved after step 7.
+- **2026-12-03: the release and the archive.** Step 7: all ten `0.6.0-alpha` tags released, every
+  workflow green on the first attempt, the packages on npm and nuget.org owned by `EIVA`, five
+  Releases' notes added by hand (the record is in step 7). `Eiva.Fletcher.Protoc`'s first push
+  landed with `EIVA`, unlike the preview's five IDs, so D-BIND-207 and steps 6 and 7 were
+  corrected. Step 8: this archive (the record is in step 8). **Still open, outside the
+  repository:** step 5's unlisting of `0.6.0-0.preview.1`, npm's `latest` and the `Eiva.` prefix.
 
 ---
 
@@ -3835,7 +3865,8 @@ Three actions remain besides, none an engineering one:
    Publishing and the `Eiva.Fletcher.*` prefix are deferred until the packages go external.~~
    **Replaced 2026-10-28 by D-BIND-176:** nuget.org by Trusted Publishing; the prefix
    reservation, the two policies, the environment and the tag ruleset are runbook step 6.
-   **Done 2026-12-02** but for the prefix, which moved after runbook step 7.
+   **Done 2026-12-02** but for the prefix, which moved after runbook step 7 and is still to be
+   requested (2026-12-03).
 3. **ADO**: 18689 pointed at the committed plan; 16353's accessor wording corrected.
 
 ---

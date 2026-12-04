@@ -20,8 +20,8 @@
 
 **Mode: survey for everything that exists, verified against the tree at `180b2d7`; D9S-1 (`fcb7be6`) added 15 header lines, so `h:N` citations after `h:172` are about 15 low; D9S-2 changed `CMakeLists.txt`, `conanfile.py` and the workflows, so citations into those predate it** (branch
 `feature/shim-server-variant`). The code is ground truth. `binding.h`'s comments, `c-abi/README.md`,
-the BIND plan ([BIND-csharp-bindings.md](../../plans/BIND-csharp-bindings.md)) and its digest
-([BIND-locked-decisions.md](../../plans/BIND-locked-decisions.md)) are claims checked against it.
+the BIND plan ([BIND-csharp-bindings.md](../archive/BIND/BIND-csharp-bindings.md)) and its digest
+([BIND-locked-decisions.md](../archive/BIND/BIND-locked-decisions.md)) are claims checked against it.
 **Round mode for the server-tier variant:** written from the 2026-11-12 rulings
 ([RIX-rulings.md](../../plans/RIX-rulings.md)), marked `[designed-not-built]`. Citations:
 `h:N` is [`c-abi/include/fletcher/abi/binding.h`](../../c-abi/include/fletcher/abi/binding.h),

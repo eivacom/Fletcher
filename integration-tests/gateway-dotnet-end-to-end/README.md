@@ -7,7 +7,7 @@
 Per provider, with a generated message ([`proto/fix.proto`](proto/fix.proto): a nested message, a Timestamp, a repeated field and a map):
 
 - **Round trip:** rows published by one client arrive at another's subscription and read back field for field through the generated `FromArrow`.
-- **`create_topic`'s `schemaIpc`** ([D-BIND-112](../../plans/BIND-locked-decisions.md)): a second client declaring the same topic with the same generated schema is accepted, a different schema is refused as a conflict, and a subscriber that brings no schema decodes with the one the gateway hands back. The schema is written by Apache.Arrow in C# and read by the gateway's nanoarrow, so this is the check that the two agree.
+- **`create_topic`'s `schemaIpc`** ([D-BIND-112](../../docs/archive/BIND/BIND-locked-decisions.md)): a second client declaring the same topic with the same generated schema is accepted, a different schema is refused as a conflict, and a subscriber that brings no schema decodes with the one the gateway hands back. The schema is written by Apache.Arrow in C# and read by the gateway's nanoarrow, so this is the check that the two agree.
 - **Attachments** travel with their row; **a refusal** (a topic with an empty segment) fails the call that caused it and the connection goes on; **unsubscribing** stops delivery.
 
 The client's own behaviour (one request in flight, cancellation, the subscribe races, handler faults) is tested without a gateway in `dotnet/tests/Fletcher.GatewayClient.Tests`.

@@ -1,7 +1,7 @@
 # BIND-2 — conformance review
 
 **Subject:** BIND-2's acceptance, ten bullets, as written in
-`plans/BIND-csharp-bindings.md` Part 7, together with its "State — 2026-09-16"
+`docs/archive/BIND/BIND-csharp-bindings.md` Part 7, together with its "State — 2026-09-16"
 table and its two recorded deviations.
 **Reviewed at:** `5762239`, tree clean, CI green 51/51.
 **Relationship to the code review:** `BIND-2-codereview.md` asked what the code

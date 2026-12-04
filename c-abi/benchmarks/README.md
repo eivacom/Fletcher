@@ -2,7 +2,7 @@
 
 The benchmark BIND-4's acceptance asks for: **the managed publish path against the C++ generated
 publisher over `inprocess`, allocations per row in the table** (risk **B-2**, D-BIND-37). Its shape
-is **D-BIND-48** in `plans/BIND-locked-decisions.md`: two harnesses, run by hand, timings on
+is **D-BIND-48** in `docs/archive/BIND/BIND-locked-decisions.md`: two harnesses, run by hand, timings on
 Windows, allocation counts on Linux.
 
 | Harness | Where | Measures |

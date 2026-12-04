@@ -1530,3 +1530,19 @@ moved to `docs/archive/BIND/`.
 `5a2a107` on the first attempt. **Lesson.** A spelling ruled for one message has to be checked in
 every message that names a field: 10-1 made the two C# transports agree on null refusals and
 disagree on schema refusals, and only a reviewer who traced both paths saw it.
+
+## The merge runbook (2026-11-30 to 2026-12-03, DONE)
+
+**The preview and the merge.** A preview tagged on the branch published `0.6.0-0.preview.1` to
+nuget.org on 2026-11-30, the first time Trusted Publishing ran (D-BIND-207). PR #129 merged on
+2026-12-02 as `73f6a09`, and both dry runs passed on `main`.
+
+**The release, 2026-12-03.** The ten `0.6.0-alpha` tags went on `73f6a09` one at a time, and every
+workflow was green on the first attempt. The Conan packages and the gateway are on GitHub
+Releases, the two npm packages on npm, and the six .NET packages on nuget.org, owned by `EIVA`. The
+workflows write generated notes only, so the notes for five Releases were added by hand.
+
+**The archive.** The tracker and the locked decisions joined this log in `docs/archive/BIND/`,
+and the test-matrix check retired with them. **Lesson.** A first push to nuget.org did not behave
+as the preview's had: `Eiva.Fletcher.Protoc` landed owned by `EIVA`, where the preview's five IDs
+had landed with the creator's account. Check the owners after every first push; do not assume them.
