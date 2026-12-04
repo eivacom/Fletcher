@@ -59,17 +59,14 @@ jobs:
           name: gateway-client-ts
           path: gateway-client-ts/dist
 
+      # An -alpha goes to latest instead of alpha while the package has no stable version, so a
+      # plain `npm install` gets the newest release (ruled 2026-12-04; resolve.sh, tested by
+      # ci.action-lint).
       - name: Resolve dist-tag
         id: dist-tag
-        working-directory: gateway-client-ts
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "tag=latest" >> "$GITHUB_OUTPUT"
-          else
-            PRE=$(echo "$VERSION" | sed 's/^[0-9]*\.[0-9]*\.[0-9]*-//' | cut -d. -f1)
-            echo "tag=$PRE" >> "$GITHUB_OUTPUT"
-          fi
+        uses: ./.github/actions/resolve-npm-dist-tag
+        with:
+          package-json: gateway-client-ts/package.json
 
       # D-BIND-201: the tarball carries Fletcher's LICENSE, COPYING (the LGPL-3.0 and the GPL-3.0
       # text it incorporates) and LICENSE-EXCEPTION, staged from the repository root;

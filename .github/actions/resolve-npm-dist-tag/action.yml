@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 The Fletcher Authors
+#
+name: "Resolve the npm dist-tag"
+description: >-
+  Chooses the dist-tag a package's version is published under (resolve.sh says how): a release
+  goes to latest, a pre-release to its suffix, and an -alpha to latest instead while the package
+  has no stable version, so a plain npm install gets the newest release. Reads the current latest
+  from the registry; when that read fails, an alpha keeps the alpha tag.
+
+inputs:
+  package-json:
+    description: "Path to package.json (e.g. gateway-client-ts/package.json)"
+    required: true
+
+outputs:
+  tag:
+    description: "The dist-tag to pass to npm publish --tag"
+    value: ${{ steps.resolve.outputs.tag }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: resolve
+      shell: bash
+      env:
+        PACKAGE_JSON: ${{ inputs.package-json }}
+      run: |
+        set -euo pipefail
+        name=$(node -p "require('./${PACKAGE_JSON}').name")
+        version=$(node -p "require('./${PACKAGE_JSON}').version")
+        # The registry's public dist-tags, read without the publish credentials setup-node configures.
+        if tags=$(curl -fsS --retry 3 "https://registry.npmjs.org/-/package/${name}/dist-tags"); then
+          current=$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).latest || "")' "$tags")
+        else
+          echo "::warning::could not read the dist-tags of $name; an alpha keeps the alpha tag"
+          current=
+        fi
+        tag=$(bash "$GITHUB_ACTION_PATH/resolve.sh" "$version" "$current")
+        echo "$name $version: latest is '$current', publishing under '$tag'"
+        echo "tag=$tag" >> "$GITHUB_OUTPUT"

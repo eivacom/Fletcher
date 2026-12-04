@@ -31,3 +31,7 @@ jobs:
       # BIND-9b-6: cd.dotnet's tag check runs only on a tag, so its logic is tested here.
       - name: Test verify-tag-version-dotnet
         run: bash .github/actions/verify-tag-version-dotnet/test.sh
+
+      # cd.gateway-client's and cd.protoc's npm dist-tag choice runs only on a tag, so it is tested here.
+      - name: Test resolve-npm-dist-tag
+        run: bash .github/actions/resolve-npm-dist-tag/test.sh

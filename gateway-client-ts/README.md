@@ -8,11 +8,11 @@ TypeScript client for the Fletcher WebGateway — WebSocket transport with posit
 ## Installation
 
 ```bash
-# latest stable
+# the newest release (an -alpha until there is a stable version)
 npm install @eiva/fletcher-gateway-client
 
-# latest alpha
-npm install @eiva/fletcher-gateway-client@alpha
+# a given version
+npm install @eiva/fletcher-gateway-client@0.6.0-alpha
 ```
 
 ## Building from source

@@ -157,17 +157,14 @@ jobs:
             npm pack --dry-run --json | grep -q "\"path\": *\"$f\"" || { echo "::error::npm pack would not carry $f"; exit 1; }
           done
 
+      # An -alpha goes to latest instead of alpha while the package has no stable version, so a
+      # plain `npm install` gets the newest release (ruled 2026-12-04; resolve.sh, tested by
+      # ci.action-lint).
       - name: Resolve dist-tag
         id: dist-tag
-        working-directory: protoc/npm
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "tag=latest" >> "$GITHUB_OUTPUT"
-          else
-            PRE=$(echo "$VERSION" | sed 's/^[0-9]*\.[0-9]*\.[0-9]*-//' | cut -d. -f1)
-            echo "tag=$PRE" >> "$GITHUB_OUTPUT"
-          fi
+        uses: ./.github/actions/resolve-npm-dist-tag
+        with:
+          package-json: protoc/npm/package.json
 
       # Trusted Publishing: npm exchanges the id-token (OIDC) minted by
       # GitHub Actions for a short-lived publish credential, gated on the
