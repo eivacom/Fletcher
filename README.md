@@ -411,7 +411,7 @@ Fletcher is at an early (`0.6.x-alpha`) stage. Planned work, roughly in priority
 
 ## Contributing
 
-Contributions are welcome under the project's LGPL-3.0-or-later license. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development environment, coding conventions (license headers, namespaces, naming, formatting), and the pull-request workflow. Open an issue first for non-trivial changes.
+Contributions are welcome under the project's LGPL-3.0-or-later license. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development environment, coding conventions (license headers, namespaces, naming, formatting), and the pull-request workflow, including [what a PR must pass](CONTRIBUTING.md#what-a-pr-must-pass) to merge and what to run before you push. Open an issue first for non-trivial changes.
 
 ## Releasing
 

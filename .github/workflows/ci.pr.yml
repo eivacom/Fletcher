@@ -30,6 +30,10 @@ jobs:
       cancel-in-progress: true
     runs-on: ubuntu-latest
     outputs:
+      format-cpp: ${{ steps.filter.outputs.format-cpp }}
+      format-cs: ${{ steps.filter.outputs.format-cs }}
+      format-ts: ${{ steps.filter.outputs.format-ts }}
+      action-lint: ${{ steps.filter.outputs.action-lint }}
       core: ${{ steps.filter.outputs.core }}
       arrow-bridge: ${{ steps.filter.outputs.arrow-bridge }}
       c-abi: ${{ steps.filter.outputs.c-abi }}
@@ -82,6 +86,36 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           filters: |
+            # The standalone checks pr_gate requires (format, action-lint): each runs
+            # when these paths change, as its own pull_request filter did before.
+            format-cpp:
+              - '**/*.cpp'
+              - '**/*.hpp'
+              - '**/*.h'
+              - '**/*.c'
+              - '**/*.cc'
+              - '.clang-format'
+              - '.github/workflows/ci.format-check-cpp.yml'
+              - '.github/workflows/ci.pr.yml'
+            format-cs:
+              - 'dotnet/**'
+              - 'integration-tests/**/dotnet/**'
+              - '.github/workflows/ci.format-check-cs.yml'
+              - '.github/workflows/ci.pr.yml'
+            format-ts:
+              - '**/*.ts'
+              - '**/*.tsx'
+              - '**/*.js'
+              - '**/*.mjs'
+              - '**/*.cjs'
+              - '**/*.json'
+              - '.prettierrc'
+              - '.prettierignore'
+              - '.github/workflows/ci.format-check-ts.yml'
+              - '.github/workflows/ci.pr.yml'
+            action-lint:
+              - '.github/**'
+              - '.github/workflows/ci.pr.yml'
             core:
               - 'core/**'
               - '.github/workflows/ci.pr.yml'
@@ -601,17 +635,33 @@ jobs:
       devcontainer-image: ${{ needs.setup-devcontainer.outputs.image }}
     secrets: inherit
 
-  # format-check-cpp, format-check-ts, format-check-cs, license-headers, and
-  # action-lint are standalone workflows that trigger directly on
-  # `pull_request` with their own path filters
-  # (.github/workflows/ci.{format-check-cpp,format-check-ts,format-check-cs,
-  # license-headers,action-lint}.yml). They are not invoked from ci.pr.yml and
-  # therefore aren't part of the pr_gate aggregation — configure them as
-  # separate required status checks on the branch protection rule if needed.
-  #
-  # format-check-cs joined that list at BIND-0 and this inventory did not say so
-  # until Copilot's review of #129 pointed at the gap from the other end. EVERY
-  # format lane is standalone; the C# one is not an omission from the gate.
+  # The standalone checks: the three format lanes, license-headers and action-lint. Each
+  # was its own pull_request workflow outside pr_gate, so none blocked a merge; called from
+  # here, a failure fails pr_gate. A path-filtered one is skipped, which pr_gate counts as
+  # a pass, when its paths are untouched; license-headers runs on every pull request.
+  # They need no devcontainer image.
+  format-check-cpp:
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.format-cpp == 'true' }}
+    uses: ./.github/workflows/ci.format-check-cpp.yml
+
+  format-check-cs:
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.format-cs == 'true' }}
+    uses: ./.github/workflows/ci.format-check-cs.yml
+
+  format-check-ts:
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.format-ts == 'true' }}
+    uses: ./.github/workflows/ci.format-check-ts.yml
+
+  action-lint:
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.action-lint == 'true' }}
+    uses: ./.github/workflows/ci.action-lint.yml
+
+  license-headers:
+    uses: ./.github/workflows/ci.license-headers.yml
 
   # ── Stage 2 (continued): integration tests ───────────────────────────────────
   #
@@ -778,6 +828,11 @@ jobs:
       - fastdds-pubsub-provider
       - xrcedds-pubsub-provider
       - gateway-client
+      - format-check-cpp
+      - format-check-cs
+      - format-check-ts
+      - action-lint
+      - license-headers
       - integration-test-binding-abi-conformance
       - integration-test-fastdds-xrce-interop
       - integration-test-pubsub-transport-conformance
@@ -819,6 +874,11 @@ jobs:
             ${{ needs.fastdds-pubsub-provider.result }},
             ${{ needs.xrcedds-pubsub-provider.result }},
             ${{ needs.gateway-client.result }},
+            ${{ needs.format-check-cpp.result }},
+            ${{ needs.format-check-cs.result }},
+            ${{ needs.format-check-ts.result }},
+            ${{ needs.action-lint.result }},
+            ${{ needs.license-headers.result }},
             ${{ needs.integration-test-binding-abi-conformance.result }},
             ${{ needs.integration-test-fastdds-xrce-interop.result }},
             ${{ needs.integration-test-gateway-end-to-end.result }},

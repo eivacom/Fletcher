@@ -12,11 +12,9 @@ concurrency:
 # Configure it as a separate required status check on the branch protection rule
 # if it should block.
 on:
-  pull_request:
-    paths:
-      - "dotnet/**"
-      - "integration-tests/**/dotnet/**"
-      - ".github/workflows/ci.format-check-cs.yml"
+  workflow_call:
+  # Called by ci.pr.yml, which runs it when its detect-changes job sees a matching path
+  # (the filter `format-cs` there) and requires it through pr_gate, so a failure blocks the merge.
 
 jobs:
   check:
