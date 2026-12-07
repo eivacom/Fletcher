@@ -3,7 +3,7 @@
 Firm choices for the generator IR rewrite (robustness Phase 2/3). The architect,
 architecture reviewer, implementer, and compliance reviewer must honor these; a
 proposed deviation is a **stop-and-ask**. Full rationale in
-[docs/robustness-plan.md](../docs/robustness-plan.md).
+[docs/robustness-plan.md](../../robustness-plan.md).
 
 1. **The IR is LANGUAGE-NEUTRAL.** Each `Scalar` node carries an **abstract
    logical-type identity** (a `ScalarKind` enum: BOOL/INT*/UINT*/FLOAT*/UTF8/
@@ -31,7 +31,7 @@ proposed deviation is a **stop-and-ask**. Full rationale in
    **Its concrete home:** the reconciliation (migrate the RBA C++/Rust accessor
    onto the IR, kill the Rust emitter's `arrow::…()` string-parsing, and retire
    `FieldKind`) is a dedicated follow-up round — **RIR (RBA↔IR)**, see
-   [RIR-rba-onto-ir.md](RIR-rba-onto-ir.md) — sequenced **after BIND-Rust**,
+   [RIR-rba-onto-ir.md](../../../plans/RIR-rba-onto-ir.md) — sequenced **after BIND-Rust**,
    which builds the Rust logical-type table RIR reuses (GIR builds the C++ one).
    Downstream chain: **GIR → BIND-C# → BIND-Rust → RIR**.
 

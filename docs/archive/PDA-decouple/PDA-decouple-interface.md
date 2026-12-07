@@ -4,7 +4,7 @@ Round plan + tracker for making `fletcher::PubSubProvider` a seam that a C ABI c
 be built against **on either side, independently and in parallel**. Round token
 **`PDA-DEC`**.
 
-Spec (oracle): [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md)
+Spec (oracle): [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md)
 — read it first; it wins on any conflict.
 Locked decisions: [PDA-decouple-locked-decisions.md](PDA-decouple-locked-decisions.md).
 This file is both the `plan_path` (tracker) and the `user_stories_path`.
@@ -127,7 +127,7 @@ changes. **As landed (PDA-DEC-1):** `integration-tests/pubsub-conformance`, suit
 ## Items (user stories + acceptance)
 
 > Design detail for each item lives in
-> [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md); the design
+> [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md); the design
 > step expands per-item design docs from it.
 
 ### PDA-DEC-1 — Conformance suite for the delivery contract
@@ -195,7 +195,7 @@ gains **no config parser** (§4.2) — a stop-and-ask.
 ### PDA-DEC-5 — `InProcessProvider` becomes a registered built-in
 **Story.** As a driver-author-to-be I read one small, complete provider that is
 selected the same way every other one is.
-**Content.** Promote it out of [gateway/src/main.cpp:72](../gateway/src/main.cpp#L72)
+**Content.** Promote it out of [gateway/src/main.cpp:72](../../../gateway/src/main.cpp#L72)
 into a real component and register it; the gateway's `--provider` becomes a
 registry lookup.
 **Forcing test.** `Registry.InProcessResolvesAsABuiltIn`, with the gateway's
@@ -248,11 +248,11 @@ three exclusions stated rather than implied (owner ruling 2026-09-03).
 ### PDA-DEC-9 — Seam spec, taxonomy, and the parallelism handoff
 **Story.** As the maintainer starting two rounds at once, I have one document both
 of them mirror, and a written statement of what is frozen.
-**Content.** Finalise [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md)
+**Content.** Finalise [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md)
 against what actually landed; publish the exception taxonomy; restate the
 "implementing one interface" claims in
-[docs/architecture-overview.md](../docs/architecture-overview.md) and the root
-[README.md](../README.md) in registry terms; add a **TD entry** for the seam and
+[docs/architecture-overview.md](../../architecture-overview.md) and the root
+[README.md](../../../README.md) in registry terms; add a **TD entry** for the seam and
 the uniform-selection decision.
 **Acceptance.** Spec §1, §9. The handoff checklist in the DoD below is the real
 deliverable: after this item, PDA-ABI and BIND can be started **on the same day**
@@ -266,8 +266,8 @@ without either needing an answer from the other.
      (this round)   └─────────────── PDA-ABI               (below the seam)
 ```
 
-- **PDA-ABI** — [docs/protocol-driver-abi-spec.md](../docs/protocol-driver-abi-spec.md),
-  [PDA-ABI-protocol-driver-abi.md](PDA-ABI-protocol-driver-abi.md). Adds a path
+- **PDA-ABI** — [docs/protocol-driver-abi-spec.md](../../protocol-driver-abi-spec.md),
+  [PDA-ABI-protocol-driver-abi.md](../../../plans/PDA-ABI-protocol-driver-abi.md). Adds a path
   resolver to PDA-DEC-4's registry, the driver vtable and host callbacks, the loader,
   the driver ports, and zero-copy receive.
 - **BIND-C# / BIND-Rust** — a C façade over `Publisher`/`Subscriber` plus PDA-DEC-4's
@@ -289,7 +289,7 @@ Fletcher carrying **no config parser**.
 
 **And the handoff, which is the point of the round.** Each condition carries **how it was
 verified**, not just whether it is ticked; the labels and the evidence behind them are
-[spec §12.2](../docs/pubsub-interface-spec.md), and `mechanical` is claimed only where a named
+[spec §12.2](../../pubsub-interface-spec.md), and `mechanical` is claimed only where a named
 machine reddens on a named mutation. **Two of the six are mechanical end to end.**
 
 | # | Condition | Verified | How |

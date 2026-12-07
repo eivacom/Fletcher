@@ -1,6 +1,6 @@
 # D9S-2 — The shim's server build (design)
 
-Round D9S, domain 9 ([d9](../docs/domains/d9-c-abi-shim.md)), ladder rung 2 ([D9S-test-ladder.md](D9S-test-ladder.md)).
+Round D9S, domain 9 ([d9](../../domains/d9-c-abi-shim.md)), ladder rung 2 ([D9S-test-ladder.md](D9S-test-ladder.md)).
 Tree `cf22af8`. Rulings ledger read top to bottom: 393 lines, last heading "2026-11-13 — D9S pre-round:
 a failed handoff is reported; corrections approved". Step-0a: [D9S-2-audit-0a.md](reviews/D9S-2-audit-0a.md) (CLEAR).
 

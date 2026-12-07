@@ -1,6 +1,6 @@
 # D10C — the C# switch round — Plan and tracker
 
-Written by `round-designer` on 2026-11-15 from [the test ladder](D10C-test-ladder.md). It has one stage per rung, except stage 9, which pairs rungs 9 and 10. Domain: [10, the C# binding](../docs/domains/d10-csharp-binding.md), created by this round and owner-confirmed on 2026-11-15. Branch: `feature/csharp-switch`, cut from `feature/shim-server-variant` (D9S, not yet on `main`).
+Written by `round-designer` on 2026-11-15 from [the test ladder](D10C-test-ladder.md). It has one stage per rung, except stage 9, which pairs rungs 9 and 10. Domain: [10, the C# binding](../../domains/d10-csharp-binding.md), created by this round and owner-confirmed on 2026-11-15. Branch: `feature/csharp-switch`, cut from `feature/shim-server-variant` (D9S, not yet on `main`).
 
 **Purpose (owner-confirmed):** A C# app gets its batches from Fletcher's one batcher, the C++ one, and C#'s own copy is gone, while an app that does not need batches still runs on the small, Arrow-free shim.
 

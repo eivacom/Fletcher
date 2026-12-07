@@ -1,6 +1,6 @@
 # PDA-DEC-4 — Provider registry: name-or-path selector, typed core + opaque document
 
-Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) §4, §4.1, §4.2
+Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) §4, §4.1, §4.2
 (§0.1(1)(2), §5.1, §6, §9, §11 constraining). Decisions 3, 8, 14; also 2, 4.
 Rulings 2026-08-31 (linkage, configuration shape, discovery), 2026-09-01 (the bindings
 do not depend on the driver ABI; what PDA-DEC does to the existing protocol code).

@@ -1,6 +1,6 @@
 # PDA-DEC-AG2 — The two crossing types with no form
 
-*Design (step 1). Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md)
+*Design (step 1). Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md)
 §3.2 and §5.1 — cited, not restated. Rulings ledger:
 [plans/PDA-DEC-rulings.md](PDA-DEC-rulings.md), 58 entries at close, all binding —
 revision 3 is written to rulings **53, 54, 55, 56 and 57** (all 2026-09-06).

@@ -6,10 +6,10 @@ as small and Arrow-free as today. Owner: "we should only have one and it should 
 "Arrow C++ should never be in the native library, because it needs to be able to run on embedded
 devices"; "Let's build one shim in two variants".
 
-- **Domain:** 9, the C ABI shim ([spec](../docs/domains/d9-c-abi-shim.md)); this round creates it
+- **Domain:** 9, the C ABI shim ([spec](../../domains/d9-c-abi-shim.md)); this round creates it
   (Gate 2, shape 2) — the document was specified and owner-confirmed 2026-11-13 before any stage.
 - **Locked decisions:** [D9S-locked-decisions.md](D9S-locked-decisions.md).
-- **Owner rulings:** [RIX-rulings.md](RIX-rulings.md), the 2026-11-12/13 entries.
+- **Owner rulings:** [RIX-rulings.md](../../../plans/RIX-rulings.md), the 2026-11-12/13 entries.
 - **Test ladder:** [D9S-test-ladder.md](D9S-test-ladder.md): 10 rungs, 7 stages.
 - **Pre-round audit and census:** [D9S-pre-round-audit.md](D9S-pre-round-audit.md).
 

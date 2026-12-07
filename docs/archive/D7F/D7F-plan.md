@@ -6,9 +6,9 @@ in sequence. This is a prerequisite for RIX, where "it is the caller's responsib
 are indexed compactly and in sequence" and Surge refuses any batch that does not continue exactly
 where the last one ended.
 
-- **Domain:** 7, Batch assembly ([spec](../docs/domains/d7-batch-assembly.md)), within one existing domain.
+- **Domain:** 7, Batch assembly ([spec](../../domains/d7-batch-assembly.md)), within one existing domain.
 - **Locked decisions:** [D7F-locked-decisions.md](D7F-locked-decisions.md).
-- **Owner rulings:** [RIX-rulings.md](RIX-rulings.md). The ledger is shared with RIX.
+- **Owner rulings:** [RIX-rulings.md](../../../plans/RIX-rulings.md). The ledger is shared with RIX.
 - **Test ladder:** [D7F-test-ladder.md](D7F-test-ladder.md). The stages below are generated from it,
   one stage per rung except stage 3, which carries rungs 3–6 for the reasons the ladder gives.
 - **Pre-round audit and census:** [D7F-pre-round-audit.md](D7F-pre-round-audit.md).

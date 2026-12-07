@@ -6,9 +6,9 @@ than one row per batch, a negative timeout) is told so at once instead of silent
 else. It is the first of three rounds that give C# one batcher, C++'s ("we should only have one and
 it should be the C++ one"); the shim round (domain 9) and the C# switch round (domain 10) follow.
 
-- **Domain:** 7, Batch assembly ([spec](../docs/domains/d7-batch-assembly.md)), within one existing domain.
+- **Domain:** 7, Batch assembly ([spec](../../domains/d7-batch-assembly.md)), within one existing domain.
 - **Locked decisions:** [D7O-locked-decisions.md](D7O-locked-decisions.md).
-- **Owner rulings:** [RIX-rulings.md](RIX-rulings.md), the 2026-11-12 entries.
+- **Owner rulings:** [RIX-rulings.md](../../../plans/RIX-rulings.md), the 2026-11-12 entries.
 - **Test ladder:** [D7O-test-ladder.md](D7O-test-ladder.md). The stages below are generated from it:
   4 rungs, 3 stages; stage 2 carries rungs 2–3 for the reason the ladder gives.
 - **Pre-round audit and census:** [D7O-pre-round-audit.md](D7O-pre-round-audit.md).

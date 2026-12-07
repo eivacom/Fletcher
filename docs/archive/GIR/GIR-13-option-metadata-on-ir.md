@@ -2,7 +2,7 @@
 
 **Item:** GIR-13 · **Story/acceptance:** [GIR-generator-ir-rewrite.md § GIR-13](GIR-generator-ir-rewrite.md#gir-13--121-option-metadata-on-the-ir-schema-visitor)
 **Locked decisions:** [GIR-locked-decisions.md](GIR-locked-decisions.md) (#2, #3, #5, #9, #10)
-**Spec:** [docs/fletcher-options.md § `--fletcher_opt=metadata_from_option`](../docs/fletcher-options.md) (authoritative, **unchanged by this item**), [docs/robustness-plan.md § Phase 2](../docs/robustness-plan.md)
+**Spec:** [docs/fletcher-options.md § `--fletcher_opt=metadata_from_option`](../../fletcher-options.md) (authoritative, **unchanged by this item**), [docs/robustness-plan.md § Phase 2](../../robustness-plan.md)
 **Base:** `feature/generator-ir-rewrite`, rebased onto **`main`**. GIR-13 was
 developed on `hard/3-7-consolidated` (PR #124) under a locked base; #124
 squash-merged as `499624d` on 2026-08-27, the 9 HARD commits were dropped from

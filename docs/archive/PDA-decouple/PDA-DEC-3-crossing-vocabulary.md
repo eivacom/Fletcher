@@ -1,6 +1,6 @@
 # PDA-DEC-3 — The crossing vocabulary (reviewed as a specification)
 
-Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) §3, §5, §7 cl.1, §8/§8.1,
+Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) §3, §5, §7 cl.1, §8/§8.1,
 §10 (§2, §11 constraining). Decisions 4, 5, 6, 7, 10, 13, 14. Rulings 2026-08-31, 2026-09-01. **Cycle-2 revision: B1/B2/B3.**
 
 ## Summary

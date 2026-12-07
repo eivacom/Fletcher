@@ -1,6 +1,6 @@
 # PDA-DEC-8 — Multi-instance proof
 
-Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) **§4 clause 3**
+Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) **§4 clause 3**
 ("No global state" — *"with different configs"*, not only different domains), then
 [plans/PDA-DEC-rulings.md](PDA-DEC-rulings.md), then
 [locked decisions](PDA-decouple-locked-decisions.md) 3, 12, 13, 14.

@@ -2,7 +2,7 @@
 
 Written by `round-designer` on 2026-11-13 for the shim round **D9S** (domain 9, the C ABI shim, gains
 a server-tier variant that exposes domain 7's batched subscribe), after the owner rulings of
-2026-11-12 and 2026-11-13 were recorded ([RIX-rulings.md](RIX-rulings.md)) and domain 9 was
+2026-11-12 and 2026-11-13 were recorded ([RIX-rulings.md](../../../plans/RIX-rulings.md)) and domain 9 was
 specified. Tree: `0fab68e` (branch `feature/shim-server-variant`), no edits.
 
 **Round purpose (owner's terms):** C# and any other binding get columnar batches straight from

@@ -1,6 +1,6 @@
 # PDA-DEC-7 — XRCE configured by document (`key=value`); `XrceConfig` retired
 
-Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) §4 (clause 4), §4.1,
+Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) §4 (clause 4), §4.1,
 §4.2. Decisions 3, 8, 13, 14. Rulings 2026-09-02 ("Into the document" — the typed core is
 exactly `{max_payload_bytes, domain_id}` and **the XRCE agent address becomes a document
 line**), 2026-08-31 (configuration shape; retirement, not deprecation). Predecessors:

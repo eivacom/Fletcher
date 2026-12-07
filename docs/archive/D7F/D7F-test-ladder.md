@@ -122,7 +122,7 @@ production lines:
 ## Status of earlier questions
 
 - **Q-A:** answered ("Label it 'heavy'", D11). Applied above.
-- **Q-B: answered 2026-11-10** ("Queued batch, then closing", [RIX-rulings.md](RIX-rulings.md)).
+- **Q-B: answered 2026-11-10** ("Queued batch, then closing", [RIX-rulings.md](../../../plans/RIX-rulings.md)).
   Windows already queued are delivered first, in order, then `kClosing`, then nothing. L9 is clarified
   to match. Rung 6 now asserts the queued case (c).
 - **The C6 disposition probably changes.** Under D10, "is this thread inside this batcher's callback"

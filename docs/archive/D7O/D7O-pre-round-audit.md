@@ -1,7 +1,7 @@
 # D7O pre-round audit — consistency (Gate 4) and bounded-context census (Gate 4b)
 
 Written by `round-designer` on 2026-11-12, after the owner rulings of that day were recorded
-([RIX-rulings.md](RIX-rulings.md), the 2026-11-12 entries) and domain 7 was amended to match them
+([RIX-rulings.md](../../../plans/RIX-rulings.md), the 2026-11-12 entries) and domain 7 was amended to match them
 (L4, L5, new L15, D14–D16, Q5 resolved). Tree: `ff5be3e` plus those document edits.
 
 **Corpus audited:** `docs/domains/d7-batch-assembly.md` (as amended); the batched-subscriber passages

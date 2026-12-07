@@ -1,6 +1,6 @@
 # PDA-DEC-6 — Fast DDS configured by document; `FastDDSProviderOptions` retired
 
-Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) §4 (esp. clause
+Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) §4 (esp. clause
 4), §4.1, §4.2 (§5.1, §7 constraining). Decisions 3, 8, 9, 13, 14. Rulings 2026-08-31
 ("XML profile config only — one way to do it"), 2026-09-02 (protocol settings move into
 the document). Predecessors: [PDA-DEC-4](PDA-DEC-4-provider-registry.md) (frozen

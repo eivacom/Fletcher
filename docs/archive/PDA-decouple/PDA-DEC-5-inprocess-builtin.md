@@ -1,6 +1,6 @@
 # PDA-DEC-5 — `InProcessProvider` registered as a built-in
 
-Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) §4 (esp.
+Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) §4 (esp.
 clause 4), §4.1, §4.2, §7 (§5.1 constraining). Decisions 3, 8, 14 (also 4).
 Rulings 2026-09-01 (split; the bindings do not depend on the driver ABI; what
 PDA-DEC does to the existing protocol code), 2026-09-02 (shape decides;

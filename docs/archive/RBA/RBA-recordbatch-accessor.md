@@ -2,7 +2,7 @@
 
 Round plan + tracker for generating per-message, column-oriented **RecordBatch
 accessors** (C++ and Rust) from `fletcher-protoc`.
-Spec (oracle): [docs/recordbatch-accessor-spec.md](../docs/recordbatch-accessor-spec.md).
+Spec (oracle): [docs/recordbatch-accessor-spec.md](../../recordbatch-accessor-spec.md).
 Locked decisions: [RBA-locked-decisions.md](RBA-locked-decisions.md).
 This file is both the `plan_path` (the tracker) and the `user_stories_path`.
 
@@ -947,7 +947,7 @@ Rust accessors read the same batch identically (D-RBA-8).
 
 **Scope.**
 - Docs: add the `accessor` / `rust` options to
-  [protoc/README.md](../protoc/README.md) (the Options section) and a short
+  [protoc/README.md](../../../protoc/README.md) (the Options section) and a short
   accessor section to the docs, **additively**.
 - Capstone: a comprehensive fixture read through **both** accessors over an
   equivalent RecordBatch, asserting identical values + metadata across languages.

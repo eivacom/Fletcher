@@ -4,7 +4,7 @@ Item: **Fast DDS configured by document; `FastDDSProviderOptions` retired.**
 Reviewed: `git diff f87248e..6a66a15` (28 files, +2229/−621). Design:
 [PDA-DEC-6-fastdds-by-document.md](../PDA-DEC-6-fastdds-by-document.md) ·
 [design review](PDA-DEC-6-design-review.md) (APPROVE-WITH-DEBT(5)) ·
-[design-debt.md](design-debt.md) PDA-DEC-6 DEBT-1…11 + C2-1…C2-5 ·
+[design-debt.md](../../../../plans/reviews/design-debt.md) PDA-DEC-6 DEBT-1…11 + C2-1…C2-5 ·
 locked decisions 8, 9, 13 · rulings 2026-08-31 ("XML profile config only"),
 2026-09-02 (typed core; the XML text, not a filename; whole-QoS).
 

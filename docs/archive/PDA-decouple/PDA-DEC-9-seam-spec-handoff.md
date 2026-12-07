@@ -1,6 +1,6 @@
 # PDA-DEC-9 — Seam spec, exception taxonomy, TD entry, and the parallelism handoff
 
-Item: `PDA-DEC-9` · Kind 📓 docs · Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) §1, §9 · Rulings: [PDA-DEC-rulings.md](PDA-DEC-rulings.md) · Locked: [PDA-decouple-locked-decisions.md](PDA-decouple-locked-decisions.md)
+Item: `PDA-DEC-9` · Kind 📓 docs · Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) §1, §9 · Rulings: [PDA-DEC-rulings.md](PDA-DEC-rulings.md) · Locked: [PDA-decouple-locked-decisions.md](PDA-decouple-locked-decisions.md)
 
 ## Summary
 
