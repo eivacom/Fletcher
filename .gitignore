@@ -30,6 +30,10 @@
 *.log
 debug.log
 
+# Python's bytecode caches, written beside the scripts/ helpers when they are run or compiled
+__pycache__/
+*.pyc
+
 # The licence files cd.protoc stages into the npm shim before publishing (BIND-9b-7,
 # review T13, M6): copies of ci.protoc's artifact, never tracked here.
 protoc/npm/LICENSE
