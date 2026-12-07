@@ -66,4 +66,13 @@
            Text="FletcherLicenceDir must hold LICENSE, COPYING, LICENSE-EXCEPTION and the plugin's THIRD-PARTY-LICENSES.txt (got '$(FletcherLicenceDir)')." />
   </Target>
 
+  <!-- nuget.org's "Release Notes": one plain-text line pointing at the protoc-v Release, which
+       shows protoc/CHANGELOG.md's section for the version (nuget.org does not render Markdown).
+       In a target, where PackageVersion is final; check_protoc_package.sh checks the nuspec. -->
+  <Target Name="FletcherPackageReleaseNotes" BeforeTargets="GenerateNuspec">
+    <PropertyGroup>
+      <PackageReleaseNotes>What changed in $(PackageVersion): https://github.com/eivacom/Fletcher/releases/tag/protoc-v$(PackageVersion)</PackageReleaseNotes>
+    </PropertyGroup>
+  </Target>
+
 </Project>

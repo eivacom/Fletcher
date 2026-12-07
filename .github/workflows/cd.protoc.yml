@@ -145,6 +145,7 @@ jobs:
         with:
           sparse-checkout: |
             protoc/npm
+            protoc/CHANGELOG.md
             .github
 
       - uses: actions/setup-node@v6.4.0
@@ -177,11 +178,14 @@ jobs:
           name: fletcher-protoc-licences
           path: protoc/npm
 
-      - name: Require the licence files in the tarball
+      # The package also ships protoc/CHANGELOG.md, the component's release notes, which lives
+      # beside the recipe rather than in the npm folder, so it is copied in here.
+      - name: Require the licence files and the changelog in the tarball
         working-directory: protoc/npm
         run: |
           set -euo pipefail
-          for f in LICENSE COPYING LICENSE-EXCEPTION THIRD-PARTY-LICENSES.txt; do
+          cp ../CHANGELOG.md .
+          for f in LICENSE COPYING LICENSE-EXCEPTION THIRD-PARTY-LICENSES.txt CHANGELOG.md; do
             test -s "$f" || { echo "::error::protoc/npm/$f is missing or empty"; exit 1; }
             npm pack --dry-run --json | grep -q "\"path\": *\"$f\"" || { echo "::error::npm pack would not carry $f"; exit 1; }
           done

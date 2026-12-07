@@ -4,6 +4,8 @@ What changes for users of the .NET packages (`Eiva.Fletcher`, `Eiva.Fletcher.Int
 
 ## Unreleased
 
+- **Release notes on nuget.org.** Each package's "Release Notes" links to the version's GitHub Release, which shows this file's section for it.
+
 ## 0.6.0-alpha (2026-12-03)
 
 ### The first release on nuget.org

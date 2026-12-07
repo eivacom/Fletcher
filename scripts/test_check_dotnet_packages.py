@@ -27,6 +27,9 @@
 #   C14 a shipped server notice that lacks a library one platform's graph lists
 #   C15 a managed package without LICENSE-EXCEPTION (D-BIND-175)
 #   C16 the server package without LICENSE-EXCEPTION (D-BIND-200: every package carries it)
+#   C17 a nuspec without <releaseNotes>
+#   C18 <releaseNotes> naming another version
+#   C19 <releaseNotes> linking another component's tag (protoc-v instead of dotnet-v)
 #
 # A refusal counts only if the check exits non-zero AND one single `::error::` line names
 # the package it refused and the thing that is wrong with it. A check that exits 1 for
@@ -355,6 +358,28 @@ def main() -> int:
         code, out = run_check(folder, commit)
         report('C16 the server package without LICENSE-EXCEPTION is refused',
                refusal(out, code, [pkg.name, 'LICENSE-EXCEPTION', 'D-BIND-200']))
+
+        # C17 to C19: nuget.org's "Release Notes" is one line linking the version's dotnet-v
+        # Release (dotnet/Directory.Build.targets); a package without it, or with a line naming
+        # another version or another component's tag, is refused.
+        def release_notes_control(label, pid, change):
+            folder = scratch(tmp)
+            pkg = package(folder, pid)
+            name = nuspec_name(pkg)
+            spec = read(pkg, name).decode('utf-8-sig')
+            changed = change(spec)
+            assert changed != spec, f'{label}: the mutation changed nothing in {pkg.name}'
+            mutate(pkg, replace={name: changed.encode()})
+            code, out = run_check(folder, commit)
+            report(label, refusal(out, code, [pkg.name, 'releaseNotes']))
+
+        release_notes_control('C17 a nuspec without releaseNotes is refused', GATEWAY,
+                              lambda s: re.sub(r'\s*<releaseNotes>[^<]*</releaseNotes>', '', s))
+        release_notes_control('C18 releaseNotes naming another version is refused', BASE,
+                              lambda s: re.sub(r'(<releaseNotes>What changed in )[^:]+(: \S+/dotnet-v)[^<]+',
+                                               r'\g<1>0.0.1-alpha\g<2>0.0.1-alpha', s))
+        release_notes_control('C19 releaseNotes linking another component\'s tag is refused', SERVER,
+                              lambda s: s.replace('/releases/tag/dotnet-v', '/releases/tag/protoc-v'))
 
     print('every control refuses for its own reason' if failures == 0 else f'{failures} control(s) misbehaved')
     return 1 if failures else 0

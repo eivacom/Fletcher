@@ -16,7 +16,8 @@
     "dist",
     "LICENSE",
     "COPYING",
-    "LICENSE-EXCEPTION"
+    "LICENSE-EXCEPTION",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc",
