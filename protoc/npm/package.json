@@ -28,7 +28,8 @@
     "LICENSE",
     "COPYING",
     "LICENSE-EXCEPTION",
-    "THIRD-PARTY-LICENSES.txt"
+    "THIRD-PARTY-LICENSES.txt",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=18"

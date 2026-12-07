@@ -4,6 +4,8 @@ What changes for users of `@eiva/fletcher-gateway-client`, by release, newest fi
 
 ## Unreleased
 
+- **Release notes in the package.** The npm package carries this file as `CHANGELOG.md`.
+
 ## 0.6.0-alpha (2026-12-03)
 
 ### Changes to check before upgrading from 0.5.x

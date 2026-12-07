@@ -429,7 +429,7 @@ For the Conan, gateway and dotnet components the tag version **must match** the 
 
 ### Release notes — each component's `CHANGELOG.md`
 
-Every component keeps a `CHANGELOG.md` in its folder, beside its version source, with one section per released version (`## 0.7.0-alpha`), newest first. A pull request that changes what a component's users see adds a line under that file's `## Unreleased`, saying what to check before upgrading; the pull request that bumps the version renames `## Unreleased` to the new version. The release workflow reads the tag's section first and **fails before building anything if the section is missing or empty**. A fix release with nothing else to say still gets its one-line section. The GitHub Release then shows the package links, that section, and GitHub's list of the pull requests merged since the component's previous tag.
+Every component keeps a `CHANGELOG.md` in its folder, beside its version source, with one section per released version (`## 0.7.0-alpha`), newest first. A pull request that changes what a component's users see adds a line under that file's `## Unreleased`, saying what to check before upgrading; the pull request that bumps the version renames `## Unreleased` to the new version. The release workflow reads the tag's section first and **fails before building anything if the section is missing or empty**. A fix release with nothing else to say still gets its one-line section. The GitHub Release then shows the package links, that section, and GitHub's list of the pull requests merged since the component's previous tag. On nuget.org, each package's "Release Notes" is a link to that Release; each npm package carries its component's `CHANGELOG.md`.
 
 ### Version scheme — `MAJOR.MINOR` signals compatibility
 

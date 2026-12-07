@@ -80,4 +80,14 @@
       <None Include="$(_FletcherReadmeFile)" Pack="true" PackagePath="README.md" Visible="false" />
     </ItemGroup>
   </Target>
+
+  <!-- nuget.org's "Release Notes": one plain-text line pointing at the dotnet-v Release, which
+       shows dotnet/CHANGELOG.md's section for the version (nuget.org does not render Markdown).
+       Set in a target for the reason the README is: PackageVersion is final only then.
+       check_dotnet_packages.sh checks the nuspec carries it. -->
+  <Target Name="FletcherPackageReleaseNotes" BeforeTargets="_GetPackageFiles" Condition="'$(IsPackable)' != 'false'">
+    <PropertyGroup>
+      <PackageReleaseNotes>What changed in $(PackageVersion): https://github.com/eivacom/Fletcher/releases/tag/dotnet-v$(PackageVersion)</PackageReleaseNotes>
+    </PropertyGroup>
+  </Target>
 </Project>

@@ -36,6 +36,8 @@
 #     shim alone); every other package carries the edge notice (d9 L8);
 #   * given a <commit> (D-BIND-145): the README names it, and so does the nuspec's
 #     <repository commit>, which SourceLink and NuGet show;
+#   * every nuspec's <releaseNotes>, which nuget.org shows as "Release Notes", is the one line
+#     pointing at the version's dotnet-v Release (dotnet/Directory.Build.targets);
 #   * BIND-9b-7 (review L14, D-BIND-173): the shim's lockfiles (the edge and the server one, per
 #     platform) are beside the packages, for a release to attach; scripts/check_conan_lockfile.sh
 #     checked their content.
@@ -166,6 +168,10 @@ for id in Eiva.Fletcher Eiva.Fletcher.Interop $SERVER_ID Eiva.Fletcher.Model Eiv
   fi
   if [ -n "$COMMIT" ] && ! nuspec "$PKG" | grep -q "<repository [^>]*commit=\"$COMMIT\""; then
     err "$PKG: the nuspec's <repository commit> is not $COMMIT: $(nuspec "$PKG" | grep -o '<repository [^>]*>' || echo none) (D-BIND-145)"
+  fi
+  NOTES="What changed in $VERSION: https://github.com/eivacom/Fletcher/releases/tag/dotnet-v$VERSION"
+  if ! nuspec "$PKG" | grep -qF "<releaseNotes>$NOTES</releaseNotes>"; then
+    err "$PKG: the nuspec's <releaseNotes> is not \"$NOTES\": $(nuspec "$PKG" | grep -o '<releaseNotes>[^<]*</releaseNotes>' || echo none)"
   fi
   RUNTIMES=$(echo "$ENTRIES" | grep '^runtimes/' | sort | tr '\n' ' ' | sed 's/ $//' || true)
   if [ -n "$CEILING" ]; then

@@ -4,6 +4,8 @@ What changes for users of `protoc-gen-fletcher` (the Conan package `fletcher-pro
 
 ## Unreleased
 
+- **Release notes with the packages.** `Eiva.Fletcher.Protoc`'s "Release Notes" on nuget.org links to the version's GitHub Release, and `@eiva/protoc-gen-fletcher` carries this file as `CHANGELOG.md`.
+
 ## 0.6.0-alpha (2026-12-03)
 
 ### Changes to check before upgrading from 0.5.x

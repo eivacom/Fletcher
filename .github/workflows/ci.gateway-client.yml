@@ -55,9 +55,9 @@ jobs:
               npm run build
               npm test
               # D-BIND-201: the tarball carries LICENSE, COPYING and LICENSE-EXCEPTION, staged
-              # from the root as cd.gateway-client does before it publishes.
+              # from the root as cd.gateway-client does before it publishes; and CHANGELOG.md.
               cp ../LICENSE ../COPYING ../LICENSE-EXCEPTION .
-              for f in LICENSE COPYING LICENSE-EXCEPTION; do
+              for f in LICENSE COPYING LICENSE-EXCEPTION CHANGELOG.md; do
                 npm pack --dry-run --json | grep -q "\"path\": *\"$f\"" \
                   || { echo "::error::npm pack would not carry $f"; exit 1; }
               done

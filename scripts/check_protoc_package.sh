@@ -20,7 +20,9 @@
 #   * D-BIND-175 (approved by EIVA legal, ruling 2026-11-17): LICENSE-EXCEPTION, the Fletcher
 #     Linking Exception, is at the root beside them, the one ci.protoc staged;
 #   * nothing a project would reference or load: no lib/, ref/ or runtimes/, no dependencies;
-#   * the nuspec marks it a development dependency and, given a <commit>, names that commit.
+#   * the nuspec marks it a development dependency and, given a <commit>, names that commit;
+#   * the nuspec's releaseNotes, which nuget.org shows, is the one line pointing at the
+#     version's protoc-v Release (protoc/nuget/Eiva.Fletcher.Protoc.csproj).
 set -euo pipefail
 
 PKG=${1:?usage: check_protoc_package.sh <nupkg> <dist folder> [<commit>]}
@@ -85,6 +87,12 @@ if not readme or readme.group(1) not in names:
     err("the nuspec names no README that the package carries")
 if commit and f'commit="{commit}"' not in nuspec:
     err(f"the nuspec's repository does not name commit {commit}")
+version = re.search(r"<version>([^<]+)</version>", nuspec)
+notes = re.search(r"<releaseNotes>([^<]*)</releaseNotes>", nuspec)
+want = (f"What changed in {version.group(1)}: "
+        f"https://github.com/eivacom/Fletcher/releases/tag/protoc-v{version.group(1)}") if version else None
+if not notes or notes.group(1) != want:
+    err(f"the nuspec's releaseNotes is not \"{want}\": {notes.group(1) if notes else 'none'}")
 
 if failed:
     sys.exit(1)
