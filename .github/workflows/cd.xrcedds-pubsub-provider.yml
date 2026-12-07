@@ -19,7 +19,29 @@ on:
       - 'xrcedds-pubsub-provider-v[0-9]*.[0-9]*.[0-9]*'
 
 jobs:
+  # The tag's CHANGELOG.md section, read first: a release whose version has no written notes
+  # stops here, before anything is built or published (changelog-section).
+  notes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      section: ${{ steps.changelog.outputs.section }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            .github
+            xrcedds-pubsub-provider/CHANGELOG.md
+
+      - id: changelog
+        uses: ./.github/actions/changelog-section
+        with:
+          changelog: xrcedds-pubsub-provider/CHANGELOG.md
+          tag-prefix: xrcedds-pubsub-provider-v
+
   setup-devcontainer:
+    needs: notes
     uses: ./.github/workflows/ci.setup-devcontainer-image.yml
     secrets: inherit
 
@@ -31,7 +53,7 @@ jobs:
     secrets: inherit
 
   upload:
-    needs: release
+    needs: [release, notes]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -54,12 +76,21 @@ jobs:
           pattern: fletcher-xrcedds-pubsub-provider-*
           merge-multiple: true
 
+      # The CHANGELOG.md section, then the pull requests merged since this component's previous tag.
+      - name: Compose the release notes
+        id: compose
+        uses: ./.github/actions/release-notes
+        with:
+          tag-prefix: xrcedds-pubsub-provider-v
+          section: ${{ needs.notes.outputs.section }}
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTES_FILE: ${{ steps.compose.outputs.file }}
         run: |
           gh release create "${{ github.ref_name }}" \
             --title "${{ github.ref_name }}" \
-            --generate-notes \
+            --notes-file "$NOTES_FILE" \
             "fletcher-xrcedds-pubsub-provider-windows-conan-package.tgz" \
             "fletcher-xrcedds-pubsub-provider-linux-conan-package.tgz"

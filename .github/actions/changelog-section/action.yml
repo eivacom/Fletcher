@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 The Fletcher Authors
+#
+name: "Read the release tag's CHANGELOG.md section"
+description: >-
+  On a release tag, outputs the section of the component's CHANGELOG.md for the tag's version
+  (extract.sh says how sections are found) and fails when there is none, so a release without
+  written notes stops before anything is built or published. On any other ref (a dry run from
+  workflow_dispatch) the section is empty and nothing is checked.
+
+inputs:
+  changelog:
+    description: "Path to the component's CHANGELOG.md (e.g. core/CHANGELOG.md)"
+    required: true
+  tag-prefix:
+    description: "Tag prefix including the trailing v, e.g. core-v"
+    required: true
+
+outputs:
+  section:
+    description: "The section's Markdown, without its heading; empty when the ref is not a release tag"
+    value: ${{ steps.read.outputs.section }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: read
+      shell: bash
+      env:
+        CHANGELOG: ${{ inputs.changelog }}
+        TAG_PREFIX: ${{ inputs.tag-prefix }}
+      run: |
+        set -euo pipefail
+        if [[ "$GITHUB_REF" != refs/tags/"$TAG_PREFIX"* ]]; then
+          echo "::notice::$GITHUB_REF is not a $TAG_PREFIX tag: no release notes read"
+          echo "section=" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        version=${GITHUB_REF_NAME#"$TAG_PREFIX"}
+        if ! section=$(bash "$GITHUB_ACTION_PATH/extract.sh" "$CHANGELOG" "$version" 2> "$RUNNER_TEMP/extract.err"); then
+          echo "::error file=$CHANGELOG::$(cat "$RUNNER_TEMP/extract.err"). Add the section, then move the tag."
+          exit 1
+        fi
+        printf '%s\n' "$section"
+        delimiter="EOF_$(openssl rand -hex 16)"
+        { echo "section<<$delimiter"; printf '%s\n' "$section"; echo "$delimiter"; } >> "$GITHUB_OUTPUT"

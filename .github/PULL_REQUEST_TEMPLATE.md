@@ -12,4 +12,5 @@
   // Copyright (C) <year> The Fletcher Authors
   ```
 - [ ] Public API additions or behaviour changes are reflected in the component's `README.md`
+- [ ] Changes users will notice have a line under `## Unreleased` in the component's `CHANGELOG.md`; a version bump renames that heading to the new version
 - [ ] If a Conan package version changed, the tag format matches (`<component>-v<version>`)
