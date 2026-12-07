@@ -2,7 +2,7 @@
 
 One section is appended per item by the runbook after it is green, reviewed,
 logged, and pushed. See [PDA-decouple-interface.md](PDA-decouple-interface.md) for
-the tracker and [../docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md)
+the tracker and [../docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md)
 for the oracle.
 
 ## Round history (2026-08-31 / 2026-09-01)

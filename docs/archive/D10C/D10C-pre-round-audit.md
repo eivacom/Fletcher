@@ -1,7 +1,7 @@
 # D10C pre-round audit: consistency (Gate 4) and bounded-context census (Gate 4b)
 
 Written by `round-designer` on 2026-11-15 for the C# switch round **D10C** (creates domain 10, the C#
-binding), after the owner rulings of 2026-11-15 were recorded ([RIX-rulings.md](RIX-rulings.md) :536,
+binding), after the owner rulings of 2026-11-15 were recorded ([RIX-rulings.md](../../../plans/RIX-rulings.md) :536,
 :551, :566) and domain 10 was specified. Tree: `a29758a` (branch `feature/csharp-switch`), no edits
 except this file.
 

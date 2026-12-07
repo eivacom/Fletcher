@@ -3,7 +3,7 @@
 Firm choices for preparing the pub/sub seam. The architect, architecture reviewer,
 implementer, and compliance reviewer must honor these; a proposed deviation is a
 **stop-and-ask**. Full rationale in
-[docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) (the oracle — it
+[docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) (the oracle — it
 wins on any conflict with this digest or a per-item design).
 
 History: this round is the first half of what was designed on 2026-08-31 as a
@@ -15,7 +15,7 @@ restricted to the seam, plus the ones the split itself forced (D1, D2, D3).
 1. **The seam is the meeting point, and this round is the only one that may
    define it.** PDA-ABI builds below it, BIND-C#/BIND-Rust build above it, they
    run in parallel, and they meet **only** at
-   [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md). A later
+   [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md). A later
    round finding the seam insufficient is a **stop-and-ask against that spec**,
    not a local workaround and not a change landed inside an ABI round.
 

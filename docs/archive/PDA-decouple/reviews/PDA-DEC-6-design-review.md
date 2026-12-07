@@ -279,7 +279,7 @@ Three weaknesses, all DEBT:
 ## DEBT register (11) — appended to design-debt.md
 
 DEBT-1 (must land in this PR), DEBT-2 … DEBT-11 as recorded in
-[design-debt.md](design-debt.md) under PDA-DEC-6.
+[design-debt.md](../../../../plans/reviews/design-debt.md) under PDA-DEC-6.
 
 ---
 

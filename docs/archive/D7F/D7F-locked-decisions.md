@@ -1,8 +1,8 @@
 # D7F — Locked decisions (digest)
 
 The digest every architect, reviewer and implementer in round D7F must honour. The laws themselves
-are in [docs/domains/d7-batch-assembly.md](../docs/domains/d7-batch-assembly.md) §3, and the owner's
-words are in [RIX-rulings.md](RIX-rulings.md); both win over this digest. A proposed deviation from
+are in [docs/domains/d7-batch-assembly.md](../../domains/d7-batch-assembly.md) §3, and the owner's
+words are in [RIX-rulings.md](../../../plans/RIX-rulings.md); both win over this digest. A proposed deviation from
 any line here is stop-and-ask.
 
 - **D-D7F-1 — The round fixes L1 and L12 and implements L9 as revised.** L1: no lost row is ever

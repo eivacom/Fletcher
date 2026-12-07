@@ -1,6 +1,6 @@
 # PDA-DEC-2 — Copy-accounting oracle (makes zero-copy falsifiable)
 
-Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) §8, §8.1,
+Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) §8, §8.1,
 §3.1, §3.2. Locked decisions 6, 7 (arbiter), 2, 3, 11, 13, 14. Rulings ledger
 2026-08-31 ("also for attachments"), 2026-09-01 (blind-spot ruling).
 

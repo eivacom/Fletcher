@@ -2,7 +2,7 @@
 
 Round **RBA** (RecordBatch accessor generator). Per-item design for **RBA-5**.
 
-- Spec (oracle, wins on conflict): [docs/recordbatch-accessor-spec.md](../docs/recordbatch-accessor-spec.md) §3, §4, §6, §7, §8, §8.1, §9, §10.
+- Spec (oracle, wins on conflict): [docs/recordbatch-accessor-spec.md](../../recordbatch-accessor-spec.md) §3, §4, §6, §7, §8, §8.1, §9, §10.
 - Plan / tracker: [plans/RBA-recordbatch-accessor.md](RBA-recordbatch-accessor.md) (RBA-5 story ≈ L857–904; Rust illustration ≈ L144–231).
 - Locked decisions: [plans/RBA-locked-decisions.md](RBA-locked-decisions.md) — D-RBA-1, D-RBA-3, D-RBA-4, D-RBA-7, D-RBA-8, D-RBA-10.
 - Runbook config: [.claude/runbook.RBA.config.md](../.claude/runbook.RBA.config.md).

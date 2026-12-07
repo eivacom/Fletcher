@@ -1,8 +1,8 @@
 # D9S — Locked decisions (digest)
 
 The digest every architect, reviewer and implementer in round D9S must honour. The laws are in
-[docs/domains/d9-c-abi-shim.md](../docs/domains/d9-c-abi-shim.md) §3; the owner's words are in
-[RIX-rulings.md](RIX-rulings.md) (2026-11-12 and 2026-11-13 entries). Both win over this digest. A
+[docs/domains/d9-c-abi-shim.md](../../domains/d9-c-abi-shim.md) §3; the owner's words are in
+[RIX-rulings.md](../../../plans/RIX-rulings.md) (2026-11-12 and 2026-11-13 entries). Both win over this digest. A
 proposed deviation from any line here is stop-and-ask.
 
 - **D-D9S-1 — One source, two builds** (L12, L13). The edge build gains only the variant query and

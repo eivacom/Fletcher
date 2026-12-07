@@ -22,7 +22,7 @@ your yes/no before kickoff).
 
 Oracles that win on any conflict, unchanged:
 [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) (the seam,
-**frozen**), [GIR-locked-decisions.md](../../../plans/GIR-locked-decisions.md),
+**frozen**), [GIR-locked-decisions.md](../GIR/GIR-locked-decisions.md),
 [docs/wire-format-specification.md](../../wire-format-specification.md),
 [docs/recordbatch-accessor-spec.md](../../recordbatch-accessor-spec.md).
 Existing round documents this proposal amends:

@@ -1,6 +1,6 @@
 # PDA-DEC-1 — Conformance suite for the delivery contract (design)
 
-Oracle: [docs/pubsub-interface-spec.md](../docs/pubsub-interface-spec.md) §7/§7.1/
+Oracle: [docs/pubsub-interface-spec.md](../../pubsub-interface-spec.md) §7/§7.1/
 §7.2 (§0.1, §6, §11 constraining); locked decisions 11, 12, 13. Cited, not restated.
 
 ## Summary

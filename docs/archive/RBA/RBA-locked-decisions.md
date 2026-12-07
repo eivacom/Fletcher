@@ -2,7 +2,7 @@
 
 Round **RBA** (RecordBatch accessor generator). This is the small digest the
 architect / architect-reviewer / compliance steps must honour. Full rationale +
-narrative: [docs/recordbatch-accessor-spec.md](../docs/recordbatch-accessor-spec.md)
+narrative: [docs/recordbatch-accessor-spec.md](../../recordbatch-accessor-spec.md)
 (the **oracle** — wins on any contradiction). A proposed deviation from any of
 these is **STOP-AND-ASK**.
 

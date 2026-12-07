@@ -5,7 +5,7 @@ type IR + recursive-visitor emitters, plus the encode→decode test coverage tha
 guards it. This is the unfinished **robustness Phase 2 + Phase 3** (Phase 1
 merged as #98).
 
-Spec: [docs/robustness-plan.md](../docs/robustness-plan.md) (the refreshed
+Spec: [docs/robustness-plan.md](../../robustness-plan.md) (the refreshed
 Phase-2/3 design — read it first).
 Locked decisions: [GIR-locked-decisions.md](GIR-locked-decisions.md).
 This file is both the `plan_path` (tracker) and the `user_stories_path`.
@@ -110,7 +110,7 @@ no-drift). GIR-13 adds `GeneratorMetadataPlumbing.*` (3) + T1–T4 to `test_sche
 
 ## Items (user stories + acceptance)
 
-> Design detail for each item lives in [docs/robustness-plan.md](../docs/robustness-plan.md)
+> Design detail for each item lives in [docs/robustness-plan.md](../../robustness-plan.md)
 > §Phase-2/§Phase-3; the design step expands per-item design docs from it.
 
 ### GIR-1 — Phase 3a: compile-and-run harness (greenfield)
@@ -213,7 +213,7 @@ test. **Acceptance.** §3e; exercises the Phase-1 safety fixes.
 
 **Story.** As a user who maps custom proto options into Arrow schema metadata via
 `--fletcher_opt=metadata_from_option=...`, the feature works exactly as specified
-in [docs/fletcher-options.md](../docs/fletcher-options.md) when the schema is
+in [docs/fletcher-options.md](../../fletcher-options.md) when the schema is
 rendered by the IR schema-visitor — including an annotation declared on a
 `(fletcher.flatten_field)` wrapper reaching each leaf inlined through it, and an
 option value containing arbitrary bytes producing a valid generated header.
@@ -256,7 +256,7 @@ The generator's forward roadmap after GIR: **GIR → BIND-C# → BIND-Rust → R
   non-C++ IR backend, which proves the IR's language-neutrality (decision #1).
 - **BIND-Rust** (second) — Rust row/service emitters on the IR; establishes the
   Rust logical-type table.
-- **RIR (RBA↔IR)** — [RIR-rba-onto-ir.md](RIR-rba-onto-ir.md): migrate the RBA
+- **RIR (RBA↔IR)** — [RIR-rba-onto-ir.md](../../../plans/RIR-rba-onto-ir.md): migrate the RBA
   accessor emitter (left read-only here per decision #3) onto the IR, reusing
   GIR's C++ table + BIND-Rust's Rust table, and **retire `FieldKind`**. Gated
   after BIND-Rust.

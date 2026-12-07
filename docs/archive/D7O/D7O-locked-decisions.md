@@ -1,8 +1,8 @@
 # D7O — Locked decisions (digest)
 
 The digest every architect, reviewer and implementer in round D7O must honour. The laws themselves
-are in [docs/domains/d7-batch-assembly.md](../docs/domains/d7-batch-assembly.md) §3, and the owner's
-words are in [RIX-rulings.md](RIX-rulings.md) (2026-11-12 entries); both win over this digest. A
+are in [docs/domains/d7-batch-assembly.md](../../domains/d7-batch-assembly.md) §3, and the owner's
+words are in [RIX-rulings.md](../../../plans/RIX-rulings.md) (2026-11-12 entries); both win over this digest. A
 proposed deviation from any line here is stop-and-ask.
 
 - **D-D7O-1 — A batched subscription may have no timeout** (domain 7 D14, L4, L5). Its windows close
