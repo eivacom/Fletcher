@@ -299,7 +299,7 @@ def main() -> int:
         pkg = package(folder, GATEWAY)
         name = nuspec_name(pkg)
         spec = read(pkg, name).decode('utf-8-sig')
-        flat = f'<dependency id="{SERVER}" version="0.6.0-alpha" />'
+        flat = f'<dependency id="{SERVER}" version="0.6.1-alpha" />'
         mutate(pkg, replace={name: spec.replace('</dependencies>', flat + '</dependencies>').encode()})
         code, out = run_check(folder, commit)
         report('C12 a dependency on the server package outside any group is refused',

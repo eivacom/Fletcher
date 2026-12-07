@@ -12,7 +12,7 @@
        D-BIND-207: a preview published from a branch takes a suffix that starts with a number
        (0.6.0-0.preview.1 was the first), so it sorts below the release's alpha. -->
   <PropertyGroup>
-    <VersionPrefix>0.6.0</VersionPrefix>
+    <VersionPrefix>0.6.1</VersionPrefix>
     <VersionSuffix>alpha</VersionSuffix>
   </PropertyGroup>
 
