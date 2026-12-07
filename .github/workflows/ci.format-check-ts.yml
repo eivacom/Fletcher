@@ -8,17 +8,9 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  pull_request:
-    paths:
-      - "**/*.ts"
-      - "**/*.tsx"
-      - "**/*.js"
-      - "**/*.mjs"
-      - "**/*.cjs"
-      - "**/*.json"
-      - ".prettierrc"
-      - ".prettierignore"
-      - ".github/workflows/ci.format-check-ts.yml"
+  workflow_call:
+  # Called by ci.pr.yml, which runs it when its detect-changes job sees a matching path
+  # (the filter `format-ts` there) and requires it through pr_gate, so a failure blocks the merge.
 
 jobs:
   check:

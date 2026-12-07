@@ -4,14 +4,13 @@
 name: ci.action-lint
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci.action-lint-${{ github.ref }}
+  cancel-in-progress: true
 
 on:
-  pull_request:
-    paths:
-      - ".github/**"
-      - "!**/*.md"
+  workflow_call:
+  # Called by ci.pr.yml, which runs it when its detect-changes job sees a matching path
+  # (the filter `action-lint` there) and requires it through pr_gate, so a failure blocks the merge.
 
 jobs:
   actionlint:

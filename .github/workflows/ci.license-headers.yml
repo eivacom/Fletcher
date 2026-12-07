@@ -8,7 +8,9 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  pull_request:
+  workflow_call:
+  # Called by ci.pr.yml on every pull request, with no path filter, and required
+  # through pr_gate, so a missing header blocks the merge.
 
 # Block-merge guard. Every tracked file must carry
 #

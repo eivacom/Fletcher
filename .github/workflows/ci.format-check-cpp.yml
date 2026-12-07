@@ -8,15 +8,9 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  pull_request:
-    paths:
-      - "**/*.cpp"
-      - "**/*.hpp"
-      - "**/*.h"
-      - "**/*.c"
-      - "**/*.cc"
-      - ".clang-format"
-      - ".github/workflows/ci.format-check-cpp.yml"
+  workflow_call:
+  # Called by ci.pr.yml, which runs it when its detect-changes job sees a matching path
+  # (the filter `format-cpp` there) and requires it through pr_gate, so a failure blocks the merge.
 
 jobs:
   check:
