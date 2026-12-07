@@ -90,6 +90,33 @@ Use a `.slnx` solution, not a `.sln`: the old format cannot hold a comment. The 
 
 CI runs automatically on every PR. All checks must pass before a maintainer will review.
 
+### What a PR must pass
+
+A PR merges only when the `pr_gate` check is green, someone other than its last pusher has approved it (a new push dismisses earlier approvals), and every review thread is resolved; it is then squash-merged. `pr_gate` is the one required check. It is the last job of `ci.pr` and fails if any job below failed. A job whose paths a PR does not touch is skipped, and a skipped job counts as a pass.
+
+| Job in `ci.pr` | Runs when | Checks |
+|---|---|---|
+| Component builds and tests | that component's folder (or its workflow) changed | it builds and its tests pass, on Linux and Windows |
+| Integration lanes | a component they use changed | the cross-component and cross-language suites |
+| `package-consumer` | the .NET, gateway or generator packages changed | the packages install and work as a consumer gets them |
+| `format-check-cpp` | a `.cpp`, `.hpp`, `.h`, `.c` or `.cc` file, or `.clang-format`, changed | `clang-format-18 --dry-run --Werror` |
+| `format-check-cs` | anything under `dotnet/` or `integration-tests/**/dotnet/` changed | `dotnet format --verify-no-changes --severity warn` |
+| `format-check-ts` | a `.ts`, `.tsx`, `.js`, `.mjs`, `.cjs` or `.json` file, or the Prettier config, changed | `prettier@3.3.3 --check` |
+| `license-headers` | every PR | every tracked file carries the two-line header |
+| `action-lint` | anything under `.github/` changed | the workflows pass actionlint 1.7.12, and the tests of `.github/actions/` pass |
+
+Two checks run but do not block a merge: `ci.check-caller-tier-mapping` (when the CallerTier suites change) and Copilot's review. Read both anyway.
+
+### Before you push
+
+The devcontainer has the pinned tools, so these run as CI runs them:
+
+- **Format what you changed.** C and C++: `clang-format -i <files>` (clang-format 18). C#: `dotnet format Fletcher.slnx --severity warn` in `dotnet/`, and `dotnet format <project>.csproj` for a changed integration suite. TypeScript, JavaScript and JSON: `npx prettier@3.3.3 --write '**/*.{ts,tsx,js,mjs,cjs,json}' --ignore-path .prettierignore`, or format on save in VS Code.
+- **Give every new file the licence header** (see [License headers](#license-headers)). A file that cannot carry one goes on the denylist in `.github/workflows/ci.license-headers.yml`, in the same PR.
+- **Changed a workflow or an action?** Run actionlint (`docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -ignore 'unexpected key .queue. for .concurrency.'`), and the `test.sh` of any action you changed under `.github/actions/`.
+- **Changed something users will notice?** Add a line under `## Unreleased` in the component's `CHANGELOG.md` (step 5 above). No check enforces it on a PR, but a release whose version has no section there stops before building.
+- **Don't commit build output or caches.** `license-headers` refuses any tracked file without a header, a stray binary included.
+
 ## Commit messages
 
 Use a short imperative subject line (≤ 72 characters). Reference an issue number when relevant (`Closes #N`). No strict format is enforced beyond that.
