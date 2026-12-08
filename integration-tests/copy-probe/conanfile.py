@@ -46,7 +46,7 @@ class FletcherCopyProbeConan(ConanFile):
         # WriteBuffer, so a consumer compiles against pubsub's headers too.
         self.requires("fletcher-pubsub/0.6.0-alpha", transitive_headers=True)
         if self.options.run_tests:
-            self.requires("gtest/1.17.0")
+            self.test_requires("gtest/1.17.0")
 
     def package_id(self):
         del self.info.options.run_tests

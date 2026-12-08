@@ -45,7 +45,7 @@ class FletcherPubsubArrowConan(ConanFile):
         # 1.2.13, openssl pulls 1.3.1.
         self.requires("zlib/1.3.1", override=True)
         if self.options.run_tests:
-            self.requires("gtest/1.17.0")
+            self.test_requires("gtest/1.17.0")
 
     def package_id(self):
         del self.info.options.run_tests

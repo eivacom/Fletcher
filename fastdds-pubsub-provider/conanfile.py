@@ -87,7 +87,7 @@ class FletcherPubsubConan(ConanFile):
         # STATIC, so consumers still link the Fast DDS chain.
         self.requires(f"fast-dds/{FAST_DDS_VERSION}", transitive_libs=True)
         if self.options.run_tests:
-            self.requires("gtest/1.17.0")
+            self.test_requires("gtest/1.17.0")
 
     def package_id(self):
         del self.info.options.run_tests
