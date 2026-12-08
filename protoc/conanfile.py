@@ -89,12 +89,12 @@ class FletcherProtocPluginConan(ConanFile):
              src=os.path.join(self.build_folder, str(self.settings.build_type)),
              dst=os.path.join(self.package_folder, "bin"),
              keep_path=False)
-        # Single-config generators (Make/Ninja on Linux) place the binary directly
-        # in the build folder without a Release/Debug subdirectory.
-        copy(self, "fletcher-protoc",
-             src=self.build_folder,
-             dst=os.path.join(self.package_folder, "bin"),
-             keep_path=False)
+        # Single-config generators (Make/Ninja, any OS) build into build_folder itself.
+        for exe in ("fletcher-protoc", "fletcher-protoc.exe"):
+            copy(self, exe,
+                 src=self.build_folder,
+                 dst=os.path.join(self.package_folder, "bin"),
+                 keep_path=False)
         # Bundle dependency DLLs next to the exe on Windows. protoc spawns
         # fletcher-protoc.exe as a plugin subprocess with no Conan environment
         # active, so DLLs must be co-located (first entry in Windows DLL search).
