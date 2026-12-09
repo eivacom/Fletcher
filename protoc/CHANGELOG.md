@@ -4,6 +4,8 @@ What changes for users of `protoc-gen-fletcher` (the Conan package `fletcher-pro
 
 ## Unreleased
 
+- **The Conan package has the plugin when built with Ninja on Windows.** A single-config build on Windows (for example `tools.cmake.cmaketoolchain:generator=Ninja`) packaged no `fletcher-protoc.exe`, so consumers got no `fletcher-protoc::plugin` target. `bin/fletcher-protoc.exe` is now packaged whatever the generator.
+
 ## 0.6.1-alpha
 
 - **Release notes with the packages.** `Eiva.Fletcher.Protoc`'s "Release Notes" on nuget.org links to the version's GitHub Release, and `@eiva/protoc-gen-fletcher` carries this file as `CHANGELOG.md`.

@@ -103,15 +103,15 @@ class FletcherCAbiConan(ConanFile):
             # graph is unchanged; `check_edge_arrow_free.sh` proves it).
             self.requires("fletcher-pubsub-arrow/0.6.0-alpha")
         if self.options.run_tests:
-            self.requires("gtest/1.17.0")
+            self.test_requires("gtest/1.17.0")
             # The byte-identity oracle, and TEST-ONLY. The EDGE shim must not
             # link arrow-bridge or Arrow C++ - that is what keeps the per-RID
             # native asset to nanoarrow - but the oracle has to be the real
             # encoder rather than a transcription of it, so the test binary links
             # both. `run_tests` is deleted from package_id, so the shipped
             # package is unaffected by their presence here.
-            self.requires("fletcher-arrow-bridge/0.6.0-alpha")
-            self.requires("arrow/23.0.1")
+            self.test_requires("fletcher-arrow-bridge/0.6.0-alpha")
+            self.test_requires("arrow/23.0.1")
         if self.options.run_tests or self.options.variant == "server":
             # The same zlib conflict arrow-bridge and pubsub-arrow resolve:
             # arrow pins 1.2.13, openssl pulls 1.3.1. Needed wherever Arrow is in

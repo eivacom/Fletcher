@@ -37,7 +37,7 @@ class FletcherCoreConan(ConanFile):
 
     def requirements(self):
         if self.options.run_tests:
-            self.requires("gtest/1.17.0")
+            self.test_requires("gtest/1.17.0")
 
     def package_id(self):
         # Clear all settings and options so the package ID is identical

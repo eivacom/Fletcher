@@ -44,7 +44,7 @@ class FletcherPubsubConan(ConanFile):
     def requirements(self):
         self.requires("fletcher-core/0.6.0-alpha", transitive_headers=True)
         if self.options.run_tests:
-            self.requires("gtest/1.17.0")
+            self.test_requires("gtest/1.17.0")
 
     def package_id(self):
         del self.info.options.run_tests

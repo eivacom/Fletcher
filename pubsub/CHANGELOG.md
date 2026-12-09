@@ -4,6 +4,8 @@ What changes for users of `fletcher-pubsub`, by release, newest first. A release
 
 ## Unreleased
 
+- **A `run_tests=True` build has the same package ID as the default.** gtest is now a `test_requires`, so it no longer enters the package ID or the package's dependencies, and binaries built with the tests on, as the release workflow builds them, match what consumers ask for.
+
 ## 0.6.0-alpha (2026-12-03)
 
 ### Changes to check before upgrading from 0.5.x
